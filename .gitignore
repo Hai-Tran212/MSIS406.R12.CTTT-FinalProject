@@ -1,0 +1,53 @@
+# Local configuration and downloaded tools
+.env
+.tools/
+.env.*
+!.env.example
+# Python environments, caches and build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+# Editor and operating system files
+.idea/
+.DS_Store
+Thumbs.db
+# Credentials and local cloud configuration
+.aws/
+.gcloud/
+.config/
+credentials/
+secrets/
+*service-account*.json
+*service_account*.json
+application_default_credentials.json
+kaggle.json
+*.pem
+*.key
+# Local datasets and generated artifacts; keep small repository markers
+data/*
+!data/README.md
+!data/raw/
+!data/samples/
+data/raw/*
+!data/raw/.gitkeep
+data/samples/*
+!data/samples/.gitkeep
+artifacts/*
+!artifacts/.gitkeep
+logs/
+*.log
+*.parquet
+*.csv.gz
+*.zip
+spark-warehouse/
+metastore_db/
+derby.log

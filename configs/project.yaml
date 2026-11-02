@@ -1,0 +1,24 @@
+# Shared baseline from the plans. null = pending team decision, not a runnable default.
+config_version: 1
+status: draft
+project:
+  name: bigdata_project
+  team_size: 3
+  timezone: UTC
+dataset:
+  name: eCommerce Behavior Data from Multi-Category Store
+  source: Kaggle
+  source_url: null
+  months: ["2019-10", "2019-11"]
+paths:
+  raw: data/raw
+  samples: data/samples
+  artifacts: artifacts
+cloud:
+  project_id: null
+  region: null
+  gcs_bucket: null
+  bigquery_dataset: null
+  firestore_database: null
+  bigquery_load_route: null
+# Exact versions belong in docs/environment.lock.md after verification.

@@ -1,0 +1,35 @@
+x-runtime: &runtime
+  image: bigdata-project-runtime:0.1.0
+  platform: linux/amd64
+  working_dir: /workspace
+  user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+  init: true
+  environment:
+    SPARK_MASTER: "local[2]"
+    SPARK_DRIVER_MEMORY: "1g"
+    SPARK_SHUFFLE_PARTITIONS: "4"
+  volumes:
+    - .:/workspace
+  shm_size: 512mb
+
+services:
+  dev:
+    <<: *runtime
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        APP_UID: "${LOCAL_UID:-1000}"
+        APP_GID: "${LOCAL_GID:-1000}"
+    stdin_open: true
+    tty: true
+    command: bash
+  spark-test:
+    <<: *runtime
+    command: python scripts/spark_smoke.py
+  test:
+    <<: *runtime
+    command: pytest -q tests/environment
+  quality:
+    <<: *runtime
+    command: [sh, -c, "black --check src scripts/*.py tests && flake8 src scripts/*.py tests"]

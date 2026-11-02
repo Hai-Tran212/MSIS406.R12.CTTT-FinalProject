@@ -1,0 +1,20 @@
+name: Repository basics
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scaffold:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check repository structure and local links
+        shell: pwsh
+        run: ./scripts/check_repository.ps1

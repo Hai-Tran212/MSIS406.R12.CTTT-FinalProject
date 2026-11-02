@@ -1,0 +1,31 @@
+{
+  "status": "template",
+  "stage": null,
+  "run_id": null,
+  "attempt_id": null,
+  "code_sha": null,
+  "contract_version": null,
+  "input_manifests": [],
+  "config": {"uri": null, "sha256": null},
+  "python_package": {"uri": null, "sha256": null},
+  "output_uri": null,
+  "output_checksums": [],
+  "counts": {
+    "etl_input_events": null,
+    "silver_events": null,
+    "duplicates_removed": null,
+    "quarantine_events": null,
+    "train_users": null,
+    "train_products": null,
+    "train_interactions": null,
+    "evaluation_users": null,
+    "evaluation_users_missing_predictions": null,
+    "generation_users": null,
+    "served_users": null,
+    "firestore_attempted": null,
+    "firestore_written": null,
+    "firestore_rejected": null,
+    "firestore_read_back": null
+  },
+  "duration_seconds": null
+}

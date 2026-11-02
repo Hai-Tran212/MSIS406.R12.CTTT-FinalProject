@@ -1,0 +1,23 @@
+# Cấu hình chung
+
+`project.yaml` là nơi cả team thống nhất tên project cloud, region, bucket, dataset, database, phạm vi dữ liệu và timezone. Các giá trị `null` chưa được chốt; module cần giá trị đó phải báo thiếu cấu hình, không tự tạo giá trị mặc định khác.
+
+| Giá trị trong YAML | Biến môi trường thống nhất |
+|---|---|
+| `project.name` | `PROJECT_NAME` |
+| `cloud.project_id` | `GCP_PROJECT_ID` |
+| `cloud.region` | `GCP_REGION` |
+| `cloud.gcs_bucket` | `GCS_BUCKET` |
+| `cloud.bigquery_dataset` | `BIGQUERY_DATASET` |
+| `cloud.firestore_database` | `FIRESTORE_DATABASE` |
+
+Compose tự đọc `.env` để resolve `LOCAL_UID`/`LOCAL_GID` cho container. Việc này chưa phải loader YAML/cloud của module Python.
+
+Thứ tự resolve mà các role phải triển khai cho module: đọc YAML chung → áp dụng biến môi trường **không rỗng** → ghi lại cấu hình thực dùng và checksum trong manifest. `.env` cá nhân chỉ nạp khi chạy local; biến cùng tên đã có trong process được ưu tiên hơn `.env`. Loader này chưa được triển khai ở bước setup chung. Khi cloud đã chốt, không đổi resource chung qua `.env` trong một lần chạy tích hợp mà không ghi quyết định và config thực dùng.
+
+Cấu hình chuyên môn nằm ở file của role (`data_contract.yaml`, `evaluation_protocol.yaml`, `analytics.yaml`, `serving.yaml`) khi được tạo. Chúng phải tham chiếu cấu hình chung thay vì tự định nghĩa resource/study window khác.
+
+- Chỉ commit cấu hình có thể chia sẻ trong team.
+- Giá trị cá nhân hoặc bí mật dùng `.env`/credential riêng và phải được bỏ qua bởi Git.
+- Dùng đường dẫn tương đối của repo; không ghi đường dẫn riêng của máy.
+- Thay cấu hình ảnh hưởng module khác cần trao đổi với người nhận dữ liệu trước khi merge.

@@ -1,0 +1,37 @@
+# Relative gates come from the plans; actual dates and availability need team input.
+status: draft
+start_date: null
+official_dates:
+  session_7: null
+  session_10: null
+  session_11: null
+derived_dates:
+  proposal_freeze: null # Two working days before Session 7.
+  report_content_freeze: null # No later than Session 11 minus three working days.
+budget:
+  currency: null
+  approved_limit: null
+  alert_thresholds: []
+members:
+  M1:
+    github_username: null
+    available_hours_w1_to_w6: [null, null, null, null, null, null]
+  M2:
+    github_username: null
+    available_hours_w1_to_w6: [null, null, null, null, null, null]
+  M3:
+    github_username: null
+    available_hours_w1_to_w6: [null, null, null, null, null, null]
+capacity_rule:
+  max_planned_fraction_of_available: 0.85
+  planned_hours_w1_to_w6:
+    M1: [27, 23, 22, 26, 12, 9]
+    M2: [10, 15, 11, 17, 7, 6]
+    M3: [14, 16, 13, 19, 11, 6]
+foundation_gates:
+  governance_dates_budget: W1-Mon
+  repository_contracts_runtime_freeze: W1-Tue
+  local_setup_cloud_access: W1-Wed
+  contract_completion: W1-Thu
+  cloud_smoke_real_silver_sample: W1-Fri
+# Capacity rows are plan estimates, not confirmed member availability or actual work.

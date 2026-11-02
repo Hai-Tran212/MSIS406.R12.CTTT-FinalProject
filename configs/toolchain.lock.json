@@ -1,0 +1,15 @@
+{
+  "baseline_version": "0.1.0",
+  "platform": "linux/amd64",
+  "python": "3.11.14",
+  "java": "11.0.29",
+  "pyspark": "3.5.3",
+  "google_cloud_cli": "591.0.0",
+  "cloud_cli_windows": {
+    "url": "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-sdk-591.0.0-windows-x86_64-bundled-python.zip",
+    "sha256": "f011188d735a63ee5278ce41e6f1a9388dbd17232238be31a1c2cfc39933bada"
+  },
+  "minimum_git": "2.28.0",
+  "minimum_compose": "2.24.0",
+  "dataproc_target_image": "2.2.88-debian12"
+}

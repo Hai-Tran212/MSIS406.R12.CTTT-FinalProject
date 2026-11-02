@@ -1,0 +1,36 @@
+name: Shared runtime
+
+on:
+  pull_request:
+    paths:
+      - docker/**
+      - compose.yaml
+      - requirements/common.*
+      - configs/toolchain.lock.json
+      - configs/project.yaml
+      - src/common/**
+      - scripts/spark_smoke.py
+      - tests/environment/**
+      - pyproject.toml
+      - .flake8
+      - .gitignore
+      - .github/workflows/shared-runtime.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-spark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build pinned runtime
+        run: docker compose build
+      - name: Formatting and lint
+        run: docker compose run --rm quality
+      - name: Spark and Parquet smoke
+        run: docker compose run --rm spark-test
+      - name: Shared environment contracts
+        run: docker compose run --rm test

@@ -1,0 +1,8 @@
+# Shared runtime and quality tools; role-specific cloud/analytics clients come later.
+pyspark==3.5.3
+numpy==1.26.4
+PyYAML==6.0.2
+python-dotenv==1.0.1
+pytest==8.3.4
+black==24.10.0
+flake8==7.1.1
