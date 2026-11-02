@@ -4,6 +4,8 @@ Repo chia **môi trường chung**, **code**, **cấu hình**, **hợp đồng b
 
 Phần thực thi hiện chỉ có **một runtime image**, các service Compose để vào shell/chạy checks và script setup CLI. Đây là foundation theo plan; tài liệu/contract mẫu chuẩn bị cho việc chia vai, chưa phải framework pipeline hoặc hạ tầng triển khai thêm.
 
+> **Setup riêng theo role vẫn phải chạy được trong pipeline chung.** Các role dùng cùng baseline Python/Java/Spark; mọi dependency mới phải được khai báo/version trong repo và có trên môi trường thực thi stage. M1 tích hợp môi trường pipeline với owner của từng module. Việc một member cài thêm thư viện và chạy được trên máy mình **không đủ** để bàn giao module.
+
 ## 1. Structure hiện tại
 
 ```text
@@ -52,7 +54,7 @@ Tree lược bớt file phụ và các tài liệu phối hợp như `team_sync.
 |---|---|
 | `docker/`, `compose.yaml` | **Runtime** là môi trường thực thi. Một **image** đóng gói Python/Java/Spark. `dev` mở shell; `spark-test`, `test`, `quality` chạy checks rồi thoát. Đây là các cách dùng cùng môi trường, không phải bốn hệ thống độc lập. |
 | `configs/` | **Config** là tham số chạy. Tách khỏi code để thống nhất resource/timezone. `project.yaml` còn giá trị draft; `toolchain.lock.json` ghi baseline local đã chọn, không chứng nhận cloud ready. |
-| `requirements/` | **Dependency** là package code phụ thuộc. File `.in` ghi lựa chọn trực tiếp; **dependency lock** `.txt` khóa cả package gián tiếp và hash, giúp setup lặp lại được. |
+| `requirements/` | **Dependency** là package code phụ thuộc. File `.in` ghi lựa chọn trực tiếp; **dependency lock** `.txt` khóa cả package gián tiếp và hash. Role khai báo thư viện mới trong repo; M1 phối hợp resolve/lock và đưa vào môi trường chạy stage. Cài cá nhân không thay cho bước này. |
 | `src/` | Chứa code sản phẩm. `common/` gom logic dùng chung; các module riêng của role sẽ thêm khi triển khai, tránh trộn với script setup. |
 | `scripts/` | Chứa lệnh vận hành như setup tools, activate terminal và smoke test. Người dùng chạy script, còn logic nghiệp vụ thuộc `src/`. |
 | `contracts/` | **Contract** thống nhất interface/schema và cách bàn giao. **Manifest** mô tả input/output/version/checksum của một lần chạy, giúp consumer nhận đúng artifact. File hiện tại vẫn là template. |
@@ -72,5 +74,9 @@ Các file `.editorconfig`, `.gitattributes`, `pyproject.toml`, `.flake8` quy đ�
 2. **Phát triển:** vào service `dev`; **bind mount** ánh xạ repo trên host tới `/workspace`, nên sửa file ở đây cũng sửa file trên máy.
 3. **Theo role:** M1 thêm ingestion/processing/infrastructure; M2 thêm models; M3 thêm features/serving/SQL theo plan. Đây là hướng phát triển tiếp, chưa phải các module đã có.
 4. **Tích hợp:** các role thống nhất contract, đọc đúng config và bàn giao manifest có version; dữ liệu/output lớn nằm ngoài Git.
+
+**Riêng Dataproc:** cluster không tự dùng Docker hoặc các thư viện đã cài trên máy member. M1 phải phân phối code/config, chuẩn bị dependency cho driver/executors tương ứng và kiểm tra runtime cloud. Vì vậy `requirements/`, `docker/`, `configs/` và `contracts/` là phần nối giữa phát triển theo role và chạy pipeline chung, không phải các môi trường tách biệt.
+
+**Tiêu chí tích hợp sau khi có đủ stage:** chạy end-to-end từ clone sạch bằng dependency/config/manifest đã khóa và ghi evidence theo plan. Setup local hoặc một module PASS chưa tương đương toàn bộ pipeline PASS. Xem [quy trình bàn giao dependency cho M1](team_setup.md#73-bổ-sung-setup-theo-role-và-bàn-giao-cho-m1--bắt-buộc-trước-tích-hợp).
 
 Runtime local hiện đã được kiểm tra. Pipeline nghiệp vụ, fixture đầy đủ, IAM/Billing và Dataproc thật vẫn là công việc tiếp theo theo plan. Xem [setup từng tech/tool](team_setup.md) và [checklist đồng bộ](team_sync.md).

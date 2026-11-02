@@ -4,6 +4,8 @@ Hướng dẫn chi tiết dành cho **Windows x64 + PowerShell**, theo môi trư
 
 Đây là hướng dẫn cài đặt chi tiết duy nhất. [Bắt đầu setup](setup.md) chỉ điều hướng; [structure explanation](project_structure.md) giải thích file/thư mục. Sau Category A và B, có thể chạy setup tự động ở Category F; Category C–E dùng để check từng tool hoặc xử lý khi một bước chưa đạt.
 
+> **Bắt buộc đồng bộ để chạy toàn bộ đồ án:** M1/M2/M3 dùng cùng baseline Python/Java/Spark. Setup theo role chỉ bổ sung công cụ/dependency chuyên môn, không tạo ba runtime độc lập. **Cài thư viện trên máy một member chưa đủ để pipeline chạy:** dependency phải được khai báo trong repo, khóa version tương thích và có trên môi trường thực thi stage đó. M1 phụ trách tích hợp môi trường pipeline; mỗi role chịu trách nhiệm khai báo và kiểm tra dependency của module mình.
+
 ## 1. Danh mục và cách đọc hướng dẫn
 
 | Category | Tech/tool | Nơi chạy | Version cần đạt |
@@ -438,6 +440,18 @@ docker compose run --rm dev
 ```
 
 Code ở `/workspace` được mount từ repo trên máy; sửa code trong container sẽ xuất hiện trên host. Gõ `exit` để ra. Cloud CLI chạy ở PowerShell host sau activation, không phải trong service `dev`.
+
+### 7.3. Bổ sung setup theo role và bàn giao cho M1 — bắt buộc trước tích hợp
+
+1. **Mỗi role khai báo dependency trong repo:** ghi package/version, hướng dẫn chạy và checks của module; bổ sung dependency chuyên môn theo [quy ước requirements](../requirements/README.md). Không chỉ chạy `pip install` trên máy hoặc trong một container tạm rồi coi như đã bàn giao.
+2. **M1 kiểm tra tương thích và chuẩn bị môi trường thực thi:** giữ baseline chung, resolve/lock dependency với owner của module, cập nhật image nếu stage chạy local hoặc cấu hình cài dependency nếu stage chạy cloud. Các stage phải có đủ thư viện thực sự sử dụng, không phụ thuộc môi trường Windows của member.
+3. **Producer/consumer thống nhất interface:** dùng CLI, schema, config, URI và completed manifest theo [contracts](../contracts/README.md). Đủ thư viện chưa đảm bảo các stage trao đổi dữ liệu đúng.
+4. **Với Dataproc:** cluster **không tự kế thừa Docker image, package hoặc file local của member**. M1 phải kiểm tra runtime tương thích, phân phối code/config có version qua đường đã kiểm tra (`--py-files`/`--files` theo plan), và chuẩn bị dependency bên thứ ba cho driver/executors cần chúng. Không coi việc gửi code là đã cài mọi dependency; không dùng lock local để tùy tiện ghi đè Spark/PySpark có sẵn trên cluster.
+5. **Nghiệm thu tích hợp:** khi các stage đã được triển khai, M1 phối hợp owner chạy đường end-to-end từ clone sạch và các manifest/config đã khóa, ghi evidence và cleanup theo plan. Member chạy module riêng thành công hoặc setup local PASS **chưa chứng minh cả đồ án chạy được**.
+
+Ví dụ: M3 dùng Firestore client nhưng chỉ cài trên máy M3 thì bước serving trên môi trường pipeline thiếu client vẫn lỗi. M3 cần khai báo dependency; M1 đưa đúng dependency vào môi trường chạy bước serving và cả hai xác nhận lại. Quy trình này dùng runtime và các file quản lý dependency hiện có, không yêu cầu dựng thêm ba hệ thống môi trường riêng.
+
+Hiện repo mới có baseline chung và environment checks; dependency chuyên môn, đường phân phối Dataproc và pipeline end-to-end vẫn phải triển khai theo từng gate của plan.
 
 ## 8. Category G — Đăng nhập và quyền cloud khi có project thật
 
