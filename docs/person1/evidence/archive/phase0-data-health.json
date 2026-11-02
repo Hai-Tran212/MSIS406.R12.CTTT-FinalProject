@@ -1,0 +1,509 @@
+{
+  "profile_version": 2,
+  "status": "completed",
+  "stage": "source_profile",
+  "health_status": "warn",
+  "health_rules": {
+    "valid_event_types": [
+      "view",
+      "cart",
+      "remove_from_cart",
+      "purchase"
+    ],
+    "minimum_price": 0,
+    "source_session_max_length": 128,
+    "max_issue_examples": 5
+  },
+  "run_id": "phase0-health-20261102",
+  "attempt_id": "02",
+  "created_at": "2026-11-02T10:20:39.956838+00:00",
+  "source": {
+    "name": "eCommerce Behavior Data from Multi-Category Store",
+    "source": "Kaggle",
+    "source_url": "https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store",
+    "months": [
+      "2019-10",
+      "2019-11"
+    ]
+  },
+  "config_sha256": "9c6040b89a8bb4c17b79dc768b35346068cd365883e10361c42d11bc47600347",
+  "parser": {
+    "encoding": "utf-8-sig",
+    "delimiter": ",",
+    "quotechar": "\"",
+    "doublequote": true,
+    "escapechar": null,
+    "multiline": true,
+    "strict": true,
+    "null_policy": "empty_field_only"
+  },
+  "files": [
+    {
+      "path": "data/raw/2019-Oct.csv",
+      "byte_size": 5668612855,
+      "sha256": null,
+      "checksum_scope": "not_computed",
+      "header": [
+        "event_time",
+        "event_type",
+        "product_id",
+        "category_id",
+        "category_code",
+        "brand",
+        "price",
+        "user_id",
+        "user_session"
+      ],
+      "raw_schema": [
+        {
+          "name": "event_time",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "product_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "category_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "category_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "brand",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "price",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "user_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "user_session",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "scope": {
+        "kind": "sample",
+        "selection": "first_logical_records",
+        "max_records": 10000,
+        "csv_bytes_read_including_buffering": 1343488,
+        "reached_eof": false,
+        "total_source_records": null
+      },
+      "counts": {
+        "records_profiled": 10000,
+        "well_formed_records": 10000,
+        "malformed_records": 0,
+        "field_count_distribution": {
+          "9": 10000
+        }
+      },
+      "malformed_examples": [],
+      "field_metrics_scope": "well_formed_records_only",
+      "null_counts": {
+        "event_time": 0,
+        "event_type": 0,
+        "product_id": 0,
+        "category_id": 0,
+        "category_code": 3277,
+        "brand": 1442,
+        "price": 0,
+        "user_id": 0,
+        "user_session": 0
+      },
+      "null_rates": {
+        "event_time": 0.0,
+        "event_type": 0.0,
+        "product_id": 0.0,
+        "category_id": 0.0,
+        "category_code": 0.3277,
+        "brand": 0.1442,
+        "price": 0.0,
+        "user_id": 0.0,
+        "user_session": 0.0
+      },
+      "blank_counts": {
+        "event_time": 0,
+        "event_type": 0,
+        "product_id": 0,
+        "category_id": 0,
+        "category_code": 0,
+        "brand": 0,
+        "price": 0,
+        "user_id": 0,
+        "user_session": 0
+      },
+      "parseability": {
+        "event_time": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        },
+        "product_id": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        },
+        "category_id": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        },
+        "price": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        },
+        "user_id": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        }
+      },
+      "health": {
+        "status": "warn",
+        "no_records": false,
+        "invalid_records": 0,
+        "valid_records_before_dedup": 10000,
+        "valid_unique_records": 9996,
+        "duplicate_records": 4,
+        "valid_duplicate_records": 4,
+        "duplicate_scope": "within_this_file_checked_records",
+        "duplicate_policy": "fixed_order_raw_fields_with_explicit_nulls",
+        "duplicate_examples": [
+          {
+            "record_number": 3831,
+            "first_record_number": 3830
+          },
+          {
+            "record_number": 3832,
+            "first_record_number": 3830
+          },
+          {
+            "record_number": 3833,
+            "first_record_number": 3830
+          },
+          {
+            "record_number": 8567,
+            "first_record_number": 8565
+          }
+        ],
+        "warning_records": 3828,
+        "rule_violation_counts": {
+          "invalid_event_time": 0,
+          "outside_study_months": 0,
+          "invalid_event_type": 0,
+          "invalid_product_id": 0,
+          "invalid_category_id": 0,
+          "invalid_user_id": 0,
+          "invalid_price": 0,
+          "non_finite_price": 0,
+          "negative_price": 0
+        },
+        "warning_counts": {
+          "missing_brand": 1442,
+          "missing_category_code": 3277,
+          "invalid_source_user_session": 0
+        },
+        "issue_examples": [
+          {
+            "record_number": 1,
+            "failures": [],
+            "warnings": [
+              "missing_category_code"
+            ]
+          },
+          {
+            "record_number": 3,
+            "failures": [],
+            "warnings": [
+              "missing_brand"
+            ]
+          },
+          {
+            "record_number": 7,
+            "failures": [],
+            "warnings": [
+              "missing_category_code"
+            ]
+          },
+          {
+            "record_number": 8,
+            "failures": [],
+            "warnings": [
+              "missing_category_code"
+            ]
+          },
+          {
+            "record_number": 14,
+            "failures": [],
+            "warnings": [
+              "missing_category_code"
+            ]
+          }
+        ],
+        "reconciliation_passed": true
+      },
+      "event_type_counts": {
+        "cart": 97,
+        "purchase": 118,
+        "view": 9785
+      },
+      "event_time": {
+        "timezone": "UTC",
+        "format": "%Y-%m-%d %H:%M:%S UTC",
+        "min": "2019-10-01T00:00:00+00:00",
+        "max": "2019-10-01T02:37:18+00:00",
+        "null_count": 0,
+        "invalid_count": 0,
+        "month_counts": {
+          "2019-10": 10000
+        }
+      }
+    },
+    {
+      "path": "data/raw/2019-Nov.csv",
+      "byte_size": 9006762395,
+      "sha256": null,
+      "checksum_scope": "not_computed",
+      "header": [
+        "event_time",
+        "event_type",
+        "product_id",
+        "category_id",
+        "category_code",
+        "brand",
+        "price",
+        "user_id",
+        "user_session"
+      ],
+      "raw_schema": [
+        {
+          "name": "event_time",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "product_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "category_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "category_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "brand",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "price",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "user_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "user_session",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "scope": {
+        "kind": "sample",
+        "selection": "first_logical_records",
+        "max_records": 10000,
+        "csv_bytes_read_including_buffering": 1327104,
+        "reached_eof": false,
+        "total_source_records": null
+      },
+      "counts": {
+        "records_profiled": 10000,
+        "well_formed_records": 10000,
+        "malformed_records": 0,
+        "field_count_distribution": {
+          "9": 10000
+        }
+      },
+      "malformed_examples": [],
+      "field_metrics_scope": "well_formed_records_only",
+      "null_counts": {
+        "event_time": 0,
+        "event_type": 0,
+        "product_id": 0,
+        "category_id": 0,
+        "category_code": 3741,
+        "brand": 1798,
+        "price": 0,
+        "user_id": 0,
+        "user_session": 0
+      },
+      "null_rates": {
+        "event_time": 0.0,
+        "event_type": 0.0,
+        "product_id": 0.0,
+        "category_id": 0.0,
+        "category_code": 0.3741,
+        "brand": 0.1798,
+        "price": 0.0,
+        "user_id": 0.0,
+        "user_session": 0.0
+      },
+      "blank_counts": {
+        "event_time": 0,
+        "event_type": 0,
+        "product_id": 0,
+        "category_id": 0,
+        "category_code": 0,
+        "brand": 0,
+        "price": 0,
+        "user_id": 0,
+        "user_session": 0
+      },
+      "parseability": {
+        "event_time": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        },
+        "product_id": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        },
+        "category_id": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        },
+        "price": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        },
+        "user_id": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        }
+      },
+      "health": {
+        "status": "warn",
+        "no_records": false,
+        "invalid_records": 0,
+        "valid_records_before_dedup": 10000,
+        "valid_unique_records": 10000,
+        "duplicate_records": 0,
+        "valid_duplicate_records": 0,
+        "duplicate_scope": "within_this_file_checked_records",
+        "duplicate_policy": "fixed_order_raw_fields_with_explicit_nulls",
+        "duplicate_examples": [],
+        "warning_records": 4475,
+        "rule_violation_counts": {
+          "invalid_event_time": 0,
+          "outside_study_months": 0,
+          "invalid_event_type": 0,
+          "invalid_product_id": 0,
+          "invalid_category_id": 0,
+          "invalid_user_id": 0,
+          "invalid_price": 0,
+          "non_finite_price": 0,
+          "negative_price": 0
+        },
+        "warning_counts": {
+          "missing_brand": 1798,
+          "missing_category_code": 3741,
+          "invalid_source_user_session": 0
+        },
+        "issue_examples": [
+          {
+            "record_number": 3,
+            "failures": [],
+            "warnings": [
+              "missing_category_code"
+            ]
+          },
+          {
+            "record_number": 8,
+            "failures": [],
+            "warnings": [
+              "missing_category_code"
+            ]
+          },
+          {
+            "record_number": 9,
+            "failures": [],
+            "warnings": [
+              "missing_category_code"
+            ]
+          },
+          {
+            "record_number": 11,
+            "failures": [],
+            "warnings": [
+              "missing_brand"
+            ]
+          },
+          {
+            "record_number": 12,
+            "failures": [],
+            "warnings": [
+              "missing_brand"
+            ]
+          }
+        ],
+        "reconciliation_passed": true
+      },
+      "event_type_counts": {
+        "cart": 93,
+        "purchase": 102,
+        "view": 9805
+      },
+      "event_time": {
+        "timezone": "UTC",
+        "format": "%Y-%m-%d %H:%M:%S UTC",
+        "min": "2019-11-01T00:00:00+00:00",
+        "max": "2019-11-01T00:56:00+00:00",
+        "null_count": 0,
+        "invalid_count": 0,
+        "month_counts": {
+          "2019-11": 10000
+        }
+      }
+    }
+  ]
+}

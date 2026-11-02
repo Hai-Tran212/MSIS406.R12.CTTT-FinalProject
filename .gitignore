@@ -1,4 +1,6 @@
 # Local configuration and downloaded tools
+# Personal planning documents are local only
+/.personal/
 .env
 .tools/
 .env.*
@@ -11,6 +13,8 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.uv-cache/
+.ipynb_checkpoints/
 .coverage
 htmlcov/
 *.egg-info/
@@ -20,6 +24,12 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+# Temporary files and editor backups
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
 # Credentials and local cloud configuration
 .aws/
 .gcloud/

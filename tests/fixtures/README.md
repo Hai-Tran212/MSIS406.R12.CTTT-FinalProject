@@ -1,6 +1,8 @@
 # Fixture chung — từng owner triển khai W1
 
-Hiện chưa có fixture nghiệp vụ hoặc validator chạy được. Thư mục này quy định trách nhiệm và cách nghiệm thu theo plan, không đánh dấu M02 đã hoàn thành.
+Phase 0 đã có [bronze_fixture.csv](bronze_fixture.csv): 20 logical records tổng hợp, không trích dữ liệu thật. Có view/cart/purchase, hai tháng, null/invalid timestamp, event type rỗng/lạ, ID rỗng/sai, price rỗng/âm/NaN/±Infinity, duplicate chính xác (record 1 và 6), quoted comma/escaped quote, thiếu/thừa cột. Các event đầu có gap 29/30/31 phút và source session present/missing xen kẽ.
+
+Profiler đã kiểm tra 18 records đủ 9 cột và 2 records sai số cột. Đây là fixture ban đầu; expected Silver/quarantine và validator xử lý nghiệp vụ sẽ hoàn thiện ở Phase 1–2. Chưa đánh dấu M02 hoàn thành. [Runbook phase 0](../../docs/person1/ingestion/runbook.md) có lệnh chạy profiler và tests.
 
 | Fixture | Người viết expected result | Người review | Phải kiểm chứng |
 |---|---|---|---|

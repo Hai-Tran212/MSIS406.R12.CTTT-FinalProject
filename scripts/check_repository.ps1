@@ -3,11 +3,18 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $requiredFiles = @(
     'README.md', '.gitignore', '.env.example', 'configs/project.yaml',
+    'requirements.txt', 'requirements/common.in', 'requirements/common.txt',
+    '.vscode/settings.json',
     'docs/team_sync.md', 'docs/environment.lock.md', 'docs/milestones.yaml',
     'docs/access_matrix.md', 'docs/repository_setup.md', 'docs/decision_log.md',
     'docs/setup_verification/member_1.md', 'docs/setup_verification/member_2.md',
     'docs/setup_verification/member_3.md', 'contracts/README.md',
     'contracts/stage_manifest.template.json', 'tests/fixtures/README.md'
+    'docs/README.md', 'docs/person1/README.md',
+    'docs/person1/setup/local_setup_result.md',
+    'docs/person1/setup/dependencies.md',
+    'docs/person1/ingestion/runbook.md', 'docs/person1/ingestion/phase0_results.md',
+    'docs/person1/evidence/phase0-profile.json'
 )
 foreach ($relativePath in $requiredFiles) {
     if (-not (Test-Path -LiteralPath (Join-Path $projectRoot $relativePath) -PathType Leaf)) {
@@ -16,7 +23,7 @@ foreach ($relativePath in $requiredFiles) {
 }
 $missingLinks = @()
 $documents = @(Get-ChildItem -LiteralPath $projectRoot -File -Filter '*.md')
-$excludedDirectories = @('.tools', '.git', '.venv', 'artifacts', 'data', 'node_modules')
+$excludedDirectories = @('.personal', '.tools', '.git', '.venv', 'artifacts', 'data', 'node_modules')
 foreach ($directory in (Get-ChildItem -LiteralPath $projectRoot -Directory -Force)) {
     if ($directory.Name -notin $excludedDirectories) {
         $documents += @(Get-ChildItem -LiteralPath $directory.FullName -Recurse -File -Filter '*.md')

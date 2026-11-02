@@ -2,7 +2,7 @@
 
 Repo chia **môi trường chung**, **code**, **cấu hình**, **hợp đồng bàn giao** và **dữ liệu local** để M1/M2/M3 phát triển song song mà vẫn tích hợp được.
 
-Phần thực thi hiện chỉ có **một runtime image**, các service Compose để vào shell/chạy checks và script setup CLI. Đây là foundation theo plan; tài liệu/contract mẫu chuẩn bị cho việc chia vai, chưa phải framework pipeline hoặc hạ tầng triển khai thêm.
+Phần thực thi có **một runtime image**, các service Compose để vào shell/chạy checks, script setup CLI và profiler Phase 0. Pipeline Bronze/Silver/cloud vẫn là các bước tiếp theo theo plan.
 
 > **Setup riêng theo role vẫn phải chạy được trong pipeline chung.** Các role dùng cùng baseline Python/Java/Spark; mọi dependency mới phải được khai báo/version trong repo và có trên môi trường thực thi stage. M1 tích hợp môi trường pipeline với owner của từng module. Việc một member cài thêm thư viện và chạy được trên máy mình **không đủ** để bàn giao module.
 
@@ -19,7 +19,10 @@ bigdata_project/
 ├── requirements/
 │   ├── common.in                   Package chung được khai báo trực tiếp
 │   └── common.txt                  Dependency lock có version và hash
+├── requirements.txt               Entry point dùng chung lock cho pip/Docker
+├── .vscode/settings.json          Interpreter .venv và import path src cho editor
 ├── src/common/                     Code dùng chung; hiện có helper Spark local
+├── src/ingestion/                  Health check và descriptive profiling Phase 0
 ├── scripts/
 │   ├── setup_team.ps1              Điều phối setup/checks trên Windows
 │   ├── install_cloud_cli.ps1       Cài/kiểm tra gcloud và bq portable
@@ -29,13 +32,15 @@ bigdata_project/
 ├── contracts/                      Quy ước CLI/data handoff, manifest template
 ├── tests/
 │   ├── environment/                Tests cho runtime/config chung
-│   └── fixtures/                   Hướng dẫn phân công fixture nghiệp vụ
+│   ├── ingestion/                  Tests health check/profiling
+│   └── fixtures/                   Bronze fixture tổng hợp và hướng dẫn
 ├── docs/
 │   ├── setup.md                   Điều hướng bắt đầu, không lặp lệnh cài
 │   ├── team_setup.md              Hướng dẫn chi tiết theo category/tech/tool
 │   ├── project_structure.md       Giải thích structure (file đang đọc)
 │   ├── environment.lock.md        Baseline và giới hạn xác minh
-│   ├── local_setup_result.md      Evidence trên máy đã setup
+│   ├── README.md                  Danh mục tài liệu chung theo category
+│   ├── person1/                   Tài liệu M1: setup/ingestion/evidence
 │   └── setup_verification/        Xác nhận riêng của từng thành viên
 ├── .github/                        CI, PR template, CODEOWNERS example
 ├── data/raw/                       Dataset gốc trên máy
@@ -58,8 +63,8 @@ Tree lược bớt file phụ và các tài liệu phối hợp như `team_sync.
 | `src/` | Chứa code sản phẩm. `common/` gom logic dùng chung; các module riêng của role sẽ thêm khi triển khai, tránh trộn với script setup. |
 | `scripts/` | Chứa lệnh vận hành như setup tools, activate terminal và smoke test. Người dùng chạy script, còn logic nghiệp vụ thuộc `src/`. |
 | `contracts/` | **Contract** thống nhất interface/schema và cách bàn giao. **Manifest** mô tả input/output/version/checksum của một lần chạy, giúp consumer nhận đúng artifact. File hiện tại vẫn là template. |
-| `tests/` | `environment/` kiểm tra runtime hiện có; **fixture** là dữ liệu tổng hợp nhỏ kèm expected result để test module độc lập. `fixtures/` hiện mới có phân công, chưa có bộ fixture nghiệp vụ chạy được. |
-| `docs/` | `setup.md` điều hướng, `team_setup.md` giữ các bước cài duy nhất, file này giải thích structure. **Evidence** là kết quả thực tế ở `local_setup_result.md`/`setup_verification/`; các tài liệu phối hợp giữ quyết định và phần team còn phải chốt. |
+| `tests/` | `environment/` kiểm tra runtime; `ingestion/` kiểm tra profiler; `fixtures/` có raw fixture tổng hợp ban đầu. Expected Silver/quarantine và validators nghiệp vụ sẽ hoàn thiện ở phase sau. |
+| `docs/` | [Danh mục chung](README.md) chia tài liệu theo category. `team_setup.md` giữ hướng dẫn runtime chung; [person1/](person1/README.md) gom kết quả setup M1, ingestion runbook/results và evidence hiện tại/archive. `setup_verification/` giữ mẫu xác nhận chung của ba thành viên. |
 | `.github/` | **CI** tự chạy checks khi PR thay đổi; PR template nhắc nội dung review. `CODEOWNERS.example` là mẫu phân reviewer, cần điền username và đổi tên mới có hiệu lực. |
 | `data/`, `artifacts/` | Giữ dataset và output local tách khỏi code. Chỉ README/`.gitkeep` cần thiết được version trong các thư mục này; dữ liệu thật chia sẻ qua nguồn/GCS đã duyệt để repo gọn. |
 | `.env.example`, `.env`, `.tools/` | Setup tạo `.env` nếu thiếu; Compose dùng UID/GID trong file này. `.tools/` giữ SDK/config cá nhân; activation chỉ đổi terminal hiện tại. Loader config nghiệp vụ/cloud vẫn do role triển khai. |

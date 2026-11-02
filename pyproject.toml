@@ -1,3 +1,13 @@
+[project]
+name = "bigdata-project"
+version = "0.1.0"
+requires-python = "==3.11.*"
+
+[tool.uv]
+# Dependencies are installed from requirements.txt with pip or uv pip.
+# uv run uses the selected environment without creating a second lockfile.
+managed = false
+
 [tool.black]
 line-length = 88
 target-version = ["py311"]

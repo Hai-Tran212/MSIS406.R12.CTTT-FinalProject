@@ -1,0 +1,246 @@
+{
+  "profile_version": 1,
+  "status": "completed",
+  "stage": "source_profile",
+  "run_id": "phase0-20261102",
+  "attempt_id": "01",
+  "created_at": "2026-11-02T10:12:12.740117+00:00",
+  "source": {
+    "name": "eCommerce Behavior Data from Multi-Category Store",
+    "source": "Kaggle",
+    "source_url": "https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store",
+    "months": [
+      "2019-10",
+      "2019-11"
+    ]
+  },
+  "config_sha256": "53a8b4b3de89e159b09a49264764b9bf420b0febd6e68161a894216c76f22129",
+  "parser": {
+    "encoding": "utf-8-sig",
+    "delimiter": ",",
+    "quotechar": "\"",
+    "doublequote": true,
+    "escapechar": null,
+    "multiline": true,
+    "strict": true,
+    "null_policy": "empty_field_only"
+  },
+  "files": [
+    {
+      "path": "data/raw/2019-Oct.csv",
+      "byte_size": 5668612855,
+      "sha256": "fedd938409b5f836ec89b39c861b13dad99fc7cd9beb1fddd97a2d50488b5b80",
+      "checksum_scope": "full_file_bytes",
+      "header": [
+        "event_time",
+        "event_type",
+        "product_id",
+        "category_id",
+        "category_code",
+        "brand",
+        "price",
+        "user_id",
+        "user_session"
+      ],
+      "raw_schema": [
+        {
+          "name": "event_time",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "product_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "category_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "category_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "brand",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "price",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "user_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "user_session",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "scope": {
+        "kind": "sample",
+        "selection": "first_logical_records",
+        "max_records": 10000,
+        "reached_eof": false,
+        "total_source_records": null
+      },
+      "counts": {
+        "records_profiled": 10000,
+        "well_formed_records": 10000,
+        "malformed_records": 0,
+        "field_count_distribution": {
+          "9": 10000
+        }
+      },
+      "malformed_examples": [],
+      "field_metrics_scope": "well_formed_records_only",
+      "null_counts": {
+        "event_time": 0,
+        "event_type": 0,
+        "product_id": 0,
+        "category_id": 0,
+        "category_code": 3277,
+        "brand": 1442,
+        "price": 0,
+        "user_id": 0,
+        "user_session": 0
+      },
+      "event_type_counts": {
+        "cart": 97,
+        "purchase": 118,
+        "view": 9785
+      },
+      "event_time": {
+        "timezone": "UTC",
+        "format": "%Y-%m-%d %H:%M:%S UTC",
+        "min": "2019-10-01T00:00:00+00:00",
+        "max": "2019-10-01T02:37:18+00:00",
+        "null_count": 0,
+        "invalid_count": 0,
+        "month_counts": {
+          "2019-10": 10000
+        }
+      }
+    },
+    {
+      "path": "data/raw/2019-Nov.csv",
+      "byte_size": 9006762395,
+      "sha256": "addd9a27ed99abdece368019ebfba19568972c7fcbe949db3484aab8a3bcffec",
+      "checksum_scope": "full_file_bytes",
+      "header": [
+        "event_time",
+        "event_type",
+        "product_id",
+        "category_id",
+        "category_code",
+        "brand",
+        "price",
+        "user_id",
+        "user_session"
+      ],
+      "raw_schema": [
+        {
+          "name": "event_time",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "product_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "category_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "category_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "brand",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "price",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "user_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "user_session",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "scope": {
+        "kind": "sample",
+        "selection": "first_logical_records",
+        "max_records": 10000,
+        "reached_eof": false,
+        "total_source_records": null
+      },
+      "counts": {
+        "records_profiled": 10000,
+        "well_formed_records": 10000,
+        "malformed_records": 0,
+        "field_count_distribution": {
+          "9": 10000
+        }
+      },
+      "malformed_examples": [],
+      "field_metrics_scope": "well_formed_records_only",
+      "null_counts": {
+        "event_time": 0,
+        "event_type": 0,
+        "product_id": 0,
+        "category_id": 0,
+        "category_code": 3741,
+        "brand": 1798,
+        "price": 0,
+        "user_id": 0,
+        "user_session": 0
+      },
+      "event_type_counts": {
+        "cart": 93,
+        "purchase": 102,
+        "view": 9805
+      },
+      "event_time": {
+        "timezone": "UTC",
+        "format": "%Y-%m-%d %H:%M:%S UTC",
+        "min": "2019-11-01T00:00:00+00:00",
+        "max": "2019-11-01T00:56:00+00:00",
+        "null_count": 0,
+        "invalid_count": 0,
+        "month_counts": {
+          "2019-11": 10000
+        }
+      }
+    }
+  ]
+}

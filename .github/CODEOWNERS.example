@@ -10,6 +10,7 @@
 /configs/ @REPLACE_M1 @REPLACE_M2 @REPLACE_M3
 /contracts/ @REPLACE_M1 @REPLACE_M2 @REPLACE_M3
 /requirements/ @REPLACE_M1 @REPLACE_M2 @REPLACE_M3
+/requirements.txt @REPLACE_M1 @REPLACE_M2 @REPLACE_M3
 /docs/environment.lock.md @REPLACE_M1 @REPLACE_M2
 /docs/access_matrix.md @REPLACE_M1 @REPLACE_M3
 /docs/milestones.yaml @REPLACE_M1 @REPLACE_M3

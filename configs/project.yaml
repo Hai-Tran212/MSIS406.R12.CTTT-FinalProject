@@ -8,12 +8,19 @@ project:
 dataset:
   name: eCommerce Behavior Data from Multi-Category Store
   source: Kaggle
-  source_url: null
+  source_url: https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store
   months: ["2019-10", "2019-11"]
 paths:
   raw: data/raw
   samples: data/samples
   artifacts: artifacts
+health_check:
+  valid_event_types: [view, cart, remove_from_cart, purchase]
+  minimum_price: 0
+  source_session_max_length: 128
+  max_issue_examples: 5
+profiling:
+  required_event_types: [view, cart, purchase]
 cloud:
   project_id: null
   region: null

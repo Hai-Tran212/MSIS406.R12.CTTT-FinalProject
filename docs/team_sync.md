@@ -2,7 +2,7 @@
 
 Nguồn đối chiếu: `00_TEAM_FOUNDATION_AND_PLAN_GUIDE.md` mục 2–8, `TEAM_COOPERATION_PLAN.md` mục 4–5 và 8–9, `End_to_End_Project_Plan.md` mục 9 trong bộ plan gốc. Tài liệu này triển khai checklist cho repo, không thay đổi scope/deadline của plan.
 
-**Runtime local và Cloud CLI đã setup/kiểm tra trên máy hiện tại.** Xem [hướng dẫn team](team_setup.md) và [kết quả thực tế](local_setup_result.md). M2/M3 vẫn cần tái lập/review; cloud resources, IAM và Dataproc thật chưa xác minh.
+**Runtime local và Cloud CLI đã setup/kiểm tra trên máy hiện tại.** Xem [hướng dẫn team](team_setup.md) và [kết quả thực tế](person1/setup/local_setup_result.md). M2/M3 vẫn cần tái lập/review; cloud resources, IAM và Dataproc thật chưa xác minh.
 
 Phần setup đang dùng gồm một image từ `docker/Dockerfile`, bốn cách chạy trong `compose.yaml`, một dependency lock chung và các script trong `scripts/`. `setup.md` chỉ điều hướng; mọi bước cài/check version nằm trong [team setup](team_setup.md). Contract/fixture/cloud templates chuẩn bị cho các gate tiếp theo, chưa được thực thi bởi script setup. Xem [structure hiện tại](project_structure.md).
 

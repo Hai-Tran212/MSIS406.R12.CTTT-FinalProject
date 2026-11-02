@@ -6,7 +6,9 @@ Repo cung cấp runtime Python/Java/Spark chung, setup Google Cloud CLI, quy ư�
 
 Đọc [setup theo category và từng tech/tool](docs/team_setup.md) để kiểm tra version/cài phần còn thiếu; xem [giải thích structure hiện tại](docs/project_structure.md) để hiểu vị trí file và lý do tổ chức repo.
 
-Phạm vi hiện tại là **môi trường chung theo M01–M03**: một runtime image, cấu hình local, checks tối thiểu và hướng dẫn phối hợp. Service `dev` mở shell đến khi bạn thoát; `spark-test`, `test`, `quality` chạy checks rồi kết thúc, cùng dùng một image. Contract/manifest và cấu hình cloud hiện là mẫu cho các bước tiếp theo của plan; pipeline nghiệp vụ chưa triển khai.
+Danh mục: [tài liệu chung](docs/README.md) · [tài liệu Person 1](docs/person1/README.md).
+
+Phạm vi hiện tại là **môi trường chung theo M01–M03 và Phase 0 source profiling**: một runtime image, cấu hình local, checks tối thiểu, profiler và raw fixture ban đầu. Service `dev` mở shell đến khi bạn thoát; `spark-test`, `test`, `quality` chạy checks rồi kết thúc, cùng dùng một image. Contract/manifest và cấu hình cloud hiện là mẫu cho các bước tiếp theo của plan; pipeline nghiệp vụ chưa triển khai.
 
 ## Bắt đầu
 
@@ -24,7 +26,22 @@ Setup trên Windows x64, tại thư mục chứa `compose.yaml`:
 powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/setup_team.ps1
 ```
 
-Vào shell phát triển sau setup: `docker compose run --rm dev`. [Kết quả setup local](docs/local_setup_result.md) chỉ xác nhận máy đã kiểm tra, không thay thế xác nhận của các thành viên khác hoặc cloud smoke.
+Vào shell phát triển sau setup: `docker compose run --rm dev`. [Kết quả setup local](docs/person1/setup/local_setup_result.md) chỉ xác nhận máy đã kiểm tra, không thay thế xác nhận của các thành viên khác hoặc cloud smoke.
+
+Để editor resolve `yaml`, `pytest` và `ingestion.profile_input`, dùng Python
+3.11 trong `.venv` của dự án và cài dependencies bằng một trong hai lệnh:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements.txt
+uv pip install --python .venv/Scripts/python.exe --require-hashes -r requirements.txt
+```
+
+Lệnh chạy profiler với đầy đủ arguments cho uv/pip/Docker nằm trong
+[runbook](docs/person1/ingestion/runbook.md).
+Cả ba dùng chung output `docs/person1/evidence/phase0-profile.json`; team
+chọn công cụ phù hợp, không tách kết quả theo pip/uv.
+Cấu hình `.vscode/settings.json` đã khai báo interpreter và đường dẫn `src/`.
+Xem [cài dependencies cho editor và kết quả kiểm tra](docs/person1/setup/dependencies.md).
 
 ## Cấu trúc
 
@@ -41,10 +58,13 @@ bigdata_project/
 ├── docker/Dockerfile         Image runtime chung, base image khóa digest
 ├── contracts/                Quy ước CLI, manifest và bàn giao dữ liệu
 ├── requirements/             Lock dependency chung và quy ước theo role
+├── requirements.txt          Entry point cài dependency từ lock chung
 ├── src/common/               Helper Spark local dùng chung đã có
 ├── scripts/                  Setup Windows, activation tools và kiểm tra
 ├── tests/environment/        3 tests cho môi trường chung đã có
-├── tests/fixtures/           Hướng dẫn fixture nghiệp vụ, chưa có bộ fixture
+├── src/ingestion/            Health check CSV mẫu, null/duplicate/parseability/rules
+├── tests/ingestion/          Tests profiler/CSV/scope và failure paths
+├── tests/fixtures/           Bronze fixture tổng hợp ban đầu và hướng dẫn
 ├── .github/                  2 CI workflows, PR template, CODEOWNERS example
 ├── data/raw/                 Dataset gốc local, không commit
 ├── data/samples/             Mẫu dữ liệu local, không commit
@@ -73,4 +93,4 @@ Máy không có PowerShell có thể dùng kết quả CI cho repository check. 
 
 ## Dataset theo plan
 
-Kaggle **eCommerce Behavior Data from Multi-Category Store**, phạm vi tháng 10–11/2019. Bộ khung này chưa chứa dataset. M1 sẽ xác nhận nguồn và cách chia sẻ dữ liệu khi triển khai phần data.
+Kaggle [eCommerce Behavior Data from Multi-Category Store](https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store), phạm vi tháng 10–11/2019. Dữ liệu thật nằm local trong `data/raw/`, được Git ignore. Phase 0 đã có health check, profiling và fixture tổng hợp; xem [kết quả đối chiếu plan](docs/person1/ingestion/phase0_results.md) và [lệnh tái lập](docs/person1/ingestion/runbook.md). Mặc định kiểm tra 10.000 records đầu mỗi file, không hash toàn bộ source; báo null/blank, duplicate, parseability, rules, phân bố giá/cardinality và độ phủ ngày/event type. Kết quả mẫu không xác nhận toàn bộ source sạch.

@@ -520,4 +520,4 @@ Lấy image ID để ghi evidence:
 docker image inspect bigdata-project-runtime:0.1.0 --format '{{.Id}}'
 ```
 
-Chỉ ghi kết quả đã chạy. GCP/IAM chưa kiểm tra thì ghi rõ chưa kiểm tra. Xem [kết quả setup máy hiện tại](local_setup_result.md), [checklist đồng bộ](team_sync.md) và [giải thích cấu trúc repo](project_structure.md).
+Chỉ ghi kết quả đã chạy. GCP/IAM chưa kiểm tra thì ghi rõ chưa kiểm tra. Xem [kết quả setup máy hiện tại](person1/setup/local_setup_result.md), [checklist đồng bộ](team_sync.md) và [giải thích cấu trúc repo](project_structure.md).

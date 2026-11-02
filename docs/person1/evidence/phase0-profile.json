@@ -1,0 +1,1101 @@
+{
+  "profile_version": 3,
+  "status": "completed",
+  "stage": "source_profile",
+  "health_status": "warn",
+  "health_rules": {
+    "valid_event_types": [
+      "view",
+      "cart",
+      "remove_from_cart",
+      "purchase"
+    ],
+    "minimum_price": 0,
+    "source_session_max_length": 128,
+    "max_issue_examples": 5
+  },
+  "run_id": "phase0-profile-20261102",
+  "attempt_id": "01",
+  "created_at": "2026-11-02T10:38:34.413391+00:00",
+  "source": {
+    "name": "eCommerce Behavior Data from Multi-Category Store",
+    "source": "Kaggle",
+    "source_url": "https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store",
+    "months": [
+      "2019-10",
+      "2019-11"
+    ]
+  },
+  "config_sha256": "664db359ebe183e65023a7d3de4d0e31e0b97c51a40d9eed58fd723290ce854f",
+  "parser": {
+    "encoding": "utf-8-sig",
+    "delimiter": ",",
+    "quotechar": "\"",
+    "doublequote": true,
+    "escapechar": null,
+    "multiline": true,
+    "strict": true,
+    "null_policy": "empty_field_only"
+  },
+  "files": [
+    {
+      "path": "data/raw/2019-Oct.csv",
+      "byte_size": 5668612855,
+      "sha256": null,
+      "checksum_scope": "not_computed",
+      "sample_content_sha256": "37162df8051b8efffafaef77ecfbd61b1f1a313abba3996297f06cb0b63053e1",
+      "sample_checksum_scope": "canonical_csv_records_in_order_no_header",
+      "header": [
+        "event_time",
+        "event_type",
+        "product_id",
+        "category_id",
+        "category_code",
+        "brand",
+        "price",
+        "user_id",
+        "user_session"
+      ],
+      "raw_schema": [
+        {
+          "name": "event_time",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "product_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "category_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "category_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "brand",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "price",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "user_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "user_session",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "scope": {
+        "kind": "sample",
+        "selection": "first_logical_records",
+        "max_records": 10000,
+        "csv_bytes_read_including_buffering": 1343488,
+        "reached_eof": false,
+        "total_source_records": null
+      },
+      "counts": {
+        "records_profiled": 10000,
+        "well_formed_records": 10000,
+        "malformed_records": 0,
+        "field_count_distribution": {
+          "9": 10000
+        }
+      },
+      "malformed_examples": [],
+      "field_metrics_scope": "well_formed_records_only",
+      "null_counts": {
+        "event_time": 0,
+        "event_type": 0,
+        "product_id": 0,
+        "category_id": 0,
+        "category_code": 3277,
+        "brand": 1442,
+        "price": 0,
+        "user_id": 0,
+        "user_session": 0
+      },
+      "null_rates": {
+        "event_time": 0.0,
+        "event_type": 0.0,
+        "product_id": 0.0,
+        "category_id": 0.0,
+        "category_code": 0.3277,
+        "brand": 0.1442,
+        "price": 0.0,
+        "user_id": 0.0,
+        "user_session": 0.0
+      },
+      "blank_counts": {
+        "event_time": 0,
+        "event_type": 0,
+        "product_id": 0,
+        "category_id": 0,
+        "category_code": 0,
+        "brand": 0,
+        "price": 0,
+        "user_id": 0,
+        "user_session": 0
+      },
+      "parseability": {
+        "event_time": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        },
+        "product_id": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        },
+        "category_id": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        },
+        "price": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        },
+        "user_id": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        }
+      },
+      "descriptive_statistics": {
+        "scope": "checked_records_only_no_population_estimates",
+        "price_scope": "finite_prices_including_otherwise_invalid_rows",
+        "price": {
+          "count": 10000,
+          "min": 0.0,
+          "max": 2574.07,
+          "mean": 294.079982,
+          "percentiles": {
+            "p25": 62.94,
+            "p50": 159.33,
+            "p75": 362.94,
+            "p95": 1016.73,
+            "p99": 1747.79
+          },
+          "percentile_method": "linear_interpolation_at_(n-1)*p",
+          "zero_count": 11,
+          "negative_count": 0,
+          "outliers": {
+            "method": "outside_p25_minus_1.5_IQR_or_p75_plus_1.5_IQR",
+            "lower_bound": -387.06,
+            "upper_bound": 812.94,
+            "count": 888,
+            "interpretation": "descriptive_only_not_a_rejection_rule"
+          }
+        },
+        "distinct_counts": {
+          "user_id": 2867,
+          "product_id": 4148,
+          "category_id": 372,
+          "category_code": 103,
+          "brand": 671
+        },
+        "distinct_policy": "positive_BIGINT_ids_nonblank_raw_categories_brands",
+        "by_date_utc": {
+          "2019-10-01": {
+            "records": 10000,
+            "invalid_records": 0,
+            "duplicate_records": 4,
+            "null_counts": {
+              "event_time": 0,
+              "event_type": 0,
+              "product_id": 0,
+              "category_id": 0,
+              "category_code": 3277,
+              "brand": 1442,
+              "price": 0,
+              "user_id": 0,
+              "user_session": 0
+            },
+            "null_rates": {
+              "event_time": 0.0,
+              "event_type": 0.0,
+              "product_id": 0.0,
+              "category_id": 0.0,
+              "category_code": 0.3277,
+              "brand": 0.1442,
+              "price": 0.0,
+              "user_id": 0.0,
+              "user_session": 0.0
+            },
+            "price_statistics": {
+              "count": 10000,
+              "min": 0.0,
+              "max": 2574.07,
+              "mean": 294.079982,
+              "percentiles": {
+                "p25": 62.94,
+                "p50": 159.33,
+                "p75": 362.94,
+                "p95": 1016.73,
+                "p99": 1747.79
+              },
+              "percentile_method": "linear_interpolation_at_(n-1)*p",
+              "zero_count": 11,
+              "negative_count": 0,
+              "outliers": {
+                "method": "outside_p25_minus_1.5_IQR_or_p75_plus_1.5_IQR",
+                "lower_bound": -387.06,
+                "upper_bound": 812.94,
+                "count": 888,
+                "interpretation": "descriptive_only_not_a_rejection_rule"
+              }
+            }
+          }
+        },
+        "by_event_type": [
+          {
+            "event_type": "cart",
+            "records": 97,
+            "invalid_records": 0,
+            "duplicate_records": 0,
+            "null_counts": {
+              "event_time": 0,
+              "event_type": 0,
+              "product_id": 0,
+              "category_id": 0,
+              "category_code": 10,
+              "brand": 0,
+              "price": 0,
+              "user_id": 0,
+              "user_session": 0
+            },
+            "null_rates": {
+              "event_time": 0.0,
+              "event_type": 0.0,
+              "product_id": 0.0,
+              "category_id": 0.0,
+              "category_code": 0.10309278350515463,
+              "brand": 0.0,
+              "price": 0.0,
+              "user_id": 0.0,
+              "user_session": 0.0
+            },
+            "price_statistics": {
+              "count": 97,
+              "min": 9.99,
+              "max": 1747.79,
+              "mean": 439.7157731958763,
+              "percentiles": {
+                "p25": 130.76,
+                "p50": 185.71,
+                "p75": 604.88,
+                "p95": 1747.79,
+                "p99": 1747.79
+              },
+              "percentile_method": "linear_interpolation_at_(n-1)*p",
+              "zero_count": 0,
+              "negative_count": 0,
+              "outliers": {
+                "method": "outside_p25_minus_1.5_IQR_or_p75_plus_1.5_IQR",
+                "lower_bound": -580.4200000000001,
+                "upper_bound": 1316.06,
+                "count": 12,
+                "interpretation": "descriptive_only_not_a_rejection_rule"
+              }
+            }
+          },
+          {
+            "event_type": "purchase",
+            "records": 118,
+            "invalid_records": 0,
+            "duplicate_records": 0,
+            "null_counts": {
+              "event_time": 0,
+              "event_type": 0,
+              "product_id": 0,
+              "category_id": 0,
+              "category_code": 26,
+              "brand": 12,
+              "price": 0,
+              "user_id": 0,
+              "user_session": 0
+            },
+            "null_rates": {
+              "event_time": 0.0,
+              "event_type": 0.0,
+              "product_id": 0.0,
+              "category_id": 0.0,
+              "category_code": 0.22033898305084745,
+              "brand": 0.1016949152542373,
+              "price": 0.0,
+              "user_id": 0.0,
+              "user_session": 0.0
+            },
+            "price_statistics": {
+              "count": 118,
+              "min": 0.88,
+              "max": 1747.79,
+              "mean": 303.0272881355932,
+              "percentiles": {
+                "p25": 89.41999999999999,
+                "p50": 174.76,
+                "p75": 366.05,
+                "p95": 975.57,
+                "p99": 1597.2748999999997
+              },
+              "percentile_method": "linear_interpolation_at_(n-1)*p",
+              "zero_count": 0,
+              "negative_count": 0,
+              "outliers": {
+                "method": "outside_p25_minus_1.5_IQR_or_p75_plus_1.5_IQR",
+                "lower_bound": -325.525,
+                "upper_bound": 780.995,
+                "count": 14,
+                "interpretation": "descriptive_only_not_a_rejection_rule"
+              }
+            }
+          },
+          {
+            "event_type": "view",
+            "records": 9785,
+            "invalid_records": 0,
+            "duplicate_records": 4,
+            "null_counts": {
+              "event_time": 0,
+              "event_type": 0,
+              "product_id": 0,
+              "category_id": 0,
+              "category_code": 3241,
+              "brand": 1430,
+              "price": 0,
+              "user_id": 0,
+              "user_session": 0
+            },
+            "null_rates": {
+              "event_time": 0.0,
+              "event_type": 0.0,
+              "product_id": 0.0,
+              "category_id": 0.0,
+              "category_code": 0.3312212570260603,
+              "brand": 0.14614205416453754,
+              "price": 0.0,
+              "user_id": 0.0,
+              "user_session": 0.0
+            },
+            "price_statistics": {
+              "count": 9785,
+              "min": 0.0,
+              "max": 2574.07,
+              "mean": 292.5283771078181,
+              "percentiles": {
+                "p25": 62.27,
+                "p50": 158.56,
+                "p75": 362.43,
+                "p95": 1013.36,
+                "p99": 1747.79
+              },
+              "percentile_method": "linear_interpolation_at_(n-1)*p",
+              "zero_count": 11,
+              "negative_count": 0,
+              "outliers": {
+                "method": "outside_p25_minus_1.5_IQR_or_p75_plus_1.5_IQR",
+                "lower_bound": -387.97,
+                "upper_bound": 812.6700000000001,
+                "count": 857,
+                "interpretation": "descriptive_only_not_a_rejection_rule"
+              }
+            }
+          }
+        ]
+      },
+      "health": {
+        "status": "warn",
+        "no_records": false,
+        "invalid_records": 0,
+        "valid_records_before_dedup": 10000,
+        "valid_unique_records": 9996,
+        "duplicate_records": 4,
+        "valid_duplicate_records": 4,
+        "duplicate_scope": "within_this_file_checked_records",
+        "duplicate_policy": "fixed_order_raw_fields_with_explicit_nulls",
+        "duplicate_examples": [
+          {
+            "record_number": 3831,
+            "first_record_number": 3830
+          },
+          {
+            "record_number": 3832,
+            "first_record_number": 3830
+          },
+          {
+            "record_number": 3833,
+            "first_record_number": 3830
+          },
+          {
+            "record_number": 8567,
+            "first_record_number": 8565
+          }
+        ],
+        "warning_records": 3828,
+        "rule_violation_counts": {
+          "invalid_event_time": 0,
+          "outside_study_months": 0,
+          "invalid_event_type": 0,
+          "invalid_product_id": 0,
+          "invalid_category_id": 0,
+          "invalid_user_id": 0,
+          "invalid_price": 0,
+          "non_finite_price": 0,
+          "negative_price": 0
+        },
+        "warning_counts": {
+          "missing_brand": 1442,
+          "missing_category_code": 3277,
+          "invalid_source_user_session": 0
+        },
+        "issue_examples": [
+          {
+            "record_number": 1,
+            "failures": [],
+            "warnings": [
+              "missing_category_code"
+            ]
+          },
+          {
+            "record_number": 3,
+            "failures": [],
+            "warnings": [
+              "missing_brand"
+            ]
+          },
+          {
+            "record_number": 7,
+            "failures": [],
+            "warnings": [
+              "missing_category_code"
+            ]
+          },
+          {
+            "record_number": 8,
+            "failures": [],
+            "warnings": [
+              "missing_category_code"
+            ]
+          },
+          {
+            "record_number": 14,
+            "failures": [],
+            "warnings": [
+              "missing_category_code"
+            ]
+          }
+        ],
+        "reconciliation_passed": true
+      },
+      "event_type_counts": {
+        "cart": 97,
+        "purchase": 118,
+        "view": 9785
+      },
+      "event_time": {
+        "timezone": "UTC",
+        "format": "%Y-%m-%d %H:%M:%S UTC",
+        "min": "2019-10-01T00:00:00+00:00",
+        "max": "2019-10-01T02:37:18+00:00",
+        "null_count": 0,
+        "invalid_count": 0,
+        "month_counts": {
+          "2019-10": 10000
+        }
+      }
+    },
+    {
+      "path": "data/raw/2019-Nov.csv",
+      "byte_size": 9006762395,
+      "sha256": null,
+      "checksum_scope": "not_computed",
+      "sample_content_sha256": "5b1f1df3fead15635c1af70d3b444c7f1813ad22539d16cf7a8cef7bc283f7d8",
+      "sample_checksum_scope": "canonical_csv_records_in_order_no_header",
+      "header": [
+        "event_time",
+        "event_type",
+        "product_id",
+        "category_id",
+        "category_code",
+        "brand",
+        "price",
+        "user_id",
+        "user_session"
+      ],
+      "raw_schema": [
+        {
+          "name": "event_time",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "event_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "product_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "category_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "category_code",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "brand",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "price",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "user_id",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "user_session",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "scope": {
+        "kind": "sample",
+        "selection": "first_logical_records",
+        "max_records": 10000,
+        "csv_bytes_read_including_buffering": 1327104,
+        "reached_eof": false,
+        "total_source_records": null
+      },
+      "counts": {
+        "records_profiled": 10000,
+        "well_formed_records": 10000,
+        "malformed_records": 0,
+        "field_count_distribution": {
+          "9": 10000
+        }
+      },
+      "malformed_examples": [],
+      "field_metrics_scope": "well_formed_records_only",
+      "null_counts": {
+        "event_time": 0,
+        "event_type": 0,
+        "product_id": 0,
+        "category_id": 0,
+        "category_code": 3741,
+        "brand": 1798,
+        "price": 0,
+        "user_id": 0,
+        "user_session": 0
+      },
+      "null_rates": {
+        "event_time": 0.0,
+        "event_type": 0.0,
+        "product_id": 0.0,
+        "category_id": 0.0,
+        "category_code": 0.3741,
+        "brand": 0.1798,
+        "price": 0.0,
+        "user_id": 0.0,
+        "user_session": 0.0
+      },
+      "blank_counts": {
+        "event_time": 0,
+        "event_type": 0,
+        "product_id": 0,
+        "category_id": 0,
+        "category_code": 0,
+        "brand": 0,
+        "price": 0,
+        "user_id": 0,
+        "user_session": 0
+      },
+      "parseability": {
+        "event_time": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        },
+        "product_id": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        },
+        "category_id": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        },
+        "price": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        },
+        "user_id": {
+          "missing": 0,
+          "parseable": 10000,
+          "unparseable": 0
+        }
+      },
+      "descriptive_statistics": {
+        "scope": "checked_records_only_no_population_estimates",
+        "price_scope": "finite_prices_including_otherwise_invalid_rows",
+        "price": {
+          "count": 10000,
+          "min": 0.0,
+          "max": 2574.07,
+          "mean": 302.422815,
+          "percentiles": {
+            "p25": 64.33,
+            "p50": 169.835,
+            "p75": 379.42,
+            "p95": 1029.3814999999997,
+            "p99": 1750.11
+          },
+          "percentile_method": "linear_interpolation_at_(n-1)*p",
+          "zero_count": 2,
+          "negative_count": 0,
+          "outliers": {
+            "method": "outside_p25_minus_1.5_IQR_or_p75_plus_1.5_IQR",
+            "lower_bound": -408.30500000000006,
+            "upper_bound": 852.0550000000001,
+            "count": 872,
+            "interpretation": "descriptive_only_not_a_rejection_rule"
+          }
+        },
+        "distinct_counts": {
+          "user_id": 2119,
+          "product_id": 4270,
+          "category_id": 360,
+          "category_code": 97,
+          "brand": 664
+        },
+        "distinct_policy": "positive_BIGINT_ids_nonblank_raw_categories_brands",
+        "by_date_utc": {
+          "2019-11-01": {
+            "records": 10000,
+            "invalid_records": 0,
+            "duplicate_records": 0,
+            "null_counts": {
+              "event_time": 0,
+              "event_type": 0,
+              "product_id": 0,
+              "category_id": 0,
+              "category_code": 3741,
+              "brand": 1798,
+              "price": 0,
+              "user_id": 0,
+              "user_session": 0
+            },
+            "null_rates": {
+              "event_time": 0.0,
+              "event_type": 0.0,
+              "product_id": 0.0,
+              "category_id": 0.0,
+              "category_code": 0.3741,
+              "brand": 0.1798,
+              "price": 0.0,
+              "user_id": 0.0,
+              "user_session": 0.0
+            },
+            "price_statistics": {
+              "count": 10000,
+              "min": 0.0,
+              "max": 2574.07,
+              "mean": 302.422815,
+              "percentiles": {
+                "p25": 64.33,
+                "p50": 169.835,
+                "p75": 379.42,
+                "p95": 1029.3814999999997,
+                "p99": 1750.11
+              },
+              "percentile_method": "linear_interpolation_at_(n-1)*p",
+              "zero_count": 2,
+              "negative_count": 0,
+              "outliers": {
+                "method": "outside_p25_minus_1.5_IQR_or_p75_plus_1.5_IQR",
+                "lower_bound": -408.30500000000006,
+                "upper_bound": 852.0550000000001,
+                "count": 872,
+                "interpretation": "descriptive_only_not_a_rejection_rule"
+              }
+            }
+          }
+        },
+        "by_event_type": [
+          {
+            "event_type": "cart",
+            "records": 93,
+            "invalid_records": 0,
+            "duplicate_records": 0,
+            "null_counts": {
+              "event_time": 0,
+              "event_type": 0,
+              "product_id": 0,
+              "category_id": 0,
+              "category_code": 12,
+              "brand": 1,
+              "price": 0,
+              "user_id": 0,
+              "user_session": 0
+            },
+            "null_rates": {
+              "event_time": 0.0,
+              "event_type": 0.0,
+              "product_id": 0.0,
+              "category_id": 0.0,
+              "category_code": 0.12903225806451613,
+              "brand": 0.010752688172043012,
+              "price": 0.0,
+              "user_id": 0.0,
+              "user_session": 0.0
+            },
+            "price_statistics": {
+              "count": 93,
+              "min": 22.8,
+              "max": 1768.37,
+              "mean": 448.3965591397849,
+              "percentiles": {
+                "p25": 142.84,
+                "p50": 347.49,
+                "p75": 488.8,
+                "p95": 1568.3419999999996,
+                "p99": 1673.6007999999997
+              },
+              "percentile_method": "linear_interpolation_at_(n-1)*p",
+              "zero_count": 0,
+              "negative_count": 0,
+              "outliers": {
+                "method": "outside_p25_minus_1.5_IQR_or_p75_plus_1.5_IQR",
+                "lower_bound": -376.1,
+                "upper_bound": 1007.74,
+                "count": 12,
+                "interpretation": "descriptive_only_not_a_rejection_rule"
+              }
+            }
+          },
+          {
+            "event_type": "purchase",
+            "records": 102,
+            "invalid_records": 0,
+            "duplicate_records": 0,
+            "null_counts": {
+              "event_time": 0,
+              "event_type": 0,
+              "product_id": 0,
+              "category_id": 0,
+              "category_code": 26,
+              "brand": 8,
+              "price": 0,
+              "user_id": 0,
+              "user_session": 0
+            },
+            "null_rates": {
+              "event_time": 0.0,
+              "event_type": 0.0,
+              "product_id": 0.0,
+              "category_id": 0.0,
+              "category_code": 0.2549019607843137,
+              "brand": 0.0784313725490196,
+              "price": 0.0,
+              "user_id": 0.0,
+              "user_session": 0.0
+            },
+            "price_statistics": {
+              "count": 102,
+              "min": 22.8,
+              "max": 1665.36,
+              "mean": 355.31813725490196,
+              "percentiles": {
+                "p25": 88.7375,
+                "p50": 195.20499999999998,
+                "p75": 488.8,
+                "p95": 1348.61,
+                "p99": 1665.36
+              },
+              "percentile_method": "linear_interpolation_at_(n-1)*p",
+              "zero_count": 0,
+              "negative_count": 0,
+              "outliers": {
+                "method": "outside_p25_minus_1.5_IQR_or_p75_plus_1.5_IQR",
+                "lower_bound": -511.35625,
+                "upper_bound": 1088.89375,
+                "count": 8,
+                "interpretation": "descriptive_only_not_a_rejection_rule"
+              }
+            }
+          },
+          {
+            "event_type": "view",
+            "records": 9805,
+            "invalid_records": 0,
+            "duplicate_records": 0,
+            "null_counts": {
+              "event_time": 0,
+              "event_type": 0,
+              "product_id": 0,
+              "category_id": 0,
+              "category_code": 3703,
+              "brand": 1789,
+              "price": 0,
+              "user_id": 0,
+              "user_session": 0
+            },
+            "null_rates": {
+              "event_time": 0.0,
+              "event_type": 0.0,
+              "product_id": 0.0,
+              "category_id": 0.0,
+              "category_code": 0.37766445690973993,
+              "brand": 0.18245792962774096,
+              "price": 0.0,
+              "user_id": 0.0,
+              "user_session": 0.0
+            },
+            "price_statistics": {
+              "count": 9805,
+              "min": 0.0,
+              "max": 2574.07,
+              "mean": 300.4879979602244,
+              "percentiles": {
+                "p25": 64.02,
+                "p50": 168.27,
+                "p75": 374.36,
+                "p95": 1029.37,
+                "p99": 1750.11
+              },
+              "percentile_method": "linear_interpolation_at_(n-1)*p",
+              "zero_count": 2,
+              "negative_count": 0,
+              "outliers": {
+                "method": "outside_p25_minus_1.5_IQR_or_p75_plus_1.5_IQR",
+                "lower_bound": -401.49000000000007,
+                "upper_bound": 839.8700000000001,
+                "count": 868,
+                "interpretation": "descriptive_only_not_a_rejection_rule"
+              }
+            }
+          }
+        ]
+      },
+      "health": {
+        "status": "warn",
+        "no_records": false,
+        "invalid_records": 0,
+        "valid_records_before_dedup": 10000,
+        "valid_unique_records": 10000,
+        "duplicate_records": 0,
+        "valid_duplicate_records": 0,
+        "duplicate_scope": "within_this_file_checked_records",
+        "duplicate_policy": "fixed_order_raw_fields_with_explicit_nulls",
+        "duplicate_examples": [],
+        "warning_records": 4475,
+        "rule_violation_counts": {
+          "invalid_event_time": 0,
+          "outside_study_months": 0,
+          "invalid_event_type": 0,
+          "invalid_product_id": 0,
+          "invalid_category_id": 0,
+          "invalid_user_id": 0,
+          "invalid_price": 0,
+          "non_finite_price": 0,
+          "negative_price": 0
+        },
+        "warning_counts": {
+          "missing_brand": 1798,
+          "missing_category_code": 3741,
+          "invalid_source_user_session": 0
+        },
+        "issue_examples": [
+          {
+            "record_number": 3,
+            "failures": [],
+            "warnings": [
+              "missing_category_code"
+            ]
+          },
+          {
+            "record_number": 8,
+            "failures": [],
+            "warnings": [
+              "missing_category_code"
+            ]
+          },
+          {
+            "record_number": 9,
+            "failures": [],
+            "warnings": [
+              "missing_category_code"
+            ]
+          },
+          {
+            "record_number": 11,
+            "failures": [],
+            "warnings": [
+              "missing_brand"
+            ]
+          },
+          {
+            "record_number": 12,
+            "failures": [],
+            "warnings": [
+              "missing_brand"
+            ]
+          }
+        ],
+        "reconciliation_passed": true
+      },
+      "event_type_counts": {
+        "cart": 93,
+        "purchase": 102,
+        "view": 9805
+      },
+      "event_time": {
+        "timezone": "UTC",
+        "format": "%Y-%m-%d %H:%M:%S UTC",
+        "min": "2019-11-01T00:00:00+00:00",
+        "max": "2019-11-01T00:56:00+00:00",
+        "null_count": 0,
+        "invalid_count": 0,
+        "month_counts": {
+          "2019-11": 10000
+        }
+      }
+    }
+  ],
+  "coverage": {
+    "declared_months": [
+      "2019-10",
+      "2019-11"
+    ],
+    "observed_months": [
+      "2019-10",
+      "2019-11"
+    ],
+    "missing_months": [],
+    "required_event_types": [
+      "view",
+      "cart",
+      "purchase"
+    ],
+    "observed_event_types": [
+      "cart",
+      "purchase",
+      "view"
+    ],
+    "missing_required_event_types": [],
+    "required_month_and_event_coverage_satisfied": true,
+    "observed_dates_utc": [
+      "2019-10-01",
+      "2019-11-01"
+    ],
+    "observed_study_days": 2,
+    "expected_calendar_days": 61,
+    "unobserved_dates_utc": [
+      "2019-10-02",
+      "2019-10-03",
+      "2019-10-04",
+      "2019-10-05",
+      "2019-10-06",
+      "2019-10-07",
+      "2019-10-08",
+      "2019-10-09",
+      "2019-10-10",
+      "2019-10-11",
+      "2019-10-12",
+      "2019-10-13",
+      "2019-10-14",
+      "2019-10-15",
+      "2019-10-16",
+      "2019-10-17",
+      "2019-10-18",
+      "2019-10-19",
+      "2019-10-20",
+      "2019-10-21",
+      "2019-10-22",
+      "2019-10-23",
+      "2019-10-24",
+      "2019-10-25",
+      "2019-10-26",
+      "2019-10-27",
+      "2019-10-28",
+      "2019-10-29",
+      "2019-10-30",
+      "2019-10-31",
+      "2019-11-02",
+      "2019-11-03",
+      "2019-11-04",
+      "2019-11-05",
+      "2019-11-06",
+      "2019-11-07",
+      "2019-11-08",
+      "2019-11-09",
+      "2019-11-10",
+      "2019-11-11",
+      "2019-11-12",
+      "2019-11-13",
+      "2019-11-14",
+      "2019-11-15",
+      "2019-11-16",
+      "2019-11-17",
+      "2019-11-18",
+      "2019-11-19",
+      "2019-11-20",
+      "2019-11-21",
+      "2019-11-22",
+      "2019-11-23",
+      "2019-11-24",
+      "2019-11-25",
+      "2019-11-26",
+      "2019-11-27",
+      "2019-11-28",
+      "2019-11-29",
+      "2019-11-30"
+    ],
+    "all_calendar_days_observed": false,
+    "representativeness": "not_established_by_bounded_prefix_samples",
+    "purpose": "phase0_source_profiling_not_ML_or_full_ETL_input"
+  },
+  "validation": {
+    "status": "passed",
+    "checks": [
+      "reconciliation",
+      "schema",
+      "parseability",
+      "groups",
+      "price",
+      "sample_digest"
+    ]
+  }
+}
