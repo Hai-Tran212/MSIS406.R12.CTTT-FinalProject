@@ -6,11 +6,15 @@ on:
       - docker/**
       - compose.yaml
       - requirements/common.*
+      - requirements.txt
       - configs/toolchain.lock.json
       - configs/project.yaml
       - src/common/**
+      - src/ingestion/**
       - scripts/spark_smoke.py
       - tests/environment/**
+      - tests/ingestion/**
+      - tests/fixtures/**
       - pyproject.toml
       - .flake8
       - .gitignore
@@ -21,6 +25,44 @@ permissions:
   contents: read
 
 jobs:
+  python-installers:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        installer: [pip, uv]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install and test with pip
+        if: matrix.installer == 'pip'
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./.venv/Scripts/python.exe -m pip install --require-hashes -r requirements.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./.venv/Scripts/python.exe -m pip check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./.venv/Scripts/python.exe -m pytest -q tests/ingestion
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install and test with uv
+        if: matrix.installer == 'uv'
+        shell: pwsh
+        run: |
+          python -m pip install uv==0.8.17
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          uv venv .venv --python 3.11
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          uv pip install --python .venv/Scripts/python.exe --require-hashes -r requirements.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          uv pip check --python .venv/Scripts/python.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          uv run python -m pytest -q tests/ingestion
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   local-spark:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -34,3 +76,5 @@ jobs:
         run: docker compose run --rm spark-test
       - name: Shared environment contracts
         run: docker compose run --rm test
+      - name: Source profiling tests
+        run: docker compose run --rm -T dev pytest -q tests/ingestion

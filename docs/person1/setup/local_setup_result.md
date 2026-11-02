@@ -36,7 +36,7 @@ Git/Docker có sẵn được giữ nguyên; CLI được cài dưới `.tools/`
 
 Chưa thực hiện đăng nhập tài khoản cloud, cấu hình IAM/Billing, tạo cluster Dataproc hoặc tải dataset.
 
-Linux/macOS và GitHub-hosted workflow chưa được chạy trong lần xác minh này. Các thành viên làm theo [hướng dẫn setup team](team_setup.md) và ghi kết quả máy riêng.
+Linux/macOS và GitHub-hosted workflow chưa được chạy trong lần xác minh này. Các thành viên làm theo [hướng dẫn setup team](../../team_setup.md) và ghi kết quả máy riêng.
 
 ## Recheck phạm vi setup — 2026-11-02
 

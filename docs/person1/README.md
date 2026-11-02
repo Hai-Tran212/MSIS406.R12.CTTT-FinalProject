@@ -1,0 +1,52 @@
+# Person 1 — Platform và Data
+
+Điểm bắt đầu cho tài liệu M1. Runtime local và profiling Phase 0 đã có
+evidence; Phase 1–2, cloud smoke và full-source runs chưa được xác nhận.
+
+| Category | Đọc khi nào? | Tài liệu |
+|---|---|---|
+| Setup | Xem kết quả setup máy đã kiểm tra | [Local setup result](setup/local_setup_result.md) |
+| Setup — dependencies/editor | Cài requirements và sửa unresolved imports | [Dependency recheck](setup/dependencies.md) |
+| Ingestion — cách chạy | Chạy health check/profiling và hiểu parser/rules/exit codes | [Runbook](ingestion/runbook.md) |
+| Ingestion — kết quả | Xem số liệu, đối chiếu Phase 0 và độ phủ mẫu | [Phase 0 results](ingestion/phase0_results.md) |
+| Evidence | Kiểm tra output JSON hiện tại hoặc lịch sử | [Danh mục bên dưới](#evidence) |
+
+```text
+docs/person1/
+├── README.md
+├── setup/
+│   ├── local_setup_result.md
+│   └── dependencies.md
+├── ingestion/
+│   ├── runbook.md
+│   └── phase0_results.md
+└── evidence/
+    ├── phase0-profile.json
+    └── archive/
+        ├── phase0-source-profile.json
+        └── phase0-data-health.json
+```
+
+Runbook giữ lệnh chạy và chính sách kiểm tra. Trang results giữ số liệu và
+diễn giải của lần chạy. JSON evidence được giữ nguyên nội dung khi tổ chức
+lại thư mục; các bản cũ chuyển vào archive.
+Source profile hiện tại dùng chung `evidence/phase0-profile.json` cho mọi
+cách chạy pip/uv/Docker. Các công cụ này không tạo loại artifact riêng.
+
+## Evidence
+
+| Trạng thái | Artifact | Phạm vi |
+|---|---|---|
+| **Hiện tại — v3** | [phase0-profile.json](evidence/phase0-profile.json) | Health check + descriptive profiling, 10.000 records/file; source hash tắt; checksum của mẫu được ghi riêng |
+| Lịch sử — v2 | [phase0-data-health.json](evidence/archive/phase0-data-health.json) | Health check trước khi bổ sung descriptive statistics |
+| Lịch sử — v1 | [phase0-source-profile.json](evidence/archive/phase0-source-profile.json) | Profile ban đầu và source checksums đã tính trong lần chạy cũ |
+
+## Tài liệu dùng chung
+
+- [Setup runtime](../team_setup.md), [baseline versions](../environment.lock.md).
+- [Hồ sơ xác nhận M1](../setup_verification/member_1.md) theo mẫu chung của team.
+- [Contract bàn giao](../../contracts/README.md), [fixture](../../tests/fixtures/README.md).
+- [Danh mục tài liệu cả dự án](../README.md).
+
+Personal plan trong `.personal/` tiếp tục là tài liệu local được Git ignore;
+code và tài liệu versioned không phụ thuộc vào việc file đó có trong clone.

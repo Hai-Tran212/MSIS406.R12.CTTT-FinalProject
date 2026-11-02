@@ -19,9 +19,10 @@ RUN apt-get update \
     && groupadd --gid "${APP_GID}" bigdata \
     && useradd --uid "${APP_UID}" --gid "${APP_GID}" --create-home --shell /bin/bash bigdata
 WORKDIR /workspace
+COPY requirements.txt /opt/requirements.txt
 COPY requirements/common.txt /opt/requirements/common.txt
 RUN --mount=type=cache,target=/root/.cache/pip \
-    python -m pip install --require-hashes -r /opt/requirements/common.txt \
+    python -m pip install --require-hashes -r /opt/requirements.txt \
     && python -m pip check
 # Explicit runtime inputs: .gitignore applies to Git, not Docker builds.
 COPY configs/ /workspace/configs/

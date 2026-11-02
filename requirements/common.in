@@ -6,3 +6,5 @@ python-dotenv==1.0.1
 pytest==8.3.4
 black==24.10.0
 flake8==7.1.1
+# pytest requires this on Windows; runtime packages remain unchanged on Linux.
+colorama==0.4.6; sys_platform == "win32"

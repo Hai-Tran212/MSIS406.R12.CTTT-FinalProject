@@ -1,0 +1,4 @@
+# Python 3.11. Shared pinned dependencies for local development and Docker.
+# Keep versions/hashes in requirements/common.txt; do not duplicate pins here.
+# Both pip and uv: pass --require-hashes to the install command.
+-r requirements/common.txt
