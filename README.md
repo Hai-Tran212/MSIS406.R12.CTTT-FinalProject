@@ -8,7 +8,7 @@ Repo cung cấp runtime Python/Java/Spark chung, setup Google Cloud CLI, quy ư�
 
 Danh mục: [tài liệu chung](docs/README.md) · [tài liệu Person 1](docs/person1/README.md).
 
-Phạm vi hiện tại là **môi trường chung theo M01–M03 và Phase 0 source profiling**: một runtime image, cấu hình local, checks tối thiểu, profiler và raw fixture ban đầu. Service `dev` mở shell đến khi bạn thoát; `spark-test`, `test`, `quality` chạy checks rồi kết thúc, cùng dùng một image. Contract/manifest và cấu hình cloud hiện là mẫu cho các bước tiếp theo của plan; pipeline nghiệp vụ chưa triển khai.
+Phạm vi hiện tại là **môi trường chung theo M01–M03, Phase 0 source profiling và Phase 1 contract/fixture local**: một runtime image, cấu hình local, profiler, [data contract](configs/data_contract.yaml), expected Silver/quarantine và validator. Service `dev` mở shell đến khi bạn thoát; `spark-test`, `test`, `quality` chạy checks rồi kết thúc, cùng dùng một image. [Phase 1 results](docs/person1/ingestion/phase1_results.md) ghi kết quả và giới hạn kiểm tra; contract chờ M2/M3 review. Pipeline Silver/Spark và cloud thuộc phase tiếp theo.
 
 ## Bắt đầu
 
@@ -59,12 +59,13 @@ bigdata_project/
 ├── contracts/                Quy ước CLI, manifest và bàn giao dữ liệu
 ├── requirements/             Lock dependency chung và quy ước theo role
 ├── requirements.txt          Entry point cài dependency từ lock chung
-├── src/common/               Helper Spark local dùng chung đã có
+├── src/common/               Helper Spark local và validator manifest M1
 ├── scripts/                  Setup Windows, activation tools và kiểm tra
 ├── tests/environment/        3 tests cho môi trường chung đã có
 ├── src/ingestion/            Health check CSV mẫu, null/duplicate/parseability/rules
 ├── tests/ingestion/          Tests profiler/CSV/scope và failure paths
-├── tests/fixtures/           Bronze fixture tổng hợp ban đầu và hướng dẫn
+├── tests/contracts/          Checks contract/expected results/manifest Phase 1
+├── tests/fixtures/           Bronze CSV tổng hợp và expected Silver/quarantine
 ├── .github/                  2 CI workflows, PR template, CODEOWNERS example
 ├── data/raw/                 Dataset gốc local, không commit
 ├── data/samples/             Mẫu dữ liệu local, không commit

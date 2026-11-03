@@ -1,0 +1,94 @@
+{
+  "phase": 1,
+  "status": "passed",
+  "verified_on": "2026-11-03",
+  "timezone": "Asia/Saigon",
+  "scope": "synthetic_fixture_python_only",
+  "run_id": "phase1-contract-20261103",
+  "attempt_id": "02",
+  "contract_version": "1.0.0",
+  "contract_status": "pending_consumer_review",
+  "code_sha": "9b114ce2507ae54c112ff1416c0e615b8fdc0421",
+  "uncommitted_phase1_changes": true,
+  "environment": {
+    "python": "3.11.13",
+    "runtime": "Windows .venv",
+    "new_dependencies": []
+  },
+  "counts": {
+    "etl_input_events": 40,
+    "silver_events": 18,
+    "duplicates_removed": 2,
+    "quarantine_events": 20
+  },
+  "config": {
+    "uri": "configs/data_contract.yaml",
+    "sha256": "2a5e02c5b1d9485b6a56b48f0baeccf2b24bd0d57ff8a42d483172a54d31bd86",
+    "bytes": 6563
+  },
+  "input_sources": [
+    {
+      "uri": "tests/fixtures/bronze_fixture.csv",
+      "sha256": "6f2e54289631b24b654f31d1bfe5d148bfdb75a782288071b90bf7af6dc45c0b",
+      "bytes": 1556
+    },
+    {
+      "uri": "tests/fixtures/bronze_contract_cases.csv",
+      "sha256": "47caa292ee587cf5c9e8ce1b7928eaa5f275189259be051f1dbf81d8adea7db2",
+      "bytes": 1520
+    },
+    {
+      "uri": "tests/fixtures/bronze_expected.json",
+      "sha256": "b10f692c1a6eee2d331c0bc43ce6ed371058e70f1b5c68867f546489c903f87c",
+      "bytes": 26706
+    },
+    {
+      "uri": "configs/project.yaml",
+      "sha256": "664db359ebe183e65023a7d3de4d0e31e0b97c51a40d9eed58fd723290ce854f",
+      "bytes": 899
+    }
+  ],
+  "working_tree_code": [
+    {
+      "uri": "scripts/validate_fixture.py",
+      "sha256": "1e6f68cc72df15cebaab852cb2f20ebe1ba23830edb403b71a8bc6500e102a7a"
+    },
+    {
+      "uri": "src/common/manifest.py",
+      "sha256": "e9d678d75e023ac2095e1da6946be9dde0e8f27f5a1b21b45187bc8a5ed371ec"
+    },
+    {
+      "uri": "src/ingestion/profile_input.py",
+      "sha256": "c05c5ce8da58f9325f4081070b104c4d988d498cd40339e94ebb28b4def27844"
+    },
+    {
+      "uri": "tests/contracts/test_fixture_contract.py",
+      "sha256": "1ef2b488fc8a3b4f5494a271e41c864e53e38107294da6d47ff622bd2ce7a096"
+    }
+  ],
+  "output_checksums": [
+    {
+      "uri": "artifacts/phase1/run_id=phase1-contract-20261103/stage=fixture_contract/attempt_id=02/fixture_result.json",
+      "sha256": "b10f692c1a6eee2d331c0bc43ce6ed371058e70f1b5c68867f546489c903f87c",
+      "bytes": 26706
+    }
+  ],
+  "manifest_path": "artifacts/phase1/run_id=phase1-contract-20261103/stage=fixture_contract/attempt_id=02/manifest.json",
+  "checks": {
+    "pytest_ingestion_and_contracts": {
+      "status": "passed",
+      "tests": 61
+    },
+    "black_check_src_scripts_tests": "passed",
+    "flake8_src_scripts_tests": "passed",
+    "fixture_cli_expected_and_readback": "passed",
+    "local_manifest_cli_checksums": "passed"
+  },
+  "not_verified": [
+    "M2/M3 consumer review",
+    "Phase 1 Docker run (daemon unavailable)",
+    "Spark CSV/Parquet",
+    "real Silver sample",
+    "cloud smoke and cleanup"
+  ]
+}

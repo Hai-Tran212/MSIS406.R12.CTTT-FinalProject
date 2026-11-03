@@ -1,4 +1,4 @@
-# Phase 0 — data health check và profiling
+# Phase 0–1 — profiling, contract và fixture
 
 Ngày: 2026-11-02 (Asia/Saigon). Health check mặc định chỉ đọc **10.000
 logical records đầu mỗi file**, không hash toàn bộ source. Bộ kiểm tra
@@ -119,4 +119,57 @@ Report fixture v3 local: `artifacts/profiles/phase0-fixture-profile-v3.json`.
 băm canonical parsed records đã đọc (không header), không phải checksum toàn
 source. Validator kiểm tra count/schema/parseability/grouped metrics và
 sample digest trước khi publish completed. Phase 1 dùng raw fixture và profile để
-chốt contract/expected Silver/quarantine/validator; không cần input M2/M3.
+chốt contract/expected Silver/quarantine/validator bên dưới; không cần input M2/M3.
+
+## Phase 1 — contract và fixture
+
+[Data contract](../../../configs/data_contract.yaml) là nguồn schema/rules cho
+Silver/quarantine. Study months lấy từ `configs/project.yaml`; không duy trì
+hai bản study window. [Expected result](../../../tests/fixtures/bronze_expected.json)
+chứa JSON biểu diễn typed rows để M1/M2/M3 đọc trước khi có Parquet.
+
+Tại gốc `bigdata_project`, dùng `.venv` đã cài dependencies như Phase 0.
+PowerShell cần `PYTHONPATH=src` vì script import module nội bộ:
+
+```powershell
+$env:PYTHONPATH = 'src'
+$codeSha = git rev-parse HEAD
+.\.venv\Scripts\python.exe scripts/validate_fixture.py --input tests/fixtures/bronze_fixture.csv tests/fixtures/bronze_contract_cases.csv --output artifacts/phase1 --config configs/data_contract.yaml --run-id phase1-contract-20261103 --attempt-id 01 --code-sha $codeSha
+.\.venv\Scripts\python.exe -m common.manifest --manifest artifacts/phase1/run_id=phase1-contract-20261103/stage=fixture_contract/attempt_id=01/manifest.json
+.\.venv\Scripts\python.exe -m pytest -q tests/ingestion tests/contracts
+```
+
+Với uv đã cài cùng lock, thay `.\.venv\Scripts\python.exe` bằng `uv run python`,
+giữ nguyên arguments và output. Docker đã có `PYTHONPATH=/workspace/src`:
+
+```powershell
+$codeSha = git rev-parse HEAD
+docker compose run --rm -T dev python scripts/validate_fixture.py --input tests/fixtures/bronze_fixture.csv tests/fixtures/bronze_contract_cases.csv --output artifacts/phase1 --config configs/data_contract.yaml --run-id phase1-contract-20261103 --attempt-id 01 --code-sha $codeSha
+docker compose run --rm -T dev python -m common.manifest --manifest artifacts/phase1/run_id=phase1-contract-20261103/stage=fixture_contract/attempt_id=01/manifest.json
+docker compose run --rm -T dev pytest -q tests/ingestion tests/contracts
+```
+
+Linux có thể dùng `PYTHONPATH=src .venv/bin/python ...`. Chỉ cần chọn một
+cách chạy. Mỗi lần chạy lại dùng `--attempt-id` mới, ví dụ `02`; attempt đã
+tồn tại sẽ fail thay vì overwrite. `--expected` mặc định là expected JSON
+trong repo. Không sửa expected để làm test pass khi chưa review rule thay đổi.
+
+Thành công: exit 0, in counts **40 = 18 + 2 + 20**, ghi
+`fixture_result.json` và `manifest.json` trong thư mục run/stage/attempt.
+Script so toàn bộ values/schema/nullability, read-back output và xác minh
+manifest/checksums trước khi ghi `status=completed`. Sai expected, CSV/header/
+encoding lỗi, metadata/checksum sai hoặc ghi file thất bại: exit 1, không
+publish completed manifest; lỗi arguments của argparse trả exit 2.
+Thư mục attempt chưa hoàn tất có thể còn lại khi I/O lỗi; chạy attempt mới.
+
+`common.manifest` kiểm tra metadata/đối soát/checksum local; kiểm tra nội dung
+fixture dùng `validate_result(actual, expected, contract)` trong script.
+Timestamp JSON là ISO-8601 UTC; NaN/infinity trong parsed quarantine dùng
+source text để JSON không chứa số không hữu hạn. Session trong Silver luôn
+được derive; source session chỉ giữ audit/validity. Fingerprint Silver dùng
+compact JSON theo contract; không so trực tiếp với digest profiling Phase 0.
+
+Đây là kiểm chứng contract trên synthetic fixture bằng Python, giới hạn 200
+records. Spark CSV/Parquet và dữ liệu thật sẽ được kiểm tra ở Phase 2.
+`code_sha` lấy từ Git HEAD; cần commit thay đổi trước handoff tái lập theo SHA.
+Kết quả thực tế và phần chưa kiểm tra ở [Phase 1 results](phase1_results.md).

@@ -6,8 +6,9 @@
   "code_sha": null,
   "contract_version": null,
   "input_manifests": [],
+  "input_sources": [],
   "config": {"uri": null, "sha256": null},
-  "python_package": {"uri": null, "sha256": null},
+  "python_package": null,
   "output_uri": null,
   "output_checksums": [],
   "counts": {

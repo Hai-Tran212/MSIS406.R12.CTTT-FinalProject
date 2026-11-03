@@ -1,7 +1,8 @@
 # Person 1 — Platform và Data
 
-Điểm bắt đầu cho tài liệu M1. Runtime local và profiling Phase 0 đã có
-evidence; Phase 1–2, cloud smoke và full-source runs chưa được xác nhận.
+Điểm bắt đầu cho tài liệu M1. Runtime local, profiling Phase 0 và contract/
+fixture Phase 1 đã có evidence. Contract chờ consumer review; Phase 2,
+cloud smoke và full-source runs chưa được xác nhận.
 
 | Category | Đọc khi nào? | Tài liệu |
 |---|---|---|
@@ -9,6 +10,7 @@ evidence; Phase 1–2, cloud smoke và full-source runs chưa được xác nh�
 | Setup — dependencies/editor | Cài requirements và sửa unresolved imports | [Dependency recheck](setup/dependencies.md) |
 | Ingestion — cách chạy | Chạy health check/profiling và hiểu parser/rules/exit codes | [Runbook](ingestion/runbook.md) |
 | Ingestion — kết quả | Xem số liệu, đối chiếu Phase 0 và độ phủ mẫu | [Phase 0 results](ingestion/phase0_results.md) |
+| Contract/fixture — kết quả | Schema, expected Silver/quarantine, validator và phần chưa kiểm tra | [Phase 1 results](ingestion/phase1_results.md), [data contract](../../configs/data_contract.yaml) |
 | Evidence | Kiểm tra output JSON hiện tại hoặc lịch sử | [Danh mục bên dưới](#evidence) |
 
 ```text
@@ -19,9 +21,11 @@ docs/person1/
 │   └── dependencies.md
 ├── ingestion/
 │   ├── runbook.md
-│   └── phase0_results.md
+│   ├── phase0_results.md
+│   └── phase1_results.md
 └── evidence/
     ├── phase0-profile.json
+    ├── phase1-validation.json
     └── archive/
         ├── phase0-source-profile.json
         └── phase0-data-health.json
@@ -38,6 +42,7 @@ cách chạy pip/uv/Docker. Các công cụ này không tạo loại artifact ri
 | Trạng thái | Artifact | Phạm vi |
 |---|---|---|
 | **Hiện tại — v3** | [phase0-profile.json](evidence/phase0-profile.json) | Health check + descriptive profiling, 10.000 records/file; source hash tắt; checksum của mẫu được ghi riêng |
+| **Phase 1** | [phase1-validation.json](evidence/phase1-validation.json) | Synthetic fixture: 40 raw = 18 Silver + 2 duplicates + 20 quarantine; validator local |
 | Lịch sử — v2 | [phase0-data-health.json](evidence/archive/phase0-data-health.json) | Health check trước khi bổ sung descriptive statistics |
 | Lịch sử — v1 | [phase0-source-profile.json](evidence/archive/phase0-source-profile.json) | Profile ban đầu và source checksums đã tính trong lần chạy cũ |
 

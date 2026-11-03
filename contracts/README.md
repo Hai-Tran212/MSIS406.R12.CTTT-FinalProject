@@ -1,6 +1,6 @@
 # Hợp đồng chung giữa các module
 
-Trích quy tắc từ general plan mục 9 và cooperation plan mục 5/8. Các quy tắc dưới đây là baseline theo plan. **Schema đầy đủ, fixture, expected result và validator vẫn cần owner triển khai và producer/consumer review để freeze contract v1.**
+Trích quy tắc từ general plan mục 9 và cooperation plan mục 5/8. M1 đã có [data contract v1](../configs/data_contract.yaml), [fixture/expected results](../tests/fixtures/README.md) và validator local cho Phase 1. Contract đang **pending_consumer_review**; chưa ghi nhận M2/M3 review hoặc freeze contract chung. Contracts của các module khác vẫn do owner triển khai.
 
 ## 1. CLI và config
 
@@ -10,12 +10,12 @@ Mỗi executable stage cung cấp giao diện tương đương:
 <stage-command> --input <uri> --output <uri> --config <file-or-uri> --run-id <id> --attempt-id <id>
 ```
 
-Đây là giao diện cần triển khai, chưa phải command có thể chạy trong bộ khung. Stage logic nhận/trả DataFrame hoặc plain data; wrapper I/O mới đọc/ghi cloud. Dùng [quy tắc config](../configs/README.md) thống nhất. Không dùng đường dẫn máy người submit làm đường dẫn trên Dataproc driver; M1 phân phối package/config có version và checksum.
+Phase 1 có `scripts/validate_fixture.py` dùng đủ năm arguments trên và thêm `--code-sha`; lệnh cụ thể ở [runbook](../docs/person1/ingestion/runbook.md#phase-1--contract-và-fixture). Đây là oracle cho fixture nhỏ, chưa phải Silver stage. Stage logic nhận/trả DataFrame hoặc plain data; wrapper I/O mới đọc/ghi cloud. Dùng [quy tắc config](../configs/README.md) thống nhất. Không dùng đường dẫn máy người submit làm đường dẫn trên Dataproc driver; M1 phân phối package/config có version và checksum.
 
 ## 2. Quy tắc dữ liệu phải thống nhất
 
 - Thời gian xử lý là **UTC**; scope dữ liệu là **October–November 2019** theo plan. Cutoff ML, RFM reference date và thresholds phải freeze trong config riêng được review.
-- Raw CSV có đúng chín trường: `event_time`, `event_type`, `product_id`, `category_id`, `category_code`, `brand`, `price`, `user_id`, `user_session`. M1 chốt encoding/parser/quote/escape/header/multiline và quarantine malformed logical records; không tách CSV bằng dấu phẩy đơn thuần.
+- Raw CSV có đúng chín trường theo thứ tự trong [data contract](../configs/data_contract.yaml). File này là nơi định nghĩa field/type/nullability, parser, UTC, error precedence, fingerprint và session; không tách CSV bằng dấu phẩy đơn thuần.
 - Silver giữ raw session ở `source_user_session`; `user_session` là session suy ra nhất quán theo gap 30 phút. Timestamp bằng nhau phân thứ tự bằng `event_fingerprint`; chỉ hứa ổn định trên cùng input snapshot.
 - Đối soát: `raw_count = silver_count + duplicates_removed_count + quarantine_count`.
 - Analytics đọc Silver trực tiếp: `gold/user_rfm` một dòng/purchasing user; `gold/daily_funnel` có grain `event_date, category_code`. Frequency dùng purchase sessions suy ra; monetary là purchase-event value theo giả định dataset.
@@ -37,11 +37,19 @@ Thêm `gs://<approved-bucket>/` phía trước khi dùng cloud. Bronze bất bi�
 
 ## 4. Manifest bàn giao
 
-[Manifest template](stage_manifest.template.json) là mẫu cấu trúc **chưa hoàn tất**; `status=template` và các giá trị `null` không phải output được phép tiêu thụ. Producer/consumer chốt schema/type cụ thể rồi triển khai validator trước tích hợp.
+[Manifest template](stage_manifest.template.json) giữ `status=template`; không được tiêu thụ như output thành công. M1 có [hàm và CLI validator](../src/common/manifest.py) cho `fixture_contract` và `bronze_to_silver`. Các stage khác bổ sung validator của owner khi triển khai; Phase 1 không xây framework nhiều loại manifest.
 
 Manifest thành công cần `status=completed`, stage, run/attempt IDs, code SHA, contract version, input manifest/checksum, config checksum, output URI/checksums, counts và duration. Lỗi exit non-zero; output lỗi/chưa hoàn tất không bàn giao. Tái sử dụng stage chỉ khi code/contract/input/config khớp và validator vẫn pass.
 
 Phân biệt các count ETL input, Silver/quarantine/duplicates, train users/products/interactions, evaluation users/missing predictions, generation users, served users và Firestore write/read-back. Không dùng một count thay cho tất cả.
+
+Quy ước M1 đã chạy local:
+
+- `input_manifests` là danh sách `{uri, sha256}` của manifest upstream. Root fixture không có upstream nên dùng `[]`; `input_sources` ghi `{uri, sha256, bytes}` cho raw fixture, expected result và shared config được đọc.
+- `config` có `{uri, sha256}`; `output_checksums` không rỗng, mỗi phần tử có `{uri, sha256, bytes}`. Checksum là SHA-256 toàn file. Đường dẫn local resolve từ working directory gốc repo.
+- `python_package=null` dành cho fixture local; cloud stage phải ghi URI/checksum package khi Phase 2 triển khai phân phối code. `code_sha` là full Git SHA; thay đổi chưa commit chưa được SHA đó đại diện.
+- M1 bắt buộc bốn count số nguyên không âm: `etl_input_events`, `silver_events`, `duplicates_removed`, `quarantine_events`, cùng phương trình đối soát. Không bắt M1 điền counts ML/serving.
+- CLI `python -m common.manifest --manifest <path>` kiểm tra metadata, đối soát và checksum/size file local. Nó không xác nhận nội dung nghiệp vụ hoặc đọc GCS/Parquet. Nội dung fixture được `validate_result` đối chiếu đầy đủ với expected result trước khi ghi completed manifest.
 
 ## 5. Ownership và acceptance
 

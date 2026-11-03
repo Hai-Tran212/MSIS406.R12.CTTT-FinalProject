@@ -1,0 +1,803 @@
+{
+  "contract_version": "1.0.0",
+  "counts": {
+    "etl_input_events": 40,
+    "silver_events": 18,
+    "duplicates_removed": 2,
+    "quarantine_events": 20
+  },
+  "silver": [
+    {
+      "event_time": "2019-10-01T00:00:00+00:00",
+      "event_type": "view",
+      "product_id": 101,
+      "category_id": 201,
+      "category_code": "electronics.phone",
+      "brand": "example",
+      "price": 10.0,
+      "user_id": 1001,
+      "source_user_session": "source-session-1",
+      "source_user_session_valid": true,
+      "event_fingerprint": "1d435a77ede66626b37f18aa98991e4545a846110bb349fe13efa3b598f11eaf",
+      "user_session": "1001-00000001",
+      "event_date": "2019-10-01"
+    },
+    {
+      "event_time": "2019-10-01T00:29:00+00:00",
+      "event_type": "cart",
+      "product_id": 101,
+      "category_id": 201,
+      "category_code": "electronics.phone",
+      "brand": "example",
+      "price": 10.0,
+      "user_id": 1001,
+      "source_user_session": null,
+      "source_user_session_valid": false,
+      "event_fingerprint": "fdc3ca76a3776f9064dacc6b1ca872374b8c58f6233080999b9d8cbcafc89312",
+      "user_session": "1001-00000001",
+      "event_date": "2019-10-01"
+    },
+    {
+      "event_time": "2019-10-01T00:59:00+00:00",
+      "event_type": "purchase",
+      "product_id": 101,
+      "category_id": 201,
+      "category_code": "electronics.phone",
+      "brand": "example",
+      "price": 10.0,
+      "user_id": 1001,
+      "source_user_session": "source-session-1",
+      "source_user_session_valid": true,
+      "event_fingerprint": "deb510a038672f216cfa5d73e7ba2f5fac2b0e8284e9f1ea1e920da3f4ef8838",
+      "user_session": "1001-00000001",
+      "event_date": "2019-10-01"
+    },
+    {
+      "event_time": "2019-10-01T01:30:00+00:00",
+      "event_type": "view",
+      "product_id": 102,
+      "category_id": 201,
+      "category_code": "unknown",
+      "brand": "example",
+      "price": 0.0,
+      "user_id": 1001,
+      "source_user_session": null,
+      "source_user_session_valid": false,
+      "event_fingerprint": "14340fb95f87ffafdf38c76cb735b93d576d3b9f7584a350d9819f0cc6cdf29f",
+      "user_session": "1001-00000002",
+      "event_date": "2019-10-01"
+    },
+    {
+      "event_time": "2019-11-01T00:00:00+00:00",
+      "event_type": "view",
+      "product_id": 103,
+      "category_id": 202,
+      "category_code": "home,kitchen",
+      "brand": "a \"quoted\" brand",
+      "price": 20.0,
+      "user_id": 1002,
+      "source_user_session": "source-session-2",
+      "source_user_session_valid": true,
+      "event_fingerprint": "1bf30c156f28819c6831983a2463b6493350eb33409fe7e31bac92a26fb20adf",
+      "user_session": "1002-00000001",
+      "event_date": "2019-11-01"
+    },
+    {
+      "event_time": "2019-11-01T00:00:00+00:00",
+      "event_type": "purchase",
+      "product_id": 103,
+      "category_id": 202,
+      "category_code": "home,kitchen",
+      "brand": "a \"quoted\" brand",
+      "price": 20.0,
+      "user_id": 1002,
+      "source_user_session": "other-source",
+      "source_user_session_valid": true,
+      "event_fingerprint": "4237d1f47a6b6162a531fcdd8158ac11f6a7064e8c28ad48035ef1027afe3bfa",
+      "user_session": "1002-00000001",
+      "event_date": "2019-11-01"
+    },
+    {
+      "event_time": "2019-11-01T00:00:00+00:00",
+      "event_type": "cart",
+      "product_id": 103,
+      "category_id": 202,
+      "category_code": "home,kitchen",
+      "brand": "a \"quoted\" brand",
+      "price": 20.0,
+      "user_id": 1002,
+      "source_user_session": null,
+      "source_user_session_valid": false,
+      "event_fingerprint": "8974354d818a0b0d382c5b774d6179bbd3e348976b2c91c030da561fdd8442ac",
+      "user_session": "1002-00000001",
+      "event_date": "2019-11-01"
+    },
+    {
+      "event_time": "2019-11-01T00:05:00+00:00",
+      "event_type": "remove_from_cart",
+      "product_id": 103,
+      "category_id": 202,
+      "category_code": "home,kitchen",
+      "brand": "example",
+      "price": 0.0,
+      "user_id": 1002,
+      "source_user_session": null,
+      "source_user_session_valid": false,
+      "event_fingerprint": "9d920fa539b42ef28d6baf06e0f594e0f59af1451615305c30a71ccfb31fa579",
+      "user_session": "1002-00000001",
+      "event_date": "2019-11-01"
+    },
+    {
+      "event_time": "2019-11-02T00:00:00+00:00",
+      "event_type": "view",
+      "product_id": 110,
+      "category_id": 210,
+      "category_code": "unknown",
+      "brand": "a||b",
+      "price": 1.0,
+      "user_id": 1003,
+      "source_user_session": null,
+      "source_user_session_valid": false,
+      "event_fingerprint": "7aca61d974a3b41a42b2fb4dd699ed35543131b8f8970410c65eecb213dd8083",
+      "user_session": "1003-00000001",
+      "event_date": "2019-11-02"
+    },
+    {
+      "event_time": "2019-11-02T00:00:00+00:00",
+      "event_type": "view",
+      "product_id": 110,
+      "category_id": 210,
+      "category_code": "a||",
+      "brand": "b",
+      "price": 1.0,
+      "user_id": 1003,
+      "source_user_session": null,
+      "source_user_session_valid": false,
+      "event_fingerprint": "bce4b9cbf47d78cc2a8624cb2759832ef3473fb5cfecf3c9216d87a027c3478f",
+      "user_session": "1003-00000001",
+      "event_date": "2019-11-02"
+    },
+    {
+      "event_time": "2019-11-02T00:00:00+00:00",
+      "event_type": "view",
+      "product_id": 110,
+      "category_id": 210,
+      "category_code": "<NULL>",
+      "brand": "a||b",
+      "price": 1.0,
+      "user_id": 1003,
+      "source_user_session": null,
+      "source_user_session_valid": false,
+      "event_fingerprint": "d59bed14a9e27f76ca334673c5e872cbbb48e0fd01f0093316cc0df7e1a20432",
+      "user_session": "1003-00000001",
+      "event_date": "2019-11-02"
+    },
+    {
+      "event_time": "2019-11-02T00:00:00+00:00",
+      "event_type": "view",
+      "product_id": 110,
+      "category_id": 210,
+      "category_code": "a",
+      "brand": "||b",
+      "price": 1.0,
+      "user_id": 1003,
+      "source_user_session": null,
+      "source_user_session_valid": false,
+      "event_fingerprint": "fa5bb509b47805f1d2dba9cadb59b29a3fd8bae613f35b6ae3d1dc33f6db92ba",
+      "user_session": "1003-00000001",
+      "event_date": "2019-11-02"
+    },
+    {
+      "event_time": "2019-11-02T00:00:00+00:00",
+      "event_type": "view",
+      "product_id": 110,
+      "category_id": 210,
+      "category_code": "a||b",
+      "brand": "unknown",
+      "price": 1.0,
+      "user_id": 1003,
+      "source_user_session": null,
+      "source_user_session_valid": false,
+      "event_fingerprint": "fd1786f4ed34c340da2e275f6952766d1434cc331337fb7959e8cad0115a9bd8",
+      "user_session": "1003-00000001",
+      "event_date": "2019-11-02"
+    },
+    {
+      "event_time": "2019-10-31T23:59:59+00:00",
+      "event_type": "view",
+      "product_id": 120,
+      "category_id": 220,
+      "category_code": "home",
+      "brand": "nhãn\nquoted \"brand\"",
+      "price": 5.0,
+      "user_id": 1004,
+      "source_user_session": "source-4",
+      "source_user_session_valid": true,
+      "event_fingerprint": "7fecdff40cabbc98a5d596d26d7b966590797a03300dee2aa6a415a6843550ed",
+      "user_session": "1004-00000001",
+      "event_date": "2019-10-31"
+    },
+    {
+      "event_time": "2019-11-01T00:00:00+00:00",
+      "event_type": "purchase",
+      "product_id": 120,
+      "category_id": 220,
+      "category_code": "home",
+      "brand": "example",
+      "price": 5.0,
+      "user_id": 1004,
+      "source_user_session": null,
+      "source_user_session_valid": false,
+      "event_fingerprint": "9375f30eff7b3ba9ba8a2ff7099427d31b676fb1aa4dcda6973ed913d86030d8",
+      "user_session": "1004-00000001",
+      "event_date": "2019-11-01"
+    },
+    {
+      "event_time": "2019-11-03T00:00:00+00:00",
+      "event_type": "view",
+      "product_id": 130,
+      "category_id": 230,
+      "category_code": "home",
+      "brand": "example",
+      "price": 5.0,
+      "user_id": 1005,
+      "source_user_session": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "source_user_session_valid": false,
+      "event_fingerprint": "0b1b02f7a149ed22b020f34a5decc04002536672a76d06c57a0ec93b8a990f0e",
+      "user_session": "1005-00000001",
+      "event_date": "2019-11-03"
+    },
+    {
+      "event_time": "2019-11-03T00:05:00+00:00",
+      "event_type": "cart",
+      "product_id": 130,
+      "category_id": 230,
+      "category_code": "home",
+      "brand": "example",
+      "price": 5.0,
+      "user_id": 1005,
+      "source_user_session": "bad\tsession",
+      "source_user_session_valid": false,
+      "event_fingerprint": "b241c1101cc0ea42b1b0003548f0b9b5d13c919434b4f1affaa46d332ab1925d",
+      "user_session": "1005-00000001",
+      "event_date": "2019-11-03"
+    },
+    {
+      "event_time": "2019-11-03T00:10:00+00:00",
+      "event_type": "purchase",
+      "product_id": 130,
+      "category_id": 230,
+      "category_code": "home",
+      "brand": "example",
+      "price": 5.0,
+      "user_id": 1005,
+      "source_user_session": "   ",
+      "source_user_session_valid": false,
+      "event_fingerprint": "d59121ea48b55c8b3358b837fc886aa3ba41909fff3fdbb5f4c121f5c07d8b9d",
+      "user_session": "1005-00000001",
+      "event_date": "2019-11-03"
+    }
+  ],
+  "quarantine": [
+    {
+      "source_file": "bronze_contract_cases.csv",
+      "record_number": 11,
+      "error_reason": "invalid_event_time",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"bad-time\",\"event_type\":\"view\",\"product_id\":\"104\",\"category_id\":\"202\",\"category_code\":\"home.kitchen\",\"brand\":\"example\",\"price\":\"5.00\",\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        "bad-time",
+        "view",
+        "104",
+        "202",
+        "home.kitchen",
+        "example",
+        "5.00",
+        "1002",
+        null
+      ],
+      "parsed_values": {
+        "event_time": null,
+        "product_id": 104,
+        "category_id": 202,
+        "price": 5.0,
+        "user_id": 1002
+      }
+    },
+    {
+      "source_file": "bronze_contract_cases.csv",
+      "record_number": 12,
+      "error_reason": "invalid_event_time",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"bad-time\",\"event_type\":\"unknown\",\"product_id\":\"0\",\"category_id\":\"-1\",\"category_code\":\"home\",\"brand\":\"example\",\"price\":\"NaN\",\"user_id\":\"0\",\"user_session\":null}",
+      "raw_fields": [
+        "bad-time",
+        "unknown",
+        "0",
+        "-1",
+        "home",
+        "example",
+        "NaN",
+        "0",
+        null
+      ],
+      "parsed_values": {
+        "event_time": null,
+        "product_id": 0,
+        "category_id": -1,
+        "price": "NaN",
+        "user_id": 0
+      }
+    },
+    {
+      "source_file": "bronze_contract_cases.csv",
+      "record_number": 13,
+      "error_reason": "invalid_product_id",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"2019-11-01 00:00:00 UTC\",\"event_type\":\"view\",\"product_id\":\"0\",\"category_id\":\"202\",\"category_code\":\"home\",\"brand\":\"example\",\"price\":\"5\",\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        "2019-11-01 00:00:00 UTC",
+        "view",
+        "0",
+        "202",
+        "home",
+        "example",
+        "5",
+        "1002",
+        null
+      ],
+      "parsed_values": {
+        "event_time": "2019-11-01T00:00:00+00:00",
+        "product_id": 0,
+        "category_id": 202,
+        "price": 5.0,
+        "user_id": 1002
+      }
+    },
+    {
+      "source_file": "bronze_contract_cases.csv",
+      "record_number": 14,
+      "error_reason": "invalid_category_id",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"2019-11-01 00:00:00 UTC\",\"event_type\":\"view\",\"product_id\":\"103\",\"category_id\":\"-1\",\"category_code\":\"home\",\"brand\":\"example\",\"price\":\"5\",\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        "2019-11-01 00:00:00 UTC",
+        "view",
+        "103",
+        "-1",
+        "home",
+        "example",
+        "5",
+        "1002",
+        null
+      ],
+      "parsed_values": {
+        "event_time": "2019-11-01T00:00:00+00:00",
+        "product_id": 103,
+        "category_id": -1,
+        "price": 5.0,
+        "user_id": 1002
+      }
+    },
+    {
+      "source_file": "bronze_contract_cases.csv",
+      "record_number": 15,
+      "error_reason": "invalid_user_id",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"2019-11-01 00:00:00 UTC\",\"event_type\":\"view\",\"product_id\":\"103\",\"category_id\":\"202\",\"category_code\":\"home\",\"brand\":\"example\",\"price\":\"5\",\"user_id\":\"9223372036854775808\",\"user_session\":null}",
+      "raw_fields": [
+        "2019-11-01 00:00:00 UTC",
+        "view",
+        "103",
+        "202",
+        "home",
+        "example",
+        "5",
+        "9223372036854775808",
+        null
+      ],
+      "parsed_values": {
+        "event_time": "2019-11-01T00:00:00+00:00",
+        "product_id": 103,
+        "category_id": 202,
+        "price": 5.0,
+        "user_id": null
+      }
+    },
+    {
+      "source_file": "bronze_contract_cases.csv",
+      "record_number": 16,
+      "error_reason": "outside_study_months",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"2019-12-01 00:00:00 UTC\",\"event_type\":\"view\",\"product_id\":\"103\",\"category_id\":\"202\",\"category_code\":\"home\",\"brand\":\"example\",\"price\":\"5\",\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        "2019-12-01 00:00:00 UTC",
+        "view",
+        "103",
+        "202",
+        "home",
+        "example",
+        "5",
+        "1002",
+        null
+      ],
+      "parsed_values": {
+        "event_time": "2019-12-01T00:00:00+00:00",
+        "product_id": 103,
+        "category_id": 202,
+        "price": 5.0,
+        "user_id": 1002
+      }
+    },
+    {
+      "source_file": "bronze_fixture.csv",
+      "record_number": 7,
+      "error_reason": "invalid_event_time",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"bad-time\",\"event_type\":\"view\",\"product_id\":\"104\",\"category_id\":\"202\",\"category_code\":\"home.kitchen\",\"brand\":\"example\",\"price\":\"5.00\",\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        "bad-time",
+        "view",
+        "104",
+        "202",
+        "home.kitchen",
+        "example",
+        "5.00",
+        "1002",
+        null
+      ],
+      "parsed_values": {
+        "event_time": null,
+        "product_id": 104,
+        "category_id": 202,
+        "price": 5.0,
+        "user_id": 1002
+      }
+    },
+    {
+      "source_file": "bronze_fixture.csv",
+      "record_number": 8,
+      "error_reason": "invalid_event_time",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":null,\"event_type\":\"view\",\"product_id\":\"104\",\"category_id\":\"202\",\"category_code\":\"home.kitchen\",\"brand\":\"example\",\"price\":\"5.00\",\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        null,
+        "view",
+        "104",
+        "202",
+        "home.kitchen",
+        "example",
+        "5.00",
+        "1002",
+        null
+      ],
+      "parsed_values": {
+        "event_time": null,
+        "product_id": 104,
+        "category_id": 202,
+        "price": 5.0,
+        "user_id": 1002
+      }
+    },
+    {
+      "source_file": "bronze_fixture.csv",
+      "record_number": 9,
+      "error_reason": "invalid_event_type",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"2019-11-01 00:01:00 UTC\",\"event_type\":null,\"product_id\":\"104\",\"category_id\":\"202\",\"category_code\":\"home.kitchen\",\"brand\":\"example\",\"price\":\"5.00\",\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        "2019-11-01 00:01:00 UTC",
+        null,
+        "104",
+        "202",
+        "home.kitchen",
+        "example",
+        "5.00",
+        "1002",
+        null
+      ],
+      "parsed_values": {
+        "event_time": "2019-11-01T00:01:00+00:00",
+        "product_id": 104,
+        "category_id": 202,
+        "price": 5.0,
+        "user_id": 1002
+      }
+    },
+    {
+      "source_file": "bronze_fixture.csv",
+      "record_number": 10,
+      "error_reason": "invalid_event_type",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"2019-11-01 00:02:00 UTC\",\"event_type\":\"unknown\",\"product_id\":\"104\",\"category_id\":\"202\",\"category_code\":\"home.kitchen\",\"brand\":\"example\",\"price\":\"5.00\",\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        "2019-11-01 00:02:00 UTC",
+        "unknown",
+        "104",
+        "202",
+        "home.kitchen",
+        "example",
+        "5.00",
+        "1002",
+        null
+      ],
+      "parsed_values": {
+        "event_time": "2019-11-01T00:02:00+00:00",
+        "product_id": 104,
+        "category_id": 202,
+        "price": 5.0,
+        "user_id": 1002
+      }
+    },
+    {
+      "source_file": "bronze_fixture.csv",
+      "record_number": 11,
+      "error_reason": "invalid_product_id",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"2019-11-01 00:03:00 UTC\",\"event_type\":\"view\",\"product_id\":null,\"category_id\":\"202\",\"category_code\":\"home.kitchen\",\"brand\":\"example\",\"price\":\"5.00\",\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        "2019-11-01 00:03:00 UTC",
+        "view",
+        null,
+        "202",
+        "home.kitchen",
+        "example",
+        "5.00",
+        "1002",
+        null
+      ],
+      "parsed_values": {
+        "event_time": "2019-11-01T00:03:00+00:00",
+        "product_id": null,
+        "category_id": 202,
+        "price": 5.0,
+        "user_id": 1002
+      }
+    },
+    {
+      "source_file": "bronze_fixture.csv",
+      "record_number": 12,
+      "error_reason": "invalid_product_id",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"2019-11-01 00:04:00 UTC\",\"event_type\":\"view\",\"product_id\":\"bad-id\",\"category_id\":\"202\",\"category_code\":\"home.kitchen\",\"brand\":\"example\",\"price\":\"5.00\",\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        "2019-11-01 00:04:00 UTC",
+        "view",
+        "bad-id",
+        "202",
+        "home.kitchen",
+        "example",
+        "5.00",
+        "1002",
+        null
+      ],
+      "parsed_values": {
+        "event_time": "2019-11-01T00:04:00+00:00",
+        "product_id": null,
+        "category_id": 202,
+        "price": 5.0,
+        "user_id": 1002
+      }
+    },
+    {
+      "source_file": "bronze_fixture.csv",
+      "record_number": 13,
+      "error_reason": "invalid_price",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"2019-11-01 00:05:00 UTC\",\"event_type\":\"view\",\"product_id\":\"104\",\"category_id\":\"202\",\"category_code\":\"home.kitchen\",\"brand\":\"example\",\"price\":null,\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        "2019-11-01 00:05:00 UTC",
+        "view",
+        "104",
+        "202",
+        "home.kitchen",
+        "example",
+        null,
+        "1002",
+        null
+      ],
+      "parsed_values": {
+        "event_time": "2019-11-01T00:05:00+00:00",
+        "product_id": 104,
+        "category_id": 202,
+        "price": null,
+        "user_id": 1002
+      }
+    },
+    {
+      "source_file": "bronze_fixture.csv",
+      "record_number": 14,
+      "error_reason": "invalid_price",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"2019-11-01 00:06:00 UTC\",\"event_type\":\"view\",\"product_id\":\"104\",\"category_id\":\"202\",\"category_code\":\"home.kitchen\",\"brand\":\"example\",\"price\":\"-1.00\",\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        "2019-11-01 00:06:00 UTC",
+        "view",
+        "104",
+        "202",
+        "home.kitchen",
+        "example",
+        "-1.00",
+        "1002",
+        null
+      ],
+      "parsed_values": {
+        "event_time": "2019-11-01T00:06:00+00:00",
+        "product_id": 104,
+        "category_id": 202,
+        "price": -1.0,
+        "user_id": 1002
+      }
+    },
+    {
+      "source_file": "bronze_fixture.csv",
+      "record_number": 15,
+      "error_reason": "invalid_price",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"2019-11-01 00:07:00 UTC\",\"event_type\":\"view\",\"product_id\":\"104\",\"category_id\":\"202\",\"category_code\":\"home.kitchen\",\"brand\":\"example\",\"price\":\"NaN\",\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        "2019-11-01 00:07:00 UTC",
+        "view",
+        "104",
+        "202",
+        "home.kitchen",
+        "example",
+        "NaN",
+        "1002",
+        null
+      ],
+      "parsed_values": {
+        "event_time": "2019-11-01T00:07:00+00:00",
+        "product_id": 104,
+        "category_id": 202,
+        "price": "NaN",
+        "user_id": 1002
+      }
+    },
+    {
+      "source_file": "bronze_fixture.csv",
+      "record_number": 16,
+      "error_reason": "invalid_price",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"2019-11-01 00:08:00 UTC\",\"event_type\":\"view\",\"product_id\":\"104\",\"category_id\":\"202\",\"category_code\":\"home.kitchen\",\"brand\":\"example\",\"price\":\"Infinity\",\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        "2019-11-01 00:08:00 UTC",
+        "view",
+        "104",
+        "202",
+        "home.kitchen",
+        "example",
+        "Infinity",
+        "1002",
+        null
+      ],
+      "parsed_values": {
+        "event_time": "2019-11-01T00:08:00+00:00",
+        "product_id": 104,
+        "category_id": 202,
+        "price": "Infinity",
+        "user_id": 1002
+      }
+    },
+    {
+      "source_file": "bronze_fixture.csv",
+      "record_number": 17,
+      "error_reason": "invalid_price",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"2019-11-01 00:09:00 UTC\",\"event_type\":\"view\",\"product_id\":\"104\",\"category_id\":\"202\",\"category_code\":\"home.kitchen\",\"brand\":\"example\",\"price\":\"-Infinity\",\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        "2019-11-01 00:09:00 UTC",
+        "view",
+        "104",
+        "202",
+        "home.kitchen",
+        "example",
+        "-Infinity",
+        "1002",
+        null
+      ],
+      "parsed_values": {
+        "event_time": "2019-11-01T00:09:00+00:00",
+        "product_id": 104,
+        "category_id": 202,
+        "price": "-Infinity",
+        "user_id": 1002
+      }
+    },
+    {
+      "source_file": "bronze_fixture.csv",
+      "record_number": 18,
+      "error_reason": "invalid_user_id",
+      "structural_error": null,
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"2019-11-01 00:10:00 UTC\",\"event_type\":\"view\",\"product_id\":\"104\",\"category_id\":\"202\",\"category_code\":\"home.kitchen\",\"brand\":\"example\",\"price\":\"5.00\",\"user_id\":null,\"user_session\":null}",
+      "raw_fields": [
+        "2019-11-01 00:10:00 UTC",
+        "view",
+        "104",
+        "202",
+        "home.kitchen",
+        "example",
+        "5.00",
+        null,
+        null
+      ],
+      "parsed_values": {
+        "event_time": "2019-11-01T00:10:00+00:00",
+        "product_id": 104,
+        "category_id": 202,
+        "price": 5.0,
+        "user_id": null
+      }
+    },
+    {
+      "source_file": "bronze_fixture.csv",
+      "record_number": 19,
+      "error_reason": "malformed_csv",
+      "structural_error": "expected 9 fields, got 8",
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"2019-11-01 00:11:00 UTC\",\"event_type\":\"view\",\"product_id\":\"104\",\"category_id\":\"202\",\"category_code\":\"home.kitchen\",\"brand\":\"example\",\"price\":\"5.00\",\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        "2019-11-01 00:11:00 UTC",
+        "view",
+        "104",
+        "202",
+        "home.kitchen",
+        "example",
+        "5.00",
+        "1002"
+      ],
+      "parsed_values": {
+        "event_time": "2019-11-01T00:11:00+00:00",
+        "product_id": 104,
+        "category_id": 202,
+        "price": 5.0,
+        "user_id": 1002
+      }
+    },
+    {
+      "source_file": "bronze_fixture.csv",
+      "record_number": 20,
+      "error_reason": "malformed_csv",
+      "structural_error": "expected 9 fields, got 10",
+      "_corrupt_record": null,
+      "parsed_field_snapshot": "{\"event_time\":\"2019-11-01 00:12:00 UTC\",\"event_type\":\"view\",\"product_id\":\"104\",\"category_id\":\"202\",\"category_code\":\"home.kitchen\",\"brand\":\"example\",\"price\":\"5.00\",\"user_id\":\"1002\",\"user_session\":null}",
+      "raw_fields": [
+        "2019-11-01 00:12:00 UTC",
+        "view",
+        "104",
+        "202",
+        "home.kitchen",
+        "example",
+        "5.00",
+        "1002",
+        null,
+        "extra"
+      ],
+      "parsed_values": {
+        "event_time": "2019-11-01T00:12:00+00:00",
+        "product_id": 104,
+        "category_id": 202,
+        "price": 5.0,
+        "user_id": 1002
+      }
+    }
+  ]
+}

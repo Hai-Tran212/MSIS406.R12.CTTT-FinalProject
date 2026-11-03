@@ -1,0 +1,134 @@
+contract_version: "1.0.0"
+status: pending_consumer_review
+timezone: UTC
+shared_config: configs/project.yaml
+study_months_from: dataset.months
+
+raw:
+  # Order is also the fingerprint JSON key order. All source fields are strings.
+  fields:
+    - {name: event_time, type: string, nullable: false, description: Event timestamp in UTC}
+    - {name: event_type, type: string, nullable: false, description: Source action}
+    - {name: product_id, type: string, nullable: false, description: Raw product ID}
+    - {name: category_id, type: string, nullable: false, description: Raw category ID}
+    - {name: category_code, type: string, nullable: true, description: Optional category hierarchy}
+    - {name: brand, type: string, nullable: true, description: Optional brand}
+    - {name: price, type: string, nullable: false, description: Event price before casting}
+    - {name: user_id, type: string, nullable: false, description: Raw user ID}
+    - {name: user_session, type: string, nullable: true, description: Source session for audit only}
+  csv:
+    encoding: utf-8-sig
+    header: exact_order
+    delimiter: ','
+    quotechar: '"'
+    doublequote: true
+    escapechar: null
+    multiline: true
+    strict: true
+    empty_field: null
+    whitespace: preserve
+    wrong_field_count: quarantine
+    # Cannot reliably recover logical boundaries after an unclosed quote.
+    invalid_header_quote_or_encoding: fail_stage
+  spark_reader:
+    mode: PERMISSIVE
+    columnNameOfCorruptRecord: _corrupt_record
+    multiLine: true
+    quote: '"'
+    escape: '"'
+    nullValue: ''
+    ignoreLeadingWhiteSpace: false
+    ignoreTrailingWhiteSpace: false
+    column_pruning_enabled: false
+    structural_check: CSV-aware exact field count before Spark projection
+
+validation:
+  timestamp_format: "%Y-%m-%d %H:%M:%S UTC"
+  spark_timestamp_format: "yyyy-MM-dd HH:mm:ss 'UTC'"
+  valid_event_types: [view, cart, remove_from_cart, purchase]
+  event_type_trim: true
+  id_type: BIGINT
+  id_minimum: 1
+  id_maximum: 9223372036854775807
+  minimum_price: 0
+  price_must_be_finite: true
+  source_session_max_length: 128
+  source_session_invalid_controls: U+0000..U+001F and U+007F
+  source_session_invalid_action: preserve_and_flag_not_quarantine
+  # One primary reason per row; invalid duplicates remain in quarantine.
+  error_precedence:
+    - malformed_csv
+    - invalid_event_time
+    - outside_study_months
+    - invalid_event_type
+    - invalid_product_id
+    - invalid_category_id
+    - invalid_user_id
+    - invalid_price
+
+fingerprint:
+  algorithm: sha256
+  input: parsed raw fields before trimming or casting
+  serialization: fixed-order JSON object with explicit nulls
+  encoding: utf-8
+  ensure_ascii: false
+  separators: [',', ':']
+  dedup_scope: all valid rows in the input snapshot across files
+  literal_null_marker: '<NULL> is ordinary text'
+
+session:
+  partition_by: user_id
+  order_by: [event_time, event_fingerprint]
+  new_session_gap_seconds: 1800
+  comparison: strictly_greater
+  format: '<user_id>-<session_number padded to at least 8 digits>'
+  stability: same immutable input snapshot only; added earlier history may shift IDs
+
+silver:
+  grain: one valid unique raw-event fingerprint
+  uniqueness: [event_fingerprint]
+  partition_by: [event_date]
+  physical_order: unspecified
+  # JSON fixture timestamps are ISO-8601 UTC strings; storage is typed Parquet.
+  fields:
+    - {name: event_time, type: timestamp, nullable: false, description: UTC event timestamp}
+    - {name: event_type, type: string, nullable: false, description: Trimmed action}
+    - {name: product_id, type: long, nullable: false, description: Positive raw product ID}
+    - {name: category_id, type: long, nullable: false, description: Positive raw category ID}
+    - {name: category_code, type: string, nullable: false, description: Missing or blank becomes unknown}
+    - {name: brand, type: string, nullable: false, description: Missing or blank becomes unknown}
+    - {name: price, type: double, nullable: false, description: Finite nonnegative event value}
+    - {name: user_id, type: long, nullable: false, description: Positive raw user ID}
+    - {name: source_user_session, type: string, nullable: true, description: Untrimmed source value}
+    - {name: source_user_session_valid, type: boolean, nullable: false, description: Valid source session flag}
+    - {name: event_fingerprint, type: string, nullable: false, description: Lowercase 64-character SHA-256}
+    - {name: user_session, type: string, nullable: false, description: Derived session for every event; RFM counts purchase sessions}
+    - {name: event_date, type: date, nullable: false, description: UTC date of event_time}
+
+quarantine:
+  grain: every invalid logical record including repeated invalid records
+  fields:
+    - {name: source_file, type: string, nullable: false, description: Source object or fixture name}
+    - {name: record_number, type: long, nullable: false, description: One-based logical data record excluding header}
+    - {name: error_reason, type: string, nullable: false, description: First applicable reason in precedence}
+    - {name: structural_error, type: string, nullable: true, description: Field-count diagnostic}
+    - {name: _corrupt_record, type: string, nullable: true, description: Spark diagnostic if available; null in Python fixture oracle}
+    - {name: parsed_field_snapshot, type: string, nullable: false, description: Fixed-order JSON of nine parsed source fields; not byte-exact raw line}
+    - {name: raw_fields, type: array<string>, nullable: false, description: All parsed tokens including extra fields; empty becomes null; items may be null}
+    - {name: parsed_values, type: struct, nullable: false, description: Typed timestamp/IDs/price; nonfinite JSON price represented by original NaN/Infinity text}
+  missing_fields_in_snapshot: null
+  extra_fields: retained in raw_fields
+  parsed_value_fields:
+    - {name: event_time, type: timestamp, nullable: true}
+    - {name: product_id, type: long, nullable: true}
+    - {name: category_id, type: long, nullable: true}
+    - {name: price, type: double, nullable: true}
+    - {name: user_id, type: long, nullable: true}
+
+reconciliation: raw_count = silver_count + duplicates_removed_count + quarantine_count
+publication:
+  success: completed only after schema/count/output read-back validation
+  failure: nonzero exit; never publish a completed manifest
+  retries: new attempt_id and output; never overwrite a prior attempt
+  cli: --input --output --config --run-id --attempt-id
+  manifest: contracts/stage_manifest.template.json
