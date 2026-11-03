@@ -1,0 +1,22 @@
+event_time,event_type,product_id,category_id,category_code,brand,price,user_id,user_session
+2019-11-01 00:00:00 UTC,cart,103,202,"home,kitchen","a ""quoted"" brand",20.00,1002,
+2019-11-01 00:00:00 UTC,purchase,103,202,"home,kitchen","a ""quoted"" brand",20.00,1002,other-source
+2019-11-01 00:05:00 UTC,remove_from_cart,103,202,"home,kitchen",example,0,1002,
+2019-11-02 00:00:00 UTC,view,110,210,,a||b,1,1003,
+2019-11-02 00:00:00 UTC,view,110,210,<NULL>,a||b,1,1003,
+2019-11-02 00:00:00 UTC,view,110,210,a,||b,1,1003,
+2019-11-02 00:00:00 UTC,view,110,210,a||,b,1,1003,
+2019-11-02 00:00:00 UTC,view,110,210,a||b,,1,1003,
+2019-10-31 23:59:59 UTC,view,120,220,home,"nhãn
+quoted ""brand""",5,1004,source-4
+2019-11-01 00:00:00 UTC,purchase,120,220,home,example,5,1004,
+bad-time,view,104,202,home.kitchen,example,5.00,1002,
+bad-time,unknown,0,-1,home,example,NaN,0,
+2019-11-01 00:00:00 UTC,view,0,202,home,example,5,1002,
+2019-11-01 00:00:00 UTC,view,103,-1,home,example,5,1002,
+2019-11-01 00:00:00 UTC,view,103,202,home,example,5,9223372036854775808,
+2019-12-01 00:00:00 UTC,view,103,202,home,example,5,1002,
+2019-11-03 00:00:00 UTC,view,130,230,home,example,5,1005,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+2019-11-03 00:05:00 UTC,cart,130,230,home,example,5,1005,"bad	session"
+2019-11-03 00:10:00 UTC,purchase,130,230,home,example,5,1005,"   "
+2019-10-01 00:00:00 UTC,view,101,201,electronics.phone,example,10.00,1001,source-session-1

@@ -9,11 +9,15 @@ on:
       - requirements.txt
       - configs/toolchain.lock.json
       - configs/project.yaml
+      - configs/data_contract.yaml
+      - contracts/**
       - src/common/**
       - src/ingestion/**
       - scripts/spark_smoke.py
+      - scripts/validate_fixture.py
       - tests/environment/**
       - tests/ingestion/**
+      - tests/contracts/**
       - tests/fixtures/**
       - pyproject.toml
       - .flake8
@@ -47,7 +51,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ./.venv/Scripts/python.exe -m pip check
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          ./.venv/Scripts/python.exe -m pytest -q tests/ingestion
+          ./.venv/Scripts/python.exe -m pytest -q tests/ingestion tests/contracts
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Install and test with uv
         if: matrix.installer == 'uv'
@@ -61,7 +65,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           uv pip check --python .venv/Scripts/python.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          uv run python -m pytest -q tests/ingestion
+          uv run python -m pytest -q tests/ingestion tests/contracts
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   local-spark:
     runs-on: ubuntu-24.04
@@ -76,5 +80,5 @@ jobs:
         run: docker compose run --rm spark-test
       - name: Shared environment contracts
         run: docker compose run --rm test
-      - name: Source profiling tests
-        run: docker compose run --rm -T dev pytest -q tests/ingestion
+      - name: Source profiling and Phase 1 contract tests
+        run: docker compose run --rm -T dev pytest -q tests/ingestion tests/contracts

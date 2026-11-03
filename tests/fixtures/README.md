@@ -1,8 +1,14 @@
-# Fixture chung — từng owner triển khai W1
+# Fixture chung
 
 Phase 0 đã có [bronze_fixture.csv](bronze_fixture.csv): 20 logical records tổng hợp, không trích dữ liệu thật. Có view/cart/purchase, hai tháng, null/invalid timestamp, event type rỗng/lạ, ID rỗng/sai, price rỗng/âm/NaN/±Infinity, duplicate chính xác (record 1 và 6), quoted comma/escaped quote, thiếu/thừa cột. Các event đầu có gap 29/30/31 phút và source session present/missing xen kẽ.
 
-Profiler đã kiểm tra 18 records đủ 9 cột và 2 records sai số cột. Đây là fixture ban đầu; expected Silver/quarantine và validator xử lý nghiệp vụ sẽ hoàn thiện ở Phase 1–2. Chưa đánh dấu M02 hoàn thành. [Runbook phase 0](../../docs/person1/ingestion/runbook.md) có lệnh chạy profiler và tests.
+Giữ nguyên fixture này và evidence Phase 0: 18 records đủ 9 cột, 2 records sai số cột. Phase 1 bổ sung [bronze_contract_cases.csv](bronze_contract_cases.csv), 20 logical records gồm timestamp ties, mixed session trong 5 phút, null/literal `<NULL>` và `||`/field boundaries, multiline/Unicode, UTC midnight, IDs sai/overflow, outside-study-window, invalid duplicate và source session quá dài/tab/blank. Có một valid duplicate lặp qua hai files. Đây là dữ liệu tổng hợp, không chứa dữ liệu thật.
+
+[bronze_expected.json](bronze_expected.json) chốt đầy đủ 18 Silver rows, 20 quarantine rows và counts cho cả hai CSV: **40 = 18 + 2 + 20**. Quarantine giữ parsed tokens/snapshot/typed values/diagnostics; không hứa byte-exact raw line. `_corrupt_record=null` ở oracle Python; Spark diagnostics sẽ được kiểm tra ở Phase 2. Thứ tự vật lý của output không thuộc contract.
+
+[Data contract](../../configs/data_contract.yaml) giữ schema/rules; [validator](../../scripts/validate_fixture.py) dùng lại parsing/rules của profiler, giới hạn 200 synthetic records, đối chiếu expected trước và sau khi ghi JSON. Đây là oracle nhỏ cho việc phát triển, không dùng cho dataset thật hoặc thay pipeline Spark. Tests khóa counts, reasons, session IDs, fingerprint, schema và failure behavior độc lập với expected file. Xem [lệnh chạy Phase 1](../../docs/person1/ingestion/runbook.md#phase-1--contract-và-fixture) và [kết quả](../../docs/person1/ingestion/phase1_results.md).
+
+Contract M1 đang chờ M2/M3 review. Chưa đánh dấu M02 hoàn tất ở cấp team; real Silver sample và consumer validation còn thuộc bước tích hợp.
 
 | Fixture | Người viết expected result | Người review | Phải kiểm chứng |
 |---|---|---|---|

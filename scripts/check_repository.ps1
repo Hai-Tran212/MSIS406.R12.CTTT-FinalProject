@@ -3,6 +3,8 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $requiredFiles = @(
     'README.md', '.gitignore', '.env.example', 'configs/project.yaml',
+    'configs/data_contract.yaml', 'scripts/validate_fixture.py', 'src/common/manifest.py',
+    'tests/fixtures/bronze_contract_cases.csv', 'tests/fixtures/bronze_expected.json',
     'requirements.txt', 'requirements/common.in', 'requirements/common.txt',
     '.vscode/settings.json',
     'docs/team_sync.md', 'docs/environment.lock.md', 'docs/milestones.yaml',
@@ -14,7 +16,9 @@ $requiredFiles = @(
     'docs/person1/setup/local_setup_result.md',
     'docs/person1/setup/dependencies.md',
     'docs/person1/ingestion/runbook.md', 'docs/person1/ingestion/phase0_results.md',
-    'docs/person1/evidence/phase0-profile.json'
+    'docs/person1/evidence/phase0-profile.json',
+    'docs/person1/ingestion/phase1_results.md',
+    'docs/person1/evidence/phase1-validation.json'
 )
 foreach ($relativePath in $requiredFiles) {
     if (-not (Test-Path -LiteralPath (Join-Path $projectRoot $relativePath) -PathType Leaf)) {

@@ -17,6 +17,11 @@ Thứ tự resolve mà các role phải triển khai cho module: đọc YAML chu
 
 Cấu hình chuyên môn nằm ở file của role (`data_contract.yaml`, `evaluation_protocol.yaml`, `analytics.yaml`, `serving.yaml`) khi được tạo. Chúng phải tham chiếu cấu hình chung thay vì tự định nghĩa resource/study window khác.
 
+[data_contract.yaml](data_contract.yaml) đã có ở Phase 1: schema/rules của
+Bronze → Silver/quarantine, với `shared_config: configs/project.yaml` để lấy
+study months. Contract đang chờ consumer review; validator chỉ dùng fixture
+synthetic local theo [runbook](../docs/person1/ingestion/runbook.md#phase-1--contract-và-fixture).
+
 - Chỉ commit cấu hình có thể chia sẻ trong team.
 - Giá trị cá nhân hoặc bí mật dùng `.env`/credential riêng và phải được bỏ qua bởi Git.
 - Dùng đường dẫn tương đối của repo; không ghi đường dẫn riêng của máy.
