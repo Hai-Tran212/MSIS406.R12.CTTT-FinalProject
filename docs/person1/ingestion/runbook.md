@@ -1,4 +1,4 @@
-# Phase 0–1 — profiling, contract và fixture
+# Ingestion — profiling, contract và Phase 2 local
 
 Ngày: 2026-11-02 (Asia/Saigon). Health check mặc định chỉ đọc **10.000
 logical records đầu mỗi file**, không hash toàn bộ source. Bộ kiểm tra
@@ -173,3 +173,128 @@ compact JSON theo contract; không so trực tiếp với digest profiling Phase
 records. Spark CSV/Parquet và dữ liệu thật sẽ được kiểm tra ở Phase 2.
 `code_sha` lấy từ Git HEAD; cần commit thay đổi trước handoff tái lập theo SHA.
 Kết quả thực tế và phần chưa kiểm tra ở [Phase 1 results](phase1_results.md).
+
+## Phase 2 — Bronze, Silver và samples local
+
+Chạy từ gốc repo bằng Docker Linux đã setup. [Kết quả Phase 2](phase2_results.md)
+ghi output thực tế; các lệnh bên dưới là lần chạy `01`. Chạy lại cần attempt
+mới và đường dẫn tương ứng; package cần output directory mới. Nếu đổi
+run/attempt Silver, cập nhật `ml.source_manifest_id` trong
+`configs/sampling.yaml` trước ML sample. Không sửa attempt đã hoàn tất.
+
+```powershell
+docker compose build dev
+docker compose run --rm dev pytest -q tests/ingestion tests/contracts tests/processing tests/environment
+docker compose run --rm quality
+
+# Một zip source, config và dependency lock để lưu checksum/phân phối.
+docker compose run --rm dev python scripts/build_job_package.py --output artifacts/phase2-package
+$codeSha = git rev-parse HEAD
+
+# Prefix bounded: 10.000 logical records/file, giữ cả hai raw sources nguyên vẹn.
+docker compose run --rm dev python -m ingestion.build_samples --mode etl --input data/raw/2019-Oct.csv data/raw/2019-Nov.csv --output data/samples --config configs/sampling.yaml --run-id phase2-real --attempt-id 01
+$etl = 'data/samples/run_id=phase2-real/stage=etl_sample/attempt_id=01'
+
+docker compose run --rm dev python -m processing.bronze_to_silver --input "$etl/source-00.csv" "$etl/source-01.csv" --input-manifest "$etl/manifest.json" --output artifacts --config configs/data_contract.yaml --run-id phase2-real --attempt-id 01 --code-sha $codeSha --python-package artifacts/phase2-package/project.zip
+$silver = 'artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01'
+
+docker compose run --rm dev python -m common.manifest --manifest "$silver/manifest.json"
+docker compose run --rm dev python -m ingestion.build_samples --mode ml --input "$silver/silver" --source-manifest "$silver/manifest.json" --output data/samples --config configs/sampling.yaml --run-id phase2-real --attempt-id 01
+```
+
+Đọc sample từ `docker compose run --rm dev` rồi vào `python`:
+
+```python
+from common.spark import create_local_spark
+spark = create_local_spark("read-silver-sample")
+path = "artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01/silver"
+events = spark.read.parquet(path)
+events.printSchema()
+print(events.count())
+events.groupBy("event_date", "event_type").count().orderBy("event_date", "event_type").show()
+spark.stop()
+```
+
+Đường synthetic riêng, giữ lại Silver/quarantine để kiểm tra bằng mắt:
+
+```powershell
+docker compose run --rm dev python -m processing.bronze_to_silver --input tests/fixtures/bronze_fixture.csv tests/fixtures/bronze_contract_cases.csv --output artifacts --config configs/data_contract.yaml --run-id phase2-fixture --attempt-id 01 --code-sha $codeSha --python-package artifacts/phase2-package/project.zip
+```
+
+Pipeline đọc CSV theo luồng bằng `csv.reader(strict=True)` trên executor,
+mỗi source một task để giữ logical multiline records. Sau kiểm tra header/
+width, Spark `from_csv(PERMISSIVE, _corrupt_record)` bổ sung diagnostic trên
+canonical CSV; raw fields từ parser giữ cả extra tokens. Không dùng
+`split(',')` hoặc đưa toàn CSV lên driver. `multiLine` được xử lý bởi
+`csv.reader`; `from_csv` nhận một logical record hoàn chỉnh. Quarantine giữ
+source/record number, structural error, Spark diagnostic, parsed JSON snapshot,
+raw tokens và parsed-values struct. Snapshot/diagnostic canonical không phải
+bản sao byte-exact source line. Parquet giữ NaN/infinity trong parsed snapshot
+để audit; JSON oracle biểu diễn chúng bằng source text.
+
+Spark dùng UTC, safe casts, exact raw JSON fingerprint trước trim/cast;
+dedup chỉ valid, rồi Window theo user/time/fingerprint với gap **>1800 giây**.
+Derived session áp dụng mọi event, source session giữ riêng. Chỉ ghi
+`manifest.json: completed` sau schema/type/nullability, uniqueness, date/count
+read-back, checksum và đối soát. Lỗi để exit nonzero, có thể còn attempt dở;
+chạy lại bằng attempt mới. Source zip checksum mô tả code thực tế của lần
+chạy; Git HEAD không đại diện thay đổi chưa commit.
+
+ETL prefix kiểm tra có cả hai study months và view/cart/purchase, rồi ghi
+độ phủ ngày/type thật. Không hash toàn 14,7 GB khi chỉ trích mẫu bounded;
+manifest ghi source size/mtime và SHA-256 đầy đủ hai sample files. Đây chưa
+phải Bronze upload. ML kiểm tra accepted Silver manifest/checksums, lọc
+study window **trước** stable `xxhash64(user_id cast string)`/`pmod`, rồi giữ
+mọi event của users đã chọn trong snapshot. Không truncate để ép row count.
+Muốn history toàn source cần Silver full-source ở phase sau. Input một task/
+file là giới hạn đã biết; chưa thêm sharding khi chưa có pilot chứng minh cần.
+
+### Rehearsal package/config hoàn toàn local
+
+```powershell
+docker compose run --rm -w /tmp -e PYTHONPATH= dev spark-submit --master 'local[2]' --py-files /workspace/artifacts/phase2-package/project.zip --files /workspace/artifacts/phase2-package/project.yaml /workspace/artifacts/phase2-package/cloud_smoke.py --input /workspace/data/samples/run_id=phase2-real/stage=etl_sample/attempt_id=01/source-00.csv --output /workspace/artifacts --config project.yaml --run-id phase2-package --attempt-id 01
+```
+
+Lệnh chạy từ `/tmp` với `PYTHONPATH` checkout tắt; driver import từ zip,
+executor import được module nội bộ, config basename resolve qua SparkFiles.
+Kết quả 10-row Parquet read/write ở `artifacts/run_id=phase2-package/`.
+`local_rehearsal_passed` không chứng nhận GCS, IAM hoặc Dataproc cleanup.
+
+### Immutable Bronze và cloud — chuẩn bị, chưa chạy
+
+Nếu chưa có project/bucket hoặc chưa đăng nhập cloud, làm theo
+[hướng dẫn GCS lần đầu trên Windows](../setup/gcs_setup.md) trước.
+
+Uploader dùng ADC, không nhận/lưu credentials. Sau khi team chốt bucket,
+chạy từ môi trường có credentials hợp lệ:
+
+```powershell
+$env:PYTHONPATH = 'src'
+.venv/Scripts/python.exe -m ingestion.upload_to_gcs --input data/raw/2019-Oct.csv --bucket $bucket --object bronze/2019-10/2019-Oct.csv --source-month 2019-10 --output artifacts --run-id bronze-source --attempt-id 01
+```
+
+Upload hash **toàn file**; cùng SHA-256/bytes skip, khác nội dung fail,
+`if_generation_match=0` chống race overwrite. Mỗi manifest ghi URI, generation,
+SHA-256, bytes, tháng và thời gian; không có overwrite flag. Retry cùng file
+có attempt manifest mới. Tests new/retry/collision/missing/empty/race dùng mock;
+chưa chứng minh hành vi GCS thật.
+
+Trước smoke thật cần project/region/bucket, ADC/IAM, budget, image
+`2.2.88-debian12` được region hỗ trợ và dependency lock có trên mọi node.
+Upload zip/config/job/lock vào URI immutable bằng uploader; dependency lock
+không nằm bên trong zip. Node setup phải cài lock bằng
+`python -m pip install --require-hashes -r common.txt` và kiểm tra tương thích
+runtime. Driver submit qua `--py-files <project.zip>` và
+`--files <project.yaml>`, truyền `--config project.yaml`. Input chỉ là tiny
+ETL sample. Cần một cluster mới, labels project/run, idle/max-age/timeout,
+cleanup trong success/failure/interruption và list/describe chứng minh cluster
+absent. Chưa tạo runner/lifecycle của Phase 3 trong task local này.
+
+Cloud job chỉ ghi `job_completed_cleanup_pending`. Operator phải lưu job ID,
+cluster settings/runtime, GCS read-back và deletion/absence proof riêng mới
+được đóng cloud smoke. User đã chọn hoàn thành local trước ngày 04/11/2026;
+không có GCS upload, cluster hoặc chi phí cloud trong lần chạy này.
+
+API tham khảo: [Spark CSV](https://spark.apache.org/docs/3.5.3/sql-data-sources-csv.html),
+[GCS upload preconditions](https://docs.cloud.google.com/storage/docs/uploading-objects),
+[Dataproc cluster flags](https://docs.cloud.google.com/sdk/gcloud/reference/dataproc/clusters/create).

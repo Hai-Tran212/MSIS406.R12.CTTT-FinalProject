@@ -12,6 +12,13 @@ Mỗi executable stage cung cấp giao diện tương đương:
 
 Phase 1 có `scripts/validate_fixture.py` dùng đủ năm arguments trên và thêm `--code-sha`; lệnh cụ thể ở [runbook](../docs/person1/ingestion/runbook.md#phase-1--contract-và-fixture). Đây là oracle cho fixture nhỏ, chưa phải Silver stage. Stage logic nhận/trả DataFrame hoặc plain data; wrapper I/O mới đọc/ghi cloud. Dùng [quy tắc config](../configs/README.md) thống nhất. Không dùng đường dẫn máy người submit làm đường dẫn trên Dataproc driver; M1 phân phối package/config có version và checksum.
 
+Phase 2 có `python -m processing.bronze_to_silver` theo cùng CLI, thêm
+`--code-sha`, `--python-package` và `--input-manifest` khi đọc selection đã chốt.
+Manifest được publish sau Parquet read-back/schema/counts và ghi checksum
+toàn bộ data files. `common.manifest` xác minh metadata/checksums local;
+schema/count read-back nằm trong `processing.bronze_to_silver.validate_outputs`.
+Lệnh và namespace tại [runbook Phase 2](../docs/person1/ingestion/runbook.md#phase-2--bronze-silver-và-samples-local).
+
 ## 2. Quy tắc dữ liệu phải thống nhất
 
 - Thời gian xử lý là **UTC**; scope dữ liệu là **October–November 2019** theo plan. Cutoff ML, RFM reference date và thresholds phải freeze trong config riêng được review.

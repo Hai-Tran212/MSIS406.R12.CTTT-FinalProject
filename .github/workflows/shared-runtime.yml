@@ -10,18 +10,23 @@ on:
       - configs/toolchain.lock.json
       - configs/project.yaml
       - configs/data_contract.yaml
+      - configs/sampling.yaml
       - contracts/**
       - src/common/**
       - src/ingestion/**
+      - src/processing/**
       - scripts/spark_smoke.py
       - scripts/validate_fixture.py
+      - scripts/build_job_package.py
       - tests/environment/**
       - tests/ingestion/**
       - tests/contracts/**
+      - tests/processing/**
       - tests/fixtures/**
       - pyproject.toml
       - .flake8
       - .gitignore
+      - .gitattributes
       - .github/workflows/shared-runtime.yml
   workflow_dispatch:
 
@@ -80,5 +85,5 @@ jobs:
         run: docker compose run --rm spark-test
       - name: Shared environment contracts
         run: docker compose run --rm test
-      - name: Source profiling and Phase 1 contract tests
-        run: docker compose run --rm -T dev pytest -q tests/ingestion tests/contracts
+      - name: Ingestion, contract and Spark Silver tests
+        run: docker compose run --rm -T dev pytest -q tests/ingestion tests/contracts tests/processing

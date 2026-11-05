@@ -28,6 +28,7 @@ là Python 3.11.14 / Java 11.0.29 / PySpark 3.5.3. Xem [dependency recheck](pers
 - Python base: `python:3.11.14-slim-bookworm@sha256:65a93d69fa75478d554f4ad27c85c1e69fa184956261b4301ebaf6dbb0a3543d`.
 - Java stage: `eclipse-temurin:11.0.29_7-jre-jammy@sha256:88f8545b78c72f0233157a6a36d63dfb8a448891cff38f661ee0fe38ccb53d4b`.
 - QA: pytest 8.3.4, Black 24.10.0, Flake8 7.1.1; hỗ trợ chung: NumPy 1.26.4, PyYAML 6.0.2, python-dotenv 1.0.1. Dependency gián tiếp khóa trong `common.txt`.
+- Phase 2 local (04/11): thêm google-cloud-storage 3.4.1 vào cùng lock; giữ nguyên các version đã có. Docker build/pip check, Spark Silver và package rehearsal local đã chạy; chưa xác minh Dataproc/GCS thật. Evidence ở [Phase 2 results](person1/ingestion/phase2_results.md).
 - Git >= 2.28 và Compose >= 2.24 cần tương thích; không bắt mọi máy dùng cùng patch Git/Docker. Runtime và Cloud CLI dùng đúng baseline.
 
 [Dataproc 2.2 table](https://docs.cloud.google.com/managed-spark/docs/concepts/versioning/image-release-2.2) ghi Spark 3.5.3, Python 3.11 và Java 11 cho target image line. Patch Python/Java và Spark do Google patch có thể khác container local; vẫn cần cloud smoke. Các ví dụ Spark 3.5.6 trong plan được kiểm tra API cần dùng bằng environment tests trên 3.5.3, không tự đổi version theo link ví dụ.

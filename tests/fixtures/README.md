@@ -8,7 +8,13 @@ Giữ nguyên fixture này và evidence Phase 0: 18 records đủ 9 cột, 2 rec
 
 [Data contract](../../configs/data_contract.yaml) giữ schema/rules; [validator](../../scripts/validate_fixture.py) dùng lại parsing/rules của profiler, giới hạn 200 synthetic records, đối chiếu expected trước và sau khi ghi JSON. Đây là oracle nhỏ cho việc phát triển, không dùng cho dataset thật hoặc thay pipeline Spark. Tests khóa counts, reasons, session IDs, fingerprint, schema và failure behavior độc lập với expected file. Xem [lệnh chạy Phase 1](../../docs/person1/ingestion/runbook.md#phase-1--contract-và-fixture) và [kết quả](../../docs/person1/ingestion/phase1_results.md).
 
-Contract M1 đang chờ M2/M3 review. Chưa đánh dấu M02 hoàn tất ở cấp team; real Silver sample và consumer validation còn thuộc bước tích hợp.
+Contract M1 đang chờ M2/M3 review. Chưa đánh dấu M02 hoàn tất ở cấp team; consumer validation còn thuộc bước tích hợp.
+
+Phase 2 đã đối chiếu Spark/Parquet với toàn bộ expected bằng
+[tests processing](../processing/test_bronze_to_silver.py). CSV fixtures được
+khóa LF trong `.gitattributes`: tự đổi embedded LF thành CRLF sẽ thay field
+value/fingerprint. Expected giữ nguyên. Xem [Phase 2 results](../../docs/person1/ingestion/phase2_results.md)
+cho kết quả local và giới hạn cloud/consumer review.
 
 | Fixture | Người viết expected result | Người review | Phải kiểm chứng |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 Repo chia **môi trường chung**, **code**, **cấu hình**, **hợp đồng bàn giao** và **dữ liệu local** để M1/M2/M3 phát triển song song mà vẫn tích hợp được.
 
-Phần thực thi có **một runtime image**, các service Compose để vào shell/chạy checks, script setup CLI, profiler Phase 0 và validator contract/fixture Phase 1. Pipeline Bronze/Silver/cloud vẫn là các bước tiếp theo theo plan.
+Phần thực thi có **một runtime image**, setup/profiler/contract và Phase 2 local: immutable uploader, Spark Silver/quarantine, ETL/ML samples và package rehearsal. Cloud thật vẫn chờ triển khai/xác minh.
 
 > **Setup riêng theo role vẫn phải chạy được trong pipeline chung.** Các role dùng cùng baseline Python/Java/Spark; mọi dependency mới phải được khai báo/version trong repo và có trên môi trường thực thi stage. M1 tích hợp môi trường pipeline với owner của từng module. Việc một member cài thêm thư viện và chạy được trên máy mình **không đủ** để bàn giao module.
 
@@ -16,26 +16,30 @@ bigdata_project/
 ├── configs/
 │   ├── project.yaml                Config dự án, cloud values đang chờ chốt
 │   ├── data_contract.yaml          Schema/rules M1, chờ consumer review
+│   ├── sampling.yaml               Bounded ETL và stable user-hash ML policy
 │   └── toolchain.lock.json         Version runtime/CLI và hash archive
 ├── requirements/
 │   ├── common.in                   Package chung được khai báo trực tiếp
 │   └── common.txt                  Dependency lock có version và hash
 ├── requirements.txt               Entry point dùng chung lock cho pip/Docker
 ├── .vscode/settings.json          Interpreter .venv và import path src cho editor
-├── src/common/                     Helper Spark local và validator manifest M1
-├── src/ingestion/                  Health check và descriptive profiling Phase 0
+├── src/common/                     Spark, contract, local/GCS I/O và manifest M1
+├── src/ingestion/                  Profiler, immutable uploader, samples, smoke
+├── src/processing/                 Bronze → Silver/quarantine/session bằng Spark
 ├── scripts/
 │   ├── setup_team.ps1              Điều phối setup/checks trên Windows
 │   ├── install_cloud_cli.ps1       Cài/kiểm tra gcloud và bq portable
 │   ├── activate_tools.ps1          Chọn CLI/config cho terminal hiện tại
 │   ├── spark_smoke.py             Kiểm tra Spark/worker/Parquet
 │   ├── validate_fixture.py         Oracle/validator synthetic fixture Phase 1
+│   ├── build_job_package.py        Một source zip + config/lock có checksum
 │   └── check_repository.ps1        Kiểm tra cấu trúc/link/JSON
 ├── contracts/                      Quy ước CLI/data handoff, manifest template
 ├── tests/
 │   ├── environment/                Tests cho runtime/config chung
 │   ├── ingestion/                  Tests health check/profiling
 │   ├── contracts/                  Tests contract/expected results/manifest M1
+│   ├── processing/                 Spark/Parquet và ML history tests
 │   └── fixtures/                   Bronze fixture và expected Silver/quarantine
 ├── docs/
 │   ├── setup.md                   Điều hướng bắt đầu, không lặp lệnh cài
@@ -66,7 +70,7 @@ Tree lược bớt file phụ và các tài liệu phối hợp như `team_sync.
 | `src/` | Chứa code sản phẩm. `common/` gom logic dùng chung; các module riêng của role sẽ thêm khi triển khai, tránh trộn với script setup. |
 | `scripts/` | Chứa lệnh vận hành như setup tools, activate terminal và smoke test. Người dùng chạy script, còn logic nghiệp vụ thuộc `src/`. |
 | `contracts/` | **Contract** thống nhất interface/schema và cách bàn giao. **Manifest** mô tả input/output/version/checksum của một lần chạy, giúp consumer nhận đúng artifact. File hiện tại vẫn là template. |
-| `tests/` | `environment/` kiểm tra runtime; `ingestion/` kiểm tra profiler; `contracts/` kiểm tra contract/manifest; `fixtures/` có synthetic raw CSV và expected Silver/quarantine. Spark/Parquet validation thuộc Phase 2. |
+| `tests/` | `environment/` kiểm tra runtime; `ingestion/` kiểm tra profiler/uploader; `contracts/` kiểm tra contract/manifest; `processing/` kiểm tra Spark/Parquet/ML history; `fixtures/` có synthetic raw CSV và expected Silver/quarantine. |
 | `docs/` | [Danh mục chung](README.md) chia tài liệu theo category. `team_setup.md` giữ hướng dẫn runtime chung; [person1/](person1/README.md) gom kết quả setup M1, ingestion runbook/results và evidence hiện tại/archive. `setup_verification/` giữ mẫu xác nhận chung của ba thành viên. |
 | `.github/` | **CI** tự chạy checks khi PR thay đổi; PR template nhắc nội dung review. `CODEOWNERS.example` là mẫu phân reviewer, cần điền username và đổi tên mới có hiệu lực. |
 | `data/`, `artifacts/` | Giữ dataset và output local tách khỏi code. Chỉ README/`.gitkeep` cần thiết được version trong các thư mục này; dữ liệu thật chia sẻ qua nguồn/GCS đã duyệt để repo gọn. |
@@ -87,4 +91,4 @@ Các file `.editorconfig`, `.gitattributes`, `pyproject.toml`, `.flake8` quy đ�
 
 **Tiêu chí tích hợp sau khi có đủ stage:** chạy end-to-end từ clone sạch bằng dependency/config/manifest đã khóa và ghi evidence theo plan. Setup local hoặc một module PASS chưa tương đương toàn bộ pipeline PASS. Xem [quy trình bàn giao dependency cho M1](team_setup.md#73-bổ-sung-setup-theo-role-và-bàn-giao-cho-m1--bắt-buộc-trước-tích-hợp).
 
-Runtime local và fixture/contract Phase 1 đã được kiểm tra; xem [Phase 1 results](person1/ingestion/phase1_results.md). Pipeline nghiệp vụ, consumer fixtures M2/M3, IAM/Billing và Dataproc thật vẫn là công việc tiếp theo theo plan. Xem [setup từng tech/tool](team_setup.md) và [checklist đồng bộ](team_sync.md).
+Runtime, fixture/contract và Silver/sample local đã được kiểm tra; xem [Phase 2 results](person1/ingestion/phase2_results.md). Consumer fixtures M2/M3, end-to-end, IAM/Billing và Dataproc thật vẫn là công việc tiếp theo theo plan. Xem [setup từng tech/tool](team_setup.md) và [checklist đồng bộ](team_sync.md).

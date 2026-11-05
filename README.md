@@ -8,7 +8,7 @@ Repo cung cấp runtime Python/Java/Spark chung, setup Google Cloud CLI, quy ư�
 
 Danh mục: [tài liệu chung](docs/README.md) · [tài liệu Person 1](docs/person1/README.md).
 
-Phạm vi hiện tại là **môi trường chung theo M01–M03, Phase 0 source profiling và Phase 1 contract/fixture local**: một runtime image, cấu hình local, profiler, [data contract](configs/data_contract.yaml), expected Silver/quarantine và validator. Service `dev` mở shell đến khi bạn thoát; `spark-test`, `test`, `quality` chạy checks rồi kết thúc, cùng dùng một image. [Phase 1 results](docs/person1/ingestion/phase1_results.md) ghi kết quả và giới hạn kiểm tra; contract chờ M2/M3 review. Pipeline Silver/Spark và cloud thuộc phase tiếp theo.
+Phạm vi hiện tại gồm **môi trường chung, Phase 0–1 và Phase 2 local**: profiler, contract/fixture, immutable uploader được unit test, Spark Silver/quarantine, ETL/ML samples và package/config rehearsal. [Phase 2 results](docs/person1/ingestion/phase2_results.md) ghi counts, đường dẫn output và giới hạn; [runbook](docs/person1/ingestion/runbook.md#phase-2--bronze-silver-và-samples-local) có lệnh tái lập/đọc sample. Contract chờ M2/M3 review; GCS/Dataproc thật và full-source chưa chạy. Các service Compose cùng dùng một runtime image.
 
 ## Bắt đầu
 
@@ -59,12 +59,14 @@ bigdata_project/
 ├── contracts/                Quy ước CLI, manifest và bàn giao dữ liệu
 ├── requirements/             Lock dependency chung và quy ước theo role
 ├── requirements.txt          Entry point cài dependency từ lock chung
-├── src/common/               Helper Spark local và validator manifest M1
+├── src/common/               Spark, contract, local/GCS I/O và manifest M1
 ├── scripts/                  Setup Windows, activation tools và kiểm tra
 ├── tests/environment/        3 tests cho môi trường chung đã có
-├── src/ingestion/            Health check CSV mẫu, null/duplicate/parseability/rules
+├── src/ingestion/            Profiler, immutable uploader, samples và smoke
+├── src/processing/           Spark Bronze → Silver/quarantine/session
 ├── tests/ingestion/          Tests profiler/CSV/scope và failure paths
 ├── tests/contracts/          Checks contract/expected results/manifest Phase 1
+├── tests/processing/         Spark/Parquet correctness và ML history policy
 ├── tests/fixtures/           Bronze CSV tổng hợp và expected Silver/quarantine
 ├── .github/                  2 CI workflows, PR template, CODEOWNERS example
 ├── data/raw/                 Dataset gốc local, không commit

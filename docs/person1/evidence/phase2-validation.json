@@ -1,0 +1,312 @@
+{
+  "evidence_version": 1,
+  "status": "local_completed_cloud_deferred_by_user",
+  "created_at": "2026-11-04T09:51:48.607443+00:00",
+  "local_date": "2026-11-04",
+  "timezone": "Asia/Saigon",
+  "contract_version": "1.0.0",
+  "contract_review": "pending_consumer_review",
+  "code_sha": "3187ee815cd02923ee1eed0a44dc169fc3d25dc9",
+  "code_sha_scope": "base_HEAD_only_uncommitted_Phase2_source_identified_by_zip_checksum",
+  "python_package": {
+    "uri": "artifacts/phase2-package/project.zip",
+    "sha256": "a8db72e856a11ba7d6bd95f5a62b5a2d2d7f212c6ce921939e95733cd9dd9ead",
+    "bytes": 22370
+  },
+  "package_matches_current_src": true,
+  "runtime": {
+    "python": "3.11.14",
+    "java": "11.0.29",
+    "spark": "3.5.3"
+  },
+  "checks": {
+    "docker_pytest": {
+      "tests": 76,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 32.354
+    },
+    "windows_python_pytest": {
+      "tests": 67,
+      "failures": 0,
+      "seconds": 7.97
+    },
+    "black": "passed",
+    "flake8": "passed",
+    "pip_check": "passed",
+    "uploader_cloud_calls": "mock_only_no_GCS_upload",
+    "parquet_schema_counts_reconciliation": "passed",
+    "immutable_attempt_retry_rejection": "passed_in_tests",
+    "ml_actual_output_equals_all_selected_in_window_source_events": true
+  },
+  "synthetic_fixture": {
+    "counts": {
+      "etl_input_events": 40,
+      "silver_events": 18,
+      "duplicates_removed": 2,
+      "quarantine_events": 20
+    },
+    "error_reason_counts": {
+      "invalid_event_type": 2,
+      "invalid_product_id": 3,
+      "malformed_csv": 2,
+      "invalid_event_time": 4,
+      "invalid_price": 5,
+      "invalid_user_id": 2,
+      "invalid_category_id": 1,
+      "outside_study_months": 1
+    },
+    "output_uri": "artifacts/run_id=phase2-fixture/stage=bronze_to_silver/attempt_id=01",
+    "manifest": {
+      "uri": "artifacts/run_id=phase2-fixture/stage=bronze_to_silver/attempt_id=01/manifest.json",
+      "sha256": "af01e6edc85c958e66c30af3c6a69526541c6c910a35620690edf9d2a0ad6e5d",
+      "bytes": 4145
+    },
+    "all_values_compared_to_Phase1_expected": "passed_in_Spark_tests"
+  },
+  "real_sample": {
+    "counts": {
+      "etl_input_events": 20000,
+      "silver_events": 19996,
+      "duplicates_removed": 4,
+      "quarantine_events": 0
+    },
+    "duration_seconds": 22.801430576999905,
+    "source_scope": "bounded_prefix_not_full_source_or_full_user_history",
+    "coverage_before_dedup": {
+      "months": {
+        "2019-10": 10000,
+        "2019-11": 10000
+      },
+      "dates_utc": {
+        "2019-10-01": 10000,
+        "2019-11-01": 10000
+      },
+      "event_types": {
+        "view": 19590,
+        "purchase": 220,
+        "cart": 190
+      }
+    },
+    "raw_source_metadata": [
+      {
+        "uri": "data/raw/2019-Oct.csv",
+        "bytes": 5668612855,
+        "mtime_ns": 1793611028454721200,
+        "records_selected": 10000,
+        "checksum_scope": "source_not_hashed_bounded_extraction_only"
+      },
+      {
+        "uri": "data/raw/2019-Nov.csv",
+        "bytes": 9006762395,
+        "mtime_ns": 1793610977971029700,
+        "records_selected": 10000,
+        "checksum_scope": "source_not_hashed_bounded_extraction_only"
+      }
+    ],
+    "selection_manifest": {
+      "uri": "data/samples/run_id=phase2-real/stage=etl_sample/attempt_id=01/manifest.json",
+      "sha256": "3dbd0e23ddb7a98573bfb26eaa4bf895fb5a5f88a7c4137e98c4bb1b897d11ef",
+      "bytes": 2008
+    },
+    "silver_manifest": {
+      "uri": "artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01/manifest.json",
+      "sha256": "066db106a0d3045a588ffa7959f8743b14d250587064a43997e56d8679b7dd9a",
+      "bytes": 4524
+    },
+    "output_uri": "artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01",
+    "schema": {
+      "type": "struct",
+      "fields": [
+        {
+          "name": "event_time",
+          "type": "timestamp",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "event_type",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "product_id",
+          "type": "long",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "category_id",
+          "type": "long",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "category_code",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "brand",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "price",
+          "type": "double",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "user_id",
+          "type": "long",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "source_user_session",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "source_user_session_valid",
+          "type": "boolean",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "event_fingerprint",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "user_session",
+          "type": "string",
+          "nullable": true,
+          "metadata": {}
+        },
+        {
+          "name": "event_date",
+          "type": "date",
+          "nullable": true,
+          "metadata": {}
+        }
+      ]
+    },
+    "by_date_and_event": [
+      {
+        "event_date": "2019-10-01",
+        "event_type": "cart",
+        "count": 97
+      },
+      {
+        "event_date": "2019-10-01",
+        "event_type": "purchase",
+        "count": 118
+      },
+      {
+        "event_date": "2019-10-01",
+        "event_type": "view",
+        "count": 9781
+      },
+      {
+        "event_date": "2019-11-01",
+        "event_type": "cart",
+        "count": 93
+      },
+      {
+        "event_date": "2019-11-01",
+        "event_type": "purchase",
+        "count": 102
+      },
+      {
+        "event_date": "2019-11-01",
+        "event_type": "view",
+        "count": 9805
+      }
+    ],
+    "input_partitions": 2,
+    "silver_partitions": 4
+  },
+  "ml_sample": {
+    "counts": {
+      "input_silver_events": 19996,
+      "sample_events": 1828,
+      "sample_users": 509
+    },
+    "selection": {
+      "source_manifest_id": "run_id=phase2-real/stage=bronze_to_silver/attempt_id=01",
+      "study_start": "2019-10-01",
+      "study_end_exclusive": "2019-12-01",
+      "modulo": 100,
+      "selected_buckets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "scope": "all_selected_user_events_in_window_within_declared_silver_snapshot",
+    "coverage": {
+      "months": [
+        "2019-10",
+        "2019-11"
+      ],
+      "event_types": {
+        "purchase": 28,
+        "cart": 16,
+        "view": 1784
+      }
+    },
+    "duration_seconds": 12.864135972999975,
+    "output_uri": "data/samples/run_id=phase2-real/stage=ml_sample/attempt_id=01",
+    "manifest": {
+      "uri": "data/samples/run_id=phase2-real/stage=ml_sample/attempt_id=01/manifest.json",
+      "sha256": "7b5046fb73b9af0d07f0223e80b3c64e6cbce5e88750f0b15727a76762900cc3",
+      "bytes": 2562
+    }
+  },
+  "package_rehearsal": {
+    "status": "local_rehearsal_passed",
+    "rows": 10,
+    "module_origin": "/workspace/artifacts/phase2-package/project.zip/common/spark.py",
+    "package_driver_and_worker_import": "passed",
+    "config_sha256": "664db359ebe183e65023a7d3de4d0e31e0b97c51a40d9eed58fd723290ce854f",
+    "config_distribution": "spark-submit --files, basename resolved by SparkFiles",
+    "working_directory": "/tmp",
+    "checkout_PYTHONPATH": "empty",
+    "output_uri": "artifacts/run_id=phase2-package/stage=cloud_smoke/attempt_id=01",
+    "result": {
+      "uri": "artifacts/run_id=phase2-package/stage=cloud_smoke/attempt_id=01/job_result.json",
+      "sha256": "d74cc105e70815905fbb5ef668715657f085ead6c81aa89e4b389aa5019da56b",
+      "bytes": 737
+    }
+  },
+  "test_report": {
+    "uri": "artifacts/phase2-tests.xml",
+    "sha256": "d20154e9aef5155cbce9d0d9b5ba06cc382c549ab13b4f04bcd1079469a47b9e",
+    "bytes": 10697
+  },
+  "cloud": {
+    "status": "not_run_user_requested_local_first",
+    "resources_created": false,
+    "GCS_upload": "not_run",
+    "Dataproc_cleanup_proof": "not_applicable_no_cluster_created"
+  },
+  "pending": [
+    "GCS_Dataproc_smoke_and_absence_proof",
+    "M2_M3_contract_and_consumer_review",
+    "full_source_history_and_1M_pilot_in_later_phases"
+  ]
+}

@@ -14,16 +14,8 @@ import time
 import yaml
 
 from common.manifest import validate_local_files
+from common.data_contract import load_contract
 from ingestion.profile_input import RAW_COLUMNS, check_row, sha256_file
-
-
-def load_contract(path):
-    contract = yaml.safe_load(path.read_text(encoding="utf-8"))
-    shared = yaml.safe_load(Path(contract["shared_config"]).read_text(encoding="utf-8"))
-    if contract["timezone"] != shared["project"]["timezone"]:
-        raise ValueError("contract timezone must match shared config")
-    contract["study_months"] = shared["dataset"]["months"]
-    return contract
 
 
 def fixture_result(paths, contract):

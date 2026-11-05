@@ -22,6 +22,10 @@ bỏ qua tùy chọn đó ở trong file. Lệnh cài đầy đủ được ghi 
 `colorama==0.4.6` có marker Windows vì pytest cần package này trên Windows;
 Linux bỏ qua. Docker cài cùng entry point từ `/opt/requirements.txt`.
 
+Phase 2 bổ sung `google-cloud-storage==3.4.1` và dependency gián tiếp có hash
+trong cùng lock để immutable upload và stream GCS. Unit tests GCS dùng mock;
+không cần credentials, không tạo cloud resource.
+
 Môi trường `.venv` dùng cho editor và các kiểm tra Python local; runtime
 Spark chuẩn vẫn là container đã khóa. Xem [hướng dẫn sửa unresolved imports](../docs/person1/setup/dependencies.md).
 

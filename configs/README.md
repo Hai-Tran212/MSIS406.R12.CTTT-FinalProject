@@ -19,8 +19,15 @@ Cấu hình chuyên môn nằm ở file của role (`data_contract.yaml`, `evalu
 
 [data_contract.yaml](data_contract.yaml) đã có ở Phase 1: schema/rules của
 Bronze → Silver/quarantine, với `shared_config: configs/project.yaml` để lấy
-study months. Contract đang chờ consumer review; validator chỉ dùng fixture
-synthetic local theo [runbook](../docs/person1/ingestion/runbook.md#phase-1--contract-và-fixture).
+study months. Contract đang chờ consumer review; Phase 2 đã dùng cùng contract
+cho Spark/Parquet và mẫu thật local theo [runbook](../docs/person1/ingestion/runbook.md#phase-2--bronze-silver-và-samples-local).
+
+[sampling.yaml](sampling.yaml) giữ giới hạn prefix ETL và chính sách ML
+`xxhash64`/`pmod`, study window, buckets và source manifest ID. Mẫu ML giữ
+history trong Silver snapshot được khai báo; prefix ETL không xác nhận history
+đầy đủ từ hai source gốc. Khi đổi snapshot, cập nhật source manifest ID trước
+khi chạy ML sample. Cloud vẫn nhận bucket/object qua CLI tường minh; chưa có
+resource chung hoặc loader cloud/env được freeze.
 
 - Chỉ commit cấu hình có thể chia sẻ trong team.
 - Giá trị cá nhân hoặc bí mật dùng `.env`/credential riêng và phải được bỏ qua bởi Git.

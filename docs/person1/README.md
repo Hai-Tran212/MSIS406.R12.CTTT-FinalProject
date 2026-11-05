@@ -1,16 +1,18 @@
 # Person 1 — Platform và Data
 
-Điểm bắt đầu cho tài liệu M1. Runtime local, profiling Phase 0 và contract/
-fixture Phase 1 đã có evidence. Contract chờ consumer review; Phase 2,
-cloud smoke và full-source runs chưa được xác nhận.
+Điểm bắt đầu cho tài liệu M1. Runtime, Phase 0–1 và **Phase 2 local** đã có
+evidence: Spark Silver/quarantine, mẫu thật và package rehearsal. Contract chờ
+consumer review; GCS/Dataproc thật và full-source chưa được xác nhận.
 
 | Category | Đọc khi nào? | Tài liệu |
 |---|---|---|
 | Setup | Xem kết quả setup máy đã kiểm tra | [Local setup result](setup/local_setup_result.md) |
 | Setup — dependencies/editor | Cài requirements và sửa unresolved imports | [Dependency recheck](setup/dependencies.md) |
+| Setup — GCS lần đầu | Tự tạo project/bucket, login CLI/ADC, thử immutable upload và read-back | [GCS setup](setup/gcs_setup.md) |
 | Ingestion — cách chạy | Chạy health check/profiling và hiểu parser/rules/exit codes | [Runbook](ingestion/runbook.md) |
 | Ingestion — kết quả | Xem số liệu, đối chiếu Phase 0 và độ phủ mẫu | [Phase 0 results](ingestion/phase0_results.md) |
 | Contract/fixture — kết quả | Schema, expected Silver/quarantine, validator và phần chưa kiểm tra | [Phase 1 results](ingestion/phase1_results.md), [data contract](../../configs/data_contract.yaml) |
+| Silver/sample — kết quả | Counts, công việc đã xong và vị trí mọi output local | [Phase 2 results](ingestion/phase2_results.md) |
 | Evidence | Kiểm tra output JSON hiện tại hoặc lịch sử | [Danh mục bên dưới](#evidence) |
 
 ```text
@@ -22,10 +24,12 @@ docs/person1/
 ├── ingestion/
 │   ├── runbook.md
 │   ├── phase0_results.md
-│   └── phase1_results.md
+│   ├── phase1_results.md
+│   └── phase2_results.md
 └── evidence/
     ├── phase0-profile.json
     ├── phase1-validation.json
+    ├── phase2-validation.json
     └── archive/
         ├── phase0-source-profile.json
         └── phase0-data-health.json
@@ -43,6 +47,7 @@ cách chạy pip/uv/Docker. Các công cụ này không tạo loại artifact ri
 |---|---|---|
 | **Hiện tại — v3** | [phase0-profile.json](evidence/phase0-profile.json) | Health check + descriptive profiling, 10.000 records/file; source hash tắt; checksum của mẫu được ghi riêng |
 | **Phase 1** | [phase1-validation.json](evidence/phase1-validation.json) | Synthetic fixture: 40 raw = 18 Silver + 2 duplicates + 20 quarantine; validator local |
+| **Phase 2 local** | [phase2-validation.json](evidence/phase2-validation.json) | 20.000 raw → 19.996 Silver; ML 1.828 events/509 users; 76 Docker tests, zip/config rehearsal |
 | Lịch sử — v2 | [phase0-data-health.json](evidence/archive/phase0-data-health.json) | Health check trước khi bổ sung descriptive statistics |
 | Lịch sử — v1 | [phase0-source-profile.json](evidence/archive/phase0-source-profile.json) | Profile ban đầu và source checksums đã tính trong lần chạy cũ |
 
