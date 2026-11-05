@@ -11,6 +11,8 @@ Phần thực thi có **một runtime image**, setup/profiler/contract và Phase
 ```text
 bigdata_project/
 ├── README.md                       Điểm bắt đầu, link hướng dẫn
+├── AGENTS.md                       Hướng dẫn chung cho coding agents
+├── .dockerignore                   Loại dữ liệu/secrets/output khỏi build context
 ├── compose.yaml                    Các service dev/spark-test/test/quality
 ├── docker/Dockerfile               Cách build runtime chung
 ├── configs/
@@ -28,6 +30,7 @@ bigdata_project/
 ├── src/processing/                 Bronze → Silver/quarantine/session bằng Spark
 ├── scripts/
 │   ├── setup_team.ps1              Điều phối setup/checks trên Windows
+│   ├── verify.ps1                  Kiểm tra repo hoặc module theo scope
 │   ├── install_cloud_cli.ps1       Cài/kiểm tra gcloud và bq portable
 │   ├── activate_tools.ps1          Chọn CLI/config cho terminal hiện tại
 │   ├── spark_smoke.py             Kiểm tra Spark/worker/Parquet
@@ -76,13 +79,13 @@ Tree lược bớt file phụ và các tài liệu phối hợp như `team_sync.
 | `data/`, `artifacts/` | Giữ dataset và output local tách khỏi code. Chỉ README/`.gitkeep` cần thiết được version trong các thư mục này; dữ liệu thật chia sẻ qua nguồn/GCS đã duyệt để repo gọn. |
 | `.env.example`, `.env`, `.tools/` | Setup tạo `.env` nếu thiếu; Compose dùng UID/GID trong file này. `.tools/` giữ SDK/config cá nhân; activation chỉ đổi terminal hiện tại. Loader config nghiệp vụ/cloud vẫn do role triển khai. |
 
-`.gitignore` loại secrets, tools tải về, dataset và output khỏi Git. Dockerfile dùng các lệnh `COPY` chỉ rõ config/code/smoke script/environment tests cần cho runtime; `.env`, `.tools/` và dữ liệu local không được copy vào image. Docker không tự áp dụng `.gitignore` ([Docker build context](https://docs.docker.com/build/concepts/context/)). Khi chạy Compose, repo trên host vẫn được bind mount vào `/workspace` như trước.
+`.gitignore` loại secrets, tools tải về, dataset và output khỏi Git; `.dockerignore` giới hạn build context. Dockerfile dùng các lệnh `COPY` chỉ rõ config/code/smoke script/environment tests cần cho runtime. Docker không tự áp dụng `.gitignore` ([Docker build context](https://docs.docker.com/build/concepts/context/)). Khi chạy Compose, repo trên host vẫn được bind mount vào `/workspace`; build ignore không giới hạn quyền truy cập bind mount.
 
 Các file `.editorconfig`, `.gitattributes`, `pyproject.toml`, `.flake8` quy định định dạng/xuống dòng, pytest/Black và Flake8 để các máy xử lý file nhất quán.
 
 ## 3. Dùng structure này khi làm việc
 
-1. **Setup:** Git lấy code → `setup_team.ps1` chuẩn bị `.env`, kiểm tra gcloud/bq, build image → chạy quality/Spark/environment/repository checks. Cloud CLI dùng hằng ngày cần activate riêng.
+1. **Setup:** Git lấy code → `setup_team.ps1` chuẩn bị `.env` → `verify.ps1 -Scope all -Build` kiểm tra repo, build image, quality, Spark smoke và toàn bộ Python tests hiện có. Cài gcloud/bq là tùy chọn `-WithCloudCli`; activation và cloud acceptance là bước riêng.
 2. **Phát triển:** vào service `dev`; **bind mount** ánh xạ repo trên host tới `/workspace`, nên sửa file ở đây cũng sửa file trên máy.
 3. **Theo role:** M1 thêm ingestion/processing/infrastructure; M2 thêm models; M3 thêm features/serving/SQL theo plan. Đây là hướng phát triển tiếp, chưa phải các module đã có.
 4. **Tích hợp:** các role thống nhất contract, đọc đúng config và bàn giao manifest có version; dữ liệu/output lớn nằm ngoài Git.

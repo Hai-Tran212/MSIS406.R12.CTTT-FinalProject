@@ -417,16 +417,23 @@ Script thực hiện đúng các thành phần trong structure hiện tại:
 
 | Thứ tự | File được dùng | Kết quả |
 |---|---|---|
-| 1 | `configs/toolchain.lock.json` | Kiểm tra Git/Compose và Docker Linux daemon |
-| 2 | `.env.example` | Tạo `.env` nếu thiếu; giữ nguyên file đã có |
-| 3 | `scripts/install_cloud_cli.ps1` | Cài portable nếu thiếu; kiểm tra gcloud version và `bq` cả khi SDK đã tồn tại |
-| 4 | `compose.yaml`, `docker/Dockerfile`, `requirements/common.txt` | Validate Compose và build một runtime image chung |
-| 5 | Service `quality`, `spark-test`, `test` | Black/Flake8, `scripts/spark_smoke.py`, 3 tests trong `tests/environment/` |
-| 6 | `scripts/check_repository.ps1` | Kiểm tra cấu trúc, link Markdown và JSON mẫu |
+| 1 | `.env.example` | Tạo `.env` nếu thiếu; giữ nguyên file đã có |
+| 2 | `scripts/verify.ps1 -Scope all -Build` | Repo check, Git/Compose version và Docker Linux daemon |
+| 3 | `compose.yaml`, `docker/Dockerfile`, `requirements/common.txt` | Validate Compose và build một runtime image chung |
+| 4 | Service `quality`, `spark-test`, `dev pytest tests` | Black/Flake8, Spark/worker/Parquet smoke và toàn bộ Python tests hiện có |
+| 5, tùy chọn | `scripts/install_cloud_cli.ps1` | Chỉ cài/kiểm tra portable gcloud/bq khi thêm `-WithCloudCli` |
 
 Script không tự cài Git/Docker nếu máy thiếu; dùng Category A trước. `scripts/activate_tools.ps1` là bước riêng để dùng Cloud CLI trong terminal hiện tại, không phải cài thêm runtime. Có thể chạy lại setup sau khi pull thay đổi môi trường.
 
-`tests/fixtures/` hiện chỉ có README phân công; setup chưa chạy fixture nghiệp vụ. `contracts/` và các cloud values trong `configs/project.yaml` là mẫu/chờ chốt; setup không triển khai pipeline, cấp IAM hoặc tạo cloud resources.
+Setup mặc định dành cho local, không tải Cloud CLI hoặc đăng nhập tài khoản.
+Windows cần CLI có thể chạy cùng lệnh với `-WithCloudCli`, hoặc dùng installer
+ở mục 4.1. `contracts/` đã có fixture/validator M1; các cloud values trong
+`configs/project.yaml` vẫn chờ chốt. Setup không cấp IAM hoặc tạo cloud resources.
+
+Làm việc hằng ngày dùng `scripts/verify.ps1 -Scope all`; tài liệu dùng
+`-Scope repo`, module dùng `data`/`ml`/`analytics`/`serving`. Scope thiếu tests
+sẽ fail. [Agent workflow](agent_workflow.md) giải thích ownership, worktree,
+giới hạn kiểm chứng và lệnh regression checks cho scripts.
 
 ### 7.2. Bắt đầu công việc của role
 

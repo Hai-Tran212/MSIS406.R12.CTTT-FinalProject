@@ -7,6 +7,7 @@ Chọn nhóm tài liệu theo việc đang làm:
 | Bắt đầu và cài đặt | [Quick start](setup.md), [setup theo công cụ](team_setup.md), [setup theo role](role_setup.md) |
 | Runtime và cấu trúc | [Environment lock](environment.lock.md), [cấu trúc repo](project_structure.md) |
 | Quy trình team | [Repository/Git](repository_setup.md), [đồng bộ team](team_sync.md), [mẫu bàn giao](handoff_template.md) |
+| Agent và harness | [Ownership, setup, verification và worktree](agent_workflow.md), [hướng dẫn cho agent](../AGENTS.md) |
 | Quyết định và cloud | [Decision log](decision_log.md), [access matrix](access_matrix.md), [milestones](milestones.yaml) |
 | Công việc M1 | **[Person 1 — setup, ingestion, evidence](person1/README.md)**; [dependencies/editor](person1/setup/dependencies.md) |
 | Xác nhận setup chung | [M1](setup_verification/member_1.md), [M2](setup_verification/member_2.md), [M3](setup_verification/member_3.md) |

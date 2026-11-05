@@ -1,5 +1,5 @@
 x-runtime: &runtime
-  image: bigdata-project-runtime:0.1.0
+  image: "${RUNTIME_IMAGE:-bigdata-project-runtime:0.1.0}"
   platform: linux/amd64
   working_dir: /workspace
   user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"

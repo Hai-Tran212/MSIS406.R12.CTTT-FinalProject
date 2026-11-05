@@ -1,6 +1,13 @@
 # Local configuration and downloaded tools
 # Personal planning documents are local only
 /.personal/
+/.worktrees/
+/End_to_End_Project_Plan.md
+/Feedback_Use_With_Plan.md
+/MEMBER_1_PLATFORM_DATA.md
+/MEMBER_2_ML.md
+/MEMBER_3_ANALYTICS_SERVING_REPORT.md
+/TEAM_COOPERATION_PLAN.md
 .env
 .tools/
 .env.*
@@ -43,6 +50,7 @@ kaggle.json
 *.pem
 *.key
 # Local datasets and generated artifacts; keep small repository markers
+/*.csv
 data/*
 !data/README.md
 !data/raw/

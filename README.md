@@ -8,6 +8,10 @@ Repo cung cấp runtime Python/Java/Spark chung, setup Google Cloud CLI, quy ư�
 
 Danh mục: [tài liệu chung](docs/README.md) · [tài liệu Person 1](docs/person1/README.md).
 
+Làm việc với agent: đọc [hướng dẫn chung](AGENTS.md) và
+[workflow M1/M2/M3](docs/agent_workflow.md). Bộ harness dùng chung;
+credentials, dữ liệu và môi trường cá nhân được giữ riêng trên mỗi máy.
+
 Phạm vi hiện tại gồm **môi trường chung, Phase 0–1 và Phase 2 local**: profiler, contract/fixture, immutable uploader được unit test, Spark Silver/quarantine, ETL/ML samples và package/config rehearsal. [Phase 2 results](docs/person1/ingestion/phase2_results.md) ghi counts, đường dẫn output và giới hạn; [runbook](docs/person1/ingestion/runbook.md#phase-2--bronze-silver-và-samples-local) có lệnh tái lập/đọc sample. Contract chờ M2/M3 review; GCS/Dataproc thật và full-source chưa chạy. Các service Compose cùng dùng một runtime image.
 
 ## Bắt đầu
@@ -25,6 +29,12 @@ Setup trên Windows x64, tại thư mục chứa `compose.yaml`:
 ```powershell
 powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/setup_team.ps1
 ```
+
+Setup mặc định build và kiểm tra toàn bộ local; cài Cloud CLI là tùy chọn
+`-WithCloudCli`. Đã có image thì chạy
+`powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/verify.ps1 -Scope all`.
+Scope `repo` dành cho tài liệu, `data`/`ml`/`analytics`/`serving` dành cho từng
+module; scope thiếu tests sẽ báo lỗi. Chi tiết ở [agent workflow](docs/agent_workflow.md).
 
 Vào shell phát triển sau setup: `docker compose run --rm dev`. [Kết quả setup local](docs/person1/setup/local_setup_result.md) chỉ xác nhận máy đã kiểm tra, không thay thế xác nhận của các thành viên khác hoặc cloud smoke.
 

@@ -5,24 +5,16 @@ on:
     paths:
       - docker/**
       - compose.yaml
-      - requirements/common.*
+      - .dockerignore
+      - .env.example
+      - AGENTS.md
+      - requirements/**
       - requirements.txt
-      - configs/toolchain.lock.json
-      - configs/project.yaml
-      - configs/data_contract.yaml
-      - configs/sampling.yaml
+      - configs/**
       - contracts/**
-      - src/common/**
-      - src/ingestion/**
-      - src/processing/**
-      - scripts/spark_smoke.py
-      - scripts/validate_fixture.py
-      - scripts/build_job_package.py
-      - tests/environment/**
-      - tests/ingestion/**
-      - tests/contracts/**
-      - tests/processing/**
-      - tests/fixtures/**
+      - src/**
+      - scripts/**
+      - tests/**
       - pyproject.toml
       - .flake8
       - .gitignore
@@ -77,13 +69,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Build pinned runtime
-        run: docker compose build
-      - name: Formatting and lint
-        run: docker compose run --rm quality
-      - name: Spark and Parquet smoke
-        run: docker compose run --rm spark-test
-      - name: Shared environment contracts
-        run: docker compose run --rm test
-      - name: Ingestion, contract and Spark Silver tests
-        run: docker compose run --rm -T dev pytest -q tests/ingestion tests/contracts tests/processing
+      - name: Verify all local modules with the shared harness
+        shell: pwsh
+        run: ./scripts/verify.ps1 -Scope all -Build
