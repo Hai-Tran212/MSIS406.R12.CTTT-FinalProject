@@ -58,6 +58,21 @@ Quy ước M1 đã chạy local:
 - M1 bắt buộc bốn count số nguyên không âm: `etl_input_events`, `silver_events`, `duplicates_removed`, `quarantine_events`, cùng phương trình đối soát. Không bắt M1 điền counts ML/serving.
 - CLI `python -m common.manifest --manifest <path>` kiểm tra metadata, đối soát và checksum/size file local. Nó không xác nhận nội dung nghiệp vụ hoặc đọc GCS/Parquet. Nội dung fixture được `validate_result` đối chiếu đầy đủ với expected result trước khi ghi completed manifest.
 
+Phase 3 giữ `validate_manifest`/`validate_local_files` cho M1 và thêm
+`validate_stage_metadata` (provenance dùng chung) cùng `validate_artifacts`
+(checksum/size local hoặc GCS). CLI M1 nay đọc được manifest GCS; vẫn kiểm tra
+ETL reconciliation và không thay validator nghiệp vụ của owner. Không bắt
+ML/analytics khai báo bốn ETL counts của M1.
+
+Runner dùng namespace `run_id=<id>/stage=<name>/attempt_id=<id>`, giống stage
+Silver đã chạy ở Phase 2. Pipeline summary có statuses và accepted manifest
+refs cho đúng ba stage Silver/analytics/ML, kể cả khi overall run failed.
+Retry phải chỉ tới summary cũ, giữ run ID và dùng attempt mới. Reuse chỉ nhận
+stage completed/reused có code/contract/config/input/package/command khớp,
+checksum hợp lệ và owner validator pass. Không dùng failed manifest hoặc
+mutable pointer. [Runbook](../docs/person1/ingestion/runbook.md#phase-3--runner-local-retry-và-cleanup)
+giữ CLI chi tiết và giới hạn rehearsal.
+
 ## 5. Ownership và acceptance
 
 | Ranh giới | Producer | Consumer / người xác nhận | Fixture chính |

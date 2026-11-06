@@ -1,0 +1,372 @@
+{
+  "evidence_version": 1,
+  "status": "phase3_local_completed_cloud_deferred",
+  "created_at": "2026-11-05T10:14:58.525700+00:00",
+  "local_date": "2026-11-05",
+  "timezone": "Asia/Saigon",
+  "branch": "m1/phase3-runner",
+  "base_code_sha": "68ab662049d04fd92e2bf6ac7081e634787b48b1",
+  "code_sha_scope": "base_HEAD_only_uncommitted_runner_and_support_files_identified_by_checksums",
+  "runner": {
+    "uri": "scripts/run_pipeline.py",
+    "sha256": "8f029b9f1238186ff7901788f4d911d8637056a3d91e1fdd8d49e758032e7f3e",
+    "bytes": 25727
+  },
+  "python_package": {
+    "uri": "artifacts/phase3/package/project.zip",
+    "sha256": "a282fe0fd52ce4a1ad38f5c7a7fbd4d553d4085d9071426dc856e3377d213257",
+    "bytes": 22782
+  },
+  "package_matches_current_src": true,
+  "support_files": [
+    {
+      "uri": "configs/pipeline.yaml",
+      "sha256": "cbdb4e79bfd8ddd083981328ee31c30c8d8e92d1436649cad037fbe949d5ce66",
+      "bytes": 1278
+    },
+    {
+      "uri": "tests/fixtures/pipeline_stage.py",
+      "sha256": "c5e79f097118074fe38de879b9c79fb2d3993048e1b4d39aebf7305a98a7aaad",
+      "bytes": 3475
+    },
+    {
+      "uri": "tests/fixtures/pipeline_stage.yaml",
+      "sha256": "874ef712df9b5c2d0ff603d298aad6f47e579d4217a53b45313a6c769f4f6d54",
+      "bytes": 93
+    },
+    {
+      "uri": "tests/infrastructure/test_run_pipeline.py",
+      "sha256": "123fc21e87d87fd3501aec5ce7007acb7bd6108c90d120c90d042567d7c79943",
+      "bytes": 17651
+    },
+    {
+      "uri": "src/common/manifest.py",
+      "sha256": "cc5021ad069faa339c769b5a790ca5f7947b087fdd513380da9609fcedbe1a51",
+      "bytes": 6441
+    },
+    {
+      "uri": "src/processing/bronze_to_silver.py",
+      "sha256": "6e720024f7490cb3dc37c3d7edb229d85d4ec4d6724cdc6c6c2ab13bdd0adaf2",
+      "bytes": 15789
+    }
+  ],
+  "runtime": {
+    "python": "3.11.14",
+    "execution": "Docker local Spark and Windows Python"
+  },
+  "checks": {
+    "docker": {
+      "tests": 104,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 104,
+      "duration_seconds": 256.978,
+      "report": {
+        "uri": "artifacts/phase3/tests-docker.xml",
+        "sha256": "5130fa596e54b987285431547fd4400bea00f6921dd949f688394ad11b6be482",
+        "bytes": 14797
+      }
+    },
+    "windows": {
+      "tests": 94,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 93,
+      "duration_seconds": 173.427,
+      "report": {
+        "uri": "artifacts/phase3/tests-windows.xml",
+        "sha256": "b8b5a07cbc05bdf667e8ecc8ef9bcb835366041aa404b92a57f80359a5079ae0",
+        "bytes": 13665
+      }
+    },
+    "black": "passed",
+    "flake8": "passed"
+  },
+  "runner_acceptance_cases": [
+    "test_success_accepted_manifests_and_immutable_attempt",
+    "test_silver_failure_blocks_both_consumers[--fail]",
+    "test_silver_failure_blocks_both_consumers[--invalid-manifest]",
+    "test_branch_failure_does_not_suppress_sibling[analytics]",
+    "test_branch_failure_does_not_suppress_sibling[ml]",
+    "test_owner_validator_failure_does_not_suppress_ml",
+    "test_retry_only_failed_ml_with_new_attempt_preserves_accepted_bytes",
+    "test_reuse_rejects_changed_provenance_or_artifacts[code]",
+    "test_reuse_rejects_changed_provenance_or_artifacts[contract]",
+    "test_reuse_rejects_changed_provenance_or_artifacts[config]",
+    "test_reuse_rejects_changed_provenance_or_artifacts[input]",
+    "test_reuse_rejects_changed_provenance_or_artifacts[output]",
+    "test_reuse_rejects_changed_provenance_or_artifacts[package]",
+    "test_reuse_rejects_changed_provenance_or_artifacts[validator]",
+    "test_timeout_returns_failure_without_waiting_for_sleep",
+    "test_external_sigterm_stops_child_and_publishes_interrupted_summary",
+    "test_one_cluster_cleanup_success_failure_and_interruption[None]",
+    "test_one_cluster_cleanup_success_failure_and_interruption[analytics]",
+    "test_one_cluster_cleanup_success_failure_and_interruption[ml]",
+    "test_one_cluster_cleanup_success_failure_and_interruption[interrupt]",
+    "test_cleanup_problems_and_existing_cluster_never_report_success[delete_fail]",
+    "test_cleanup_problems_and_existing_cluster_never_report_success[expire]",
+    "test_cleanup_problems_and_existing_cluster_never_report_success[create_fail]",
+    "test_cleanup_problems_and_existing_cluster_never_report_success[preexisting]",
+    "test_unsafe_cluster_name_rejected_before_cloud_commands",
+    "test_cloud_preflight_rejects_local_paths_or_unconfigured_shared_resources[True]",
+    "test_cloud_preflight_rejects_local_paths_or_unconfigured_shared_resources[False]"
+  ],
+  "rehearsal": {
+    "uri": "artifacts/phase3-final/rehearsal.json",
+    "sha256": "3778dbafed9bb7fa8c9aefa398a87c6a9c6cb77adab7a2c10e48a738e18550f8",
+    "bytes": 8615
+  },
+  "runs": [
+    {
+      "run_id": "phase3-success",
+      "attempt_id": "01",
+      "status": "completed",
+      "scope": "synthetic_commands_not_end_to_end",
+      "summary": {
+        "uri": "artifacts/phase3-final/runs/run_id=phase3-success/stage=pipeline/attempt_id=01/pipeline_summary.json",
+        "sha256": "1b66d574fd999629efc65812c28977b3edaa3683ae60473ca59696192d3090a1",
+        "bytes": 5159
+      },
+      "stages": {
+        "bronze_to_silver": {
+          "status": "completed",
+          "exit_code": 0,
+          "accepted_manifest": {
+            "uri": "artifacts/phase3-final/runs/run_id=phase3-success/stage=bronze_to_silver/attempt_id=01/manifest.json",
+            "sha256": "0ba282d0ad3726a6f645dcf2d439a7e4b0f2264bbffc4772890394c6f5b5bbe3",
+            "bytes": 1485
+          },
+          "counts": {
+            "etl_input_events": 1,
+            "silver_events": 1,
+            "duplicates_removed": 0,
+            "quarantine_events": 0
+          }
+        },
+        "analytics": {
+          "status": "completed",
+          "exit_code": 0,
+          "accepted_manifest": {
+            "uri": "artifacts/phase3-final/runs/run_id=phase3-success/stage=analytics/attempt_id=01/manifest.json",
+            "sha256": "bad178b68bacae9bbc9ee264334894eb5ac806b0141a09313c86327332be780f",
+            "bytes": 1441
+          },
+          "counts": {
+            "fixture_records": 1
+          }
+        },
+        "ml": {
+          "status": "completed",
+          "exit_code": 0,
+          "accepted_manifest": {
+            "uri": "artifacts/phase3-final/runs/run_id=phase3-success/stage=ml/attempt_id=01/manifest.json",
+            "sha256": "1f1df1cded2054d4693fb6fbb72df562f544ca0aae6fe3696e172966cbdd5b65",
+            "bytes": 1420
+          },
+          "counts": {
+            "fixture_records": 1
+          }
+        }
+      }
+    },
+    {
+      "run_id": "phase3-retry",
+      "attempt_id": "01",
+      "status": "failed",
+      "scope": "synthetic_commands_not_end_to_end",
+      "summary": {
+        "uri": "artifacts/phase3-final/runs/run_id=phase3-retry/stage=pipeline/attempt_id=01/pipeline_summary.json",
+        "sha256": "fbacac4d2f5619e9e0f772422eab394bca2a1d5d44bbfab75ffe3e2b396e0af9",
+        "bytes": 4868
+      },
+      "stages": {
+        "bronze_to_silver": {
+          "status": "completed",
+          "exit_code": 0,
+          "accepted_manifest": {
+            "uri": "artifacts/phase3-final/runs/run_id=phase3-retry/stage=bronze_to_silver/attempt_id=01/manifest.json",
+            "sha256": "1f7cfc649321bc2523715c5d9a6dd7589f3a5f260deb02afee2455aa81d154b1",
+            "bytes": 1479
+          },
+          "counts": {
+            "etl_input_events": 1,
+            "silver_events": 1,
+            "duplicates_removed": 0,
+            "quarantine_events": 0
+          }
+        },
+        "analytics": {
+          "status": "completed",
+          "exit_code": 0,
+          "accepted_manifest": {
+            "uri": "artifacts/phase3-final/runs/run_id=phase3-retry/stage=analytics/attempt_id=01/manifest.json",
+            "sha256": "cd2d730f6603d78296f2f7077814f1b088e72bccf5d7cc33e8bf6c4bb02c7371",
+            "bytes": 1433
+          },
+          "counts": {
+            "fixture_records": 1
+          }
+        },
+        "ml": {
+          "status": "failed",
+          "exit_code": 7,
+          "accepted_manifest": null,
+          "counts": null
+        }
+      }
+    },
+    {
+      "run_id": "phase3-retry",
+      "attempt_id": "02",
+      "status": "completed",
+      "scope": "synthetic_commands_not_end_to_end",
+      "summary": {
+        "uri": "artifacts/phase3-final/runs/run_id=phase3-retry/stage=pipeline/attempt_id=02/pipeline_summary.json",
+        "sha256": "20a51899e9ec151088147e4be3f36dfa867341d8796be96808bf29acf4816a71",
+        "bytes": 5361
+      },
+      "stages": {
+        "bronze_to_silver": {
+          "status": "reused",
+          "exit_code": null,
+          "accepted_manifest": {
+            "uri": "artifacts/phase3-final/runs/run_id=phase3-retry/stage=bronze_to_silver/attempt_id=01/manifest.json",
+            "sha256": "1f7cfc649321bc2523715c5d9a6dd7589f3a5f260deb02afee2455aa81d154b1",
+            "bytes": 1479
+          },
+          "counts": {
+            "etl_input_events": 1,
+            "silver_events": 1,
+            "duplicates_removed": 0,
+            "quarantine_events": 0
+          }
+        },
+        "analytics": {
+          "status": "reused",
+          "exit_code": null,
+          "accepted_manifest": {
+            "uri": "artifacts/phase3-final/runs/run_id=phase3-retry/stage=analytics/attempt_id=01/manifest.json",
+            "sha256": "cd2d730f6603d78296f2f7077814f1b088e72bccf5d7cc33e8bf6c4bb02c7371",
+            "bytes": 1433
+          },
+          "counts": {
+            "fixture_records": 1
+          }
+        },
+        "ml": {
+          "status": "completed",
+          "exit_code": 0,
+          "accepted_manifest": {
+            "uri": "artifacts/phase3-final/runs/run_id=phase3-retry/stage=ml/attempt_id=02/manifest.json",
+            "sha256": "f01de49b1f97bc6c4a70027a018d85e91b89384d55a478916814a9761be980b2",
+            "bytes": 1412
+          },
+          "counts": {
+            "fixture_records": 1
+          }
+        }
+      }
+    },
+    {
+      "run_id": "phase3-silver-failure",
+      "attempt_id": "01",
+      "status": "failed",
+      "scope": "synthetic_commands_not_end_to_end",
+      "summary": {
+        "uri": "artifacts/phase3-final/runs/run_id=phase3-silver-failure/stage=pipeline/attempt_id=01/pipeline_summary.json",
+        "sha256": "6d3a7639cee395c87897b754d2c34e81bc5486a5c697efed4bcce340568440f9",
+        "bytes": 2471
+      },
+      "stages": {
+        "bronze_to_silver": {
+          "status": "failed",
+          "exit_code": 7,
+          "accepted_manifest": null,
+          "counts": null
+        },
+        "analytics": {
+          "status": "blocked",
+          "exit_code": null,
+          "accepted_manifest": null,
+          "counts": null
+        },
+        "ml": {
+          "status": "blocked",
+          "exit_code": null,
+          "accepted_manifest": null,
+          "counts": null
+        }
+      }
+    },
+    {
+      "run_id": "phase3-real-silver",
+      "attempt_id": "01",
+      "status": "completed",
+      "scope": "real_spark_silver_with_fixture_consumers_not_end_to_end",
+      "summary": {
+        "uri": "artifacts/phase3-final/runs/run_id=phase3-real-silver/stage=pipeline/attempt_id=01/pipeline_summary.json",
+        "sha256": "b49d69a8b0eae9bfe7c1b3f8703c24382b9702c60d9ae3858ce9dd5732fdbdf5",
+        "bytes": 5205
+      },
+      "stages": {
+        "bronze_to_silver": {
+          "status": "completed",
+          "exit_code": 0,
+          "accepted_manifest": {
+            "uri": "artifacts/phase3-final/runs/run_id=phase3-real-silver/stage=bronze_to_silver/attempt_id=01/manifest.json",
+            "sha256": "06ad3e3015c711a6caaa91a0f7a1539859a41dd8ef7d3b8f837d5b576c62bbc0",
+            "bytes": 4525
+          },
+          "counts": {
+            "etl_input_events": 40,
+            "silver_events": 18,
+            "duplicates_removed": 2,
+            "quarantine_events": 20
+          }
+        },
+        "analytics": {
+          "status": "completed",
+          "exit_code": 0,
+          "accepted_manifest": {
+            "uri": "artifacts/phase3-final/runs/run_id=phase3-real-silver/stage=analytics/attempt_id=01/manifest.json",
+            "sha256": "aa4ba5b09b23dc5426ff9b1c80e1764eb86b7f91d64672e3d758f22629b87a54",
+            "bytes": 1457
+          },
+          "counts": {
+            "fixture_records": 1
+          }
+        },
+        "ml": {
+          "status": "completed",
+          "exit_code": 0,
+          "accepted_manifest": {
+            "uri": "artifacts/phase3-final/runs/run_id=phase3-real-silver/stage=ml/attempt_id=01/manifest.json",
+            "sha256": "01947931bd90d3831eec55e930104b331417b84e04bdce596c15a785cb760d19",
+            "bytes": 1436
+          },
+          "counts": {
+            "fixture_records": 1
+          }
+        }
+      }
+    }
+  ],
+  "retry_only_ml_preserves_accepted_silver_analytics": true,
+  "actual_spark_silver_fixture_counts": {
+    "etl_input_events": 40,
+    "silver_events": 18,
+    "duplicates_removed": 2,
+    "quarantine_events": 20
+  },
+  "scope": "orchestration_and_real_Silver_fixture_only_analytics_ML_commands_are_synthetic",
+  "cloud_lifecycle_validation": "mock_gcloud_boundary_no_real_resources",
+  "cloud_resources_created": false,
+  "pending": [
+    "billing_IAM_network_dependency_init_and_GCS_Dataproc_smoke",
+    "actual_cluster_cleanup_proof",
+    "M2_backup_drill",
+    "M2_M3_consumer_contract_review_and_real_modules_Phase4"
+  ]
+}

@@ -11,6 +11,7 @@ on:
       - configs/project.yaml
       - configs/data_contract.yaml
       - configs/sampling.yaml
+      - configs/pipeline.yaml
       - contracts/**
       - src/common/**
       - src/ingestion/**
@@ -18,10 +19,12 @@ on:
       - scripts/spark_smoke.py
       - scripts/validate_fixture.py
       - scripts/build_job_package.py
+      - scripts/run_pipeline.py
       - tests/environment/**
       - tests/ingestion/**
       - tests/contracts/**
       - tests/processing/**
+      - tests/infrastructure/**
       - tests/fixtures/**
       - pyproject.toml
       - .flake8
@@ -56,7 +59,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ./.venv/Scripts/python.exe -m pip check
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          ./.venv/Scripts/python.exe -m pytest -q tests/ingestion tests/contracts
+          ./.venv/Scripts/python.exe -m pytest -q tests/ingestion tests/contracts tests/infrastructure
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Install and test with uv
         if: matrix.installer == 'uv'
@@ -70,7 +73,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           uv pip check --python .venv/Scripts/python.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          uv run python -m pytest -q tests/ingestion tests/contracts
+          uv run python -m pytest -q tests/ingestion tests/contracts tests/infrastructure
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   local-spark:
     runs-on: ubuntu-24.04
@@ -85,5 +88,5 @@ jobs:
         run: docker compose run --rm spark-test
       - name: Shared environment contracts
         run: docker compose run --rm test
-      - name: Ingestion, contract and Spark Silver tests
-        run: docker compose run --rm -T dev pytest -q tests/ingestion tests/contracts tests/processing
+      - name: Ingestion, contracts, Silver and runner tests
+        run: docker compose run --rm -T dev pytest -q tests/ingestion tests/contracts tests/processing tests/infrastructure

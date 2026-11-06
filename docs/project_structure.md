@@ -4,6 +4,9 @@ Repo chia **môi trường chung**, **code**, **cấu hình**, **hợp đồng b
 
 Phần thực thi có **một runtime image**, setup/profiler/contract và Phase 2 local: immutable uploader, Spark Silver/quarantine, ETL/ML samples và package rehearsal. Cloud thật vẫn chờ triển khai/xác minh.
 
+Phase 3 thêm một runner tuần tự, retry/reuse và lifecycle tests local; xem
+[kết quả và output](person1/ingestion/phase3_results.md).
+
 > **Setup riêng theo role vẫn phải chạy được trong pipeline chung.** Các role dùng cùng baseline Python/Java/Spark; mọi dependency mới phải được khai báo/version trong repo và có trên môi trường thực thi stage. M1 tích hợp môi trường pipeline với owner của từng module. Việc một member cài thêm thư viện và chạy được trên máy mình **không đủ** để bàn giao module.
 
 ## 1. Structure hiện tại
@@ -17,6 +20,7 @@ bigdata_project/
 │   ├── project.yaml                Config dự án, cloud values đang chờ chốt
 │   ├── data_contract.yaml          Schema/rules M1, chờ consumer review
 │   ├── sampling.yaml               Bounded ETL và stable user-hash ML policy
+│   ├── pipeline.yaml               Ba stage commands/validators cho rehearsal
 │   └── toolchain.lock.json         Version runtime/CLI và hash archive
 ├── requirements/
 │   ├── common.in                   Package chung được khai báo trực tiếp
@@ -33,6 +37,7 @@ bigdata_project/
 │   ├── spark_smoke.py             Kiểm tra Spark/worker/Parquet
 │   ├── validate_fixture.py         Oracle/validator synthetic fixture Phase 1
 │   ├── build_job_package.py        Một source zip + config/lock có checksum
+│   ├── run_pipeline.py             Order, validation, retry/reuse và lifecycle
 │   └── check_repository.ps1        Kiểm tra cấu trúc/link/JSON
 ├── contracts/                      Quy ước CLI/data handoff, manifest template
 ├── tests/
@@ -40,6 +45,7 @@ bigdata_project/
 │   ├── ingestion/                  Tests health check/profiling
 │   ├── contracts/                  Tests contract/expected results/manifest M1
 │   ├── processing/                 Spark/Parquet và ML history tests
+│   ├── infrastructure/             Runner, timeout và cluster cleanup mock
 │   └── fixtures/                   Bronze fixture và expected Silver/quarantine
 ├── docs/
 │   ├── setup.md                   Điều hướng bắt đầu, không lặp lệnh cài

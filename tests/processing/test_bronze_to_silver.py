@@ -68,6 +68,10 @@ def fixture_actual(silver, quarantine, counts):
 
 
 def test_fixture_parquet_manifest_and_immutable_attempt(spark, tmp_path):
+    original_config = tmp_path / "original-contract.yaml"
+    original_shared = tmp_path / "original-project.yaml"
+    original_config.write_bytes(CONFIG.read_bytes())
+    original_shared.write_bytes(Path("configs/project.yaml").read_bytes())
     args = SimpleNamespace(
         input=INPUTS,
         output=tmp_path.as_posix(),
@@ -76,9 +80,13 @@ def test_fixture_parquet_manifest_and_immutable_attempt(spark, tmp_path):
         attempt_id="01",
         code_sha="a" * 40,
         python_package=None,
+        config_uri=original_config.as_posix(),
+        shared_config_uri=original_shared.as_posix(),
     )
     manifest = run_stage(spark, args)
     validate_local_files(manifest)
+    assert manifest["config"]["uri"] == original_config.as_posix()
+    assert manifest["input_sources"][-1]["uri"] == original_shared.as_posix()
     assert manifest["counts"] == {
         "etl_input_events": 40,
         "silver_events": 18,
@@ -95,6 +103,24 @@ def test_fixture_parquet_manifest_and_immutable_attempt(spark, tmp_path):
     validate_result(actual, expected, load_contract(CONFIG))
     with pytest.raises(FileExistsError):
         run_stage(spark, args)
+
+
+def test_distributed_config_mismatch_fails_before_attempt(spark, tmp_path):
+    wrong = tmp_path / "wrong.yaml"
+    wrong.write_text("different: true\n", encoding="utf-8")
+    args = SimpleNamespace(
+        input=INPUTS,
+        output=(tmp_path / "outputs").as_posix(),
+        config=CONFIG,
+        run_id="config-mismatch",
+        attempt_id="01",
+        code_sha="a" * 40,
+        python_package=None,
+        config_uri=wrong.as_posix(),
+    )
+    with pytest.raises(ValueError, match="distributed config differs"):
+        run_stage(spark, args)
+    assert not (tmp_path / "outputs").exists()
 
 
 def test_shuffled_snapshot_keeps_hash_sessions_and_date_partitions(spark, tmp_path):

@@ -1,7 +1,6 @@
-"""Validate the local M1 fixture/Silver handoff; cloud I/O belongs to Phase 2."""
+"""Validate shared stage metadata and the M1 fixture/Silver handoff."""
 
 import argparse
-import json
 import math
 from pathlib import Path
 import re
@@ -18,12 +17,14 @@ ETL_COUNTS = (
 )
 
 
-def validate_manifest(manifest):
-    """Check metadata and reconciliation, without trusting status alone."""
+def validate_stage_metadata(manifest):
+    """Shared provenance only; each stage owner validates its business outputs."""
     if not isinstance(manifest, dict) or manifest.get("status") != "completed":
         raise ValueError("manifest.status must be completed")
-    if manifest.get("stage") not in {"fixture_contract", "bronze_to_silver"}:
-        raise ValueError("unsupported M1 stage")
+    if not isinstance(manifest.get("stage"), str) or not re.fullmatch(
+        r"[A-Za-z0-9][A-Za-z0-9_.-]*", manifest["stage"]
+    ):
+        raise ValueError("invalid stage")
     for name in ("run_id", "attempt_id"):
         if not isinstance(manifest.get(name), str) or not re.fullmatch(
             r"[A-Za-z0-9][A-Za-z0-9_.-]*", manifest[name]
@@ -76,6 +77,15 @@ def validate_manifest(manifest):
         if type(reference.get("bytes")) is not int or reference["bytes"] < 0:
             raise ValueError("output checksum needs nonnegative bytes")
 
+    if not isinstance(manifest.get("counts"), dict):
+        raise ValueError("counts must be an object")
+
+
+def validate_manifest(manifest):
+    """Preserve the existing M1 validator, including exact ETL reconciliation."""
+    validate_stage_metadata(manifest)
+    if manifest["stage"] not in {"fixture_contract", "bronze_to_silver"}:
+        raise ValueError("unsupported M1 stage")
     counts = manifest.get("counts")
     if not isinstance(counts, dict):
         raise ValueError("counts must be an object")
@@ -110,17 +120,41 @@ def validate_local_files(manifest):
             raise ValueError(f"byte size mismatch: {uri}")
 
 
+def validate_artifacts(manifest):
+    """Check accepted file bytes for local or GCS manifests using existing I/O."""
+    from common.storage import file_reference
+
+    validate_stage_metadata(manifest)
+    references = (
+        manifest["input_manifests"]
+        + manifest["input_sources"]
+        + [manifest["config"]]
+        + manifest["output_checksums"]
+    )
+    if manifest["python_package"] is not None:
+        references.append(manifest["python_package"])
+    for reference in references:
+        actual = file_reference(reference["uri"])
+        if actual["sha256"] != reference["sha256"]:
+            raise ValueError(f"checksum mismatch: {reference['uri']}")
+        if "bytes" in reference and actual["bytes"] != reference["bytes"]:
+            raise ValueError(f"byte size mismatch: {reference['uri']}")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--manifest", required=True, type=Path)
+    parser.add_argument("--manifest", required=True)
     args = parser.parse_args(argv)
     try:
-        manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-        validate_local_files(manifest)
+        from common.storage import read_json
+
+        manifest = read_json(args.manifest)
+        validate_manifest(manifest)
+        validate_artifacts(manifest)
     except (OSError, ValueError, TypeError) as exc:
         print(f"Manifest validation failed: {exc}", file=sys.stderr)
         return 1
-    print("PASS: M1 manifest metadata, reconciliation and local checksums")
+    print("PASS: M1 manifest metadata, reconciliation and artifact checksums")
     return 0
 
 

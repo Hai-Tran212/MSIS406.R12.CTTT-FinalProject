@@ -1,4 +1,4 @@
-# Ingestion — profiling, contract và Phase 2 local
+# Ingestion — profiling, contract và runner local
 
 Ngày: 2026-11-02 (Asia/Saigon). Health check mặc định chỉ đọc **10.000
 logical records đầu mỗi file**, không hash toàn bộ source. Bộ kiểm tra
@@ -298,3 +298,127 @@ không có GCS upload, cluster hoặc chi phí cloud trong lần chạy này.
 API tham khảo: [Spark CSV](https://spark.apache.org/docs/3.5.3/sql-data-sources-csv.html),
 [GCS upload preconditions](https://docs.cloud.google.com/storage/docs/uploading-objects),
 [Dataproc cluster flags](https://docs.cloud.google.com/sdk/gcloud/reference/dataproc/clusters/create).
+
+## Phase 3 — runner local, retry và cleanup
+
+[Runner](../../../scripts/run_pipeline.py) chạy cố định `bronze_to_silver` →
+`analytics` → `ml`; không có DAG/plugin/auto-retry. Cấu hình mặc định
+[pipeline.yaml](../../../configs/pipeline.yaml) dùng ba lệnh fixture nhỏ,
+ghi rõ `synthetic_commands_not_end_to_end`. Chỉ kiểm chứng orchestration,
+không thay code nghiệp vụ M2/M3. Billing chưa cần cho các lệnh local này.
+
+### Chạy từ clone có fixture, không cần raw dataset
+
+Tại gốc repo, sau khi cài runtime Docker hiện có. Các path/attempt dưới đây
+dành cho lần chạy mới; thư mục package/attempt đã có phải chọn tên mới.
+
+```powershell
+docker compose run --rm dev pytest -q tests/infrastructure
+docker compose run --rm quality
+
+# Tạo input manifest từ hai CSV synthetic có sẵn, giữ riêng với sample thật.
+docker compose run --rm dev python -m ingestion.build_samples --mode etl --input tests/fixtures/bronze_fixture.csv tests/fixtures/bronze_contract_cases.csv --output artifacts/phase3-input --config configs/sampling.yaml --run-id phase3-fixture-input --attempt-id 01
+$inputManifest = 'artifacts/phase3-input/run_id=phase3-fixture-input/stage=etl_sample/attempt_id=01/manifest.json'
+
+docker compose run --rm dev python scripts/build_job_package.py --output artifacts/phase3-reproduce-package
+$codeSha = git rev-parse HEAD
+
+docker compose run --rm dev python scripts/run_pipeline.py --input $inputManifest --output artifacts/phase3-reproduce --config configs/pipeline.yaml --run-id phase3-demo --attempt-id 01 --code-sha $codeSha --python-package artifacts/phase3-reproduce-package/project.zip
+```
+
+Exit 0 khi cả ba stage được chấp nhận và cleanup đạt; exit 1 khi command,
+provenance, validator hoặc cleanup lỗi; Ctrl+C/SIGTERM có thể xử lý thì exit
+130 và lưu `interrupted`. Summary ở
+`artifacts/phase3-reproduce/run_id=phase3-demo/stage=pipeline/attempt_id=01/pipeline_summary.json`.
+Stdout/stderr của mỗi stage/validator ở thư mục `logs/` cùng attempt summary.
+Các stage có output/manifest riêng cùng root theo
+`run_id=<id>/stage=<name>/attempt_id=<id>/`. Không ghi đè attempt cũ.
+
+Runner kiểm tra checksum input selection và các file được chọn trước khi
+chạy. Silver bắt buộc qua ETL reconciliation và validator trước consumers.
+Analytics và ML đọc cùng exact Silver path/manifest; analytics lỗi vẫn thử
+ML, ML lỗi vẫn giữ analytics đã đạt. Summary ghi exit code, lỗi, duration,
+counts của owner và accepted manifest URI/SHA-256; không tự điền counts ML.
+
+### Retry riêng stage lỗi
+
+Để diễn tập ML fail, copy `configs/pipeline.yaml` vào một file local dưới
+`artifacts/`, rồi thêm `--fail` vào cuối **command của ML**. Chạy attempt `01`
+với config đó; runner trả 1 nhưng Silver/analytics đã đạt vẫn có accepted
+manifests. Dùng run ID riêng `phase3-retry-demo` cho lượt lỗi này để không
+trùng lượt success phía trên. Sửa lỗi bằng cách dùng lại config mặc định,
+chạy attempt `02`:
+
+```powershell
+docker compose run --rm dev python scripts/run_pipeline.py --input $inputManifest --output artifacts/phase3-reproduce --config configs/pipeline.yaml --run-id phase3-retry-demo --attempt-id 02 --code-sha $codeSha --python-package artifacts/phase3-reproduce-package/project.zip --reuse-summary artifacts/phase3-reproduce/run_id=phase3-retry-demo/stage=pipeline/attempt_id=01/pipeline_summary.json
+```
+
+`--reuse-summary` là lựa chọn tường minh của người chạy: stage đã có accepted
+manifest được kiểm tra lại; stage chưa đạt mới chạy bằng attempt mới. Chỉ
+reuse cùng run ID, code SHA, contract version, config/file/package checksums,
+input manifest và định nghĩa command/validator. Owner validator phải pass;
+output bytes và namespace phải còn hợp lệ. Mismatch báo fail, không tự bỏ
+qua kiểm tra hoặc âm thầm tính lại. Pipeline config có thể đổi phần stage
+lỗi; các định nghĩa stage được reuse phải giữ nguyên. Final summary trỏ trực
+tiếp tới Silver/analytics attempt cũ và ML attempt mới, không copy/ghi đè chúng.
+
+Input `--input` của runner là **manifest**, không phải CSV/Parquet trực tiếp.
+Root nhận selection manifest có `output_checksums`, hoặc một Bronze upload
+manifest có `source`. Snapshot nhiều source phải chốt danh sách URI/checksum
+trong selection manifest trước. Không dùng pointer `current`.
+
+### Ghép Silver thật và chuẩn bị module của owner
+
+Các command prefix/validator trong YAML là danh sách arguments, không phải
+shell string. Runner bổ sung `--input --input-manifest --output --config
+--run-id --attempt-id --code-sha`, và `--python-package` khi được cung cấp.
+M2/M3 cung cấp command/validator và contract version của mình khi sang Phase 4.
+Validator nhận `--manifest <accepted-manifest-uri>`, kiểm tra nghiệp vụ riêng
+và trả nonzero khi lỗi. Không dùng validator fixture để chứng nhận ML/analytics thật.
+
+Để chạy Silver thật trên fixture, ở bản copy config local đổi riêng stage
+`bronze_to_silver`: `command: [python, -m, processing.bronze_to_silver]` và
+`config: configs/data_contract.yaml`; giữ validator `python -m common.manifest`
+và `files: [configs/project.yaml]`. Chọn scope
+`real_spark_silver_with_fixture_consumers_not_end_to_end`. Lượt đã chạy ở
+`artifacts/phase3-final/runs/run_id=phase3-real-silver/` có **40 = 18 + 2 + 20**;
+analytics/ML trong lượt này vẫn là fixture commands.
+
+### Dataproc lifecycle — code có, mới kiểm chứng bằng mock
+
+`execution: dataproc` dùng một cluster cho các stage cần chạy; nếu mọi stage
+được reuse hợp lệ thì không tạo cluster. Trước create, runner từ chối tên đã
+tồn tại. Mỗi invocation gắn ownership token riêng; chỉ xóa cluster mang token
+đó. `finally` xử lý success/failure/interruption và partial create. Delete
+được gọi một lần, sau đó poll list để chứng minh absent. Lỗi cleanup lưu
+project/region/cluster cần xử lý và thông báo M1/M3 qua stderr; không tự gửi
+email/Slack. Cluster biến mất ngoài dự kiến cũng làm pipeline fail.
+
+Chưa có config cloud runnable vì billing/IAM/smoke Phase 2 còn pending. Trước
+khi bật mode cloud, cần copy config vào file được chốt cho run và cung cấp:
+
+| Nhóm | Fields bắt buộc |
+|---|---|
+| Resource chung | `shared_config` tham chiếu `configs/project.yaml`; project ID, region và bucket lấy từ `cloud` trong file chung. Giá trị lặp lại khác file chung bị từ chối |
+| Cluster | `cloud.cluster`, `service_account`, `subnet`, `machine_type`, `image_version`, `workers` (0 cho smoke single-node hoặc 2 cho đường cluster hiện tại) |
+| Thời gian | `cloud.timeout_seconds`, `max_age_seconds` (>=600), `max_idle_seconds` (>=300), `absence_checks`, `absence_poll_seconds` (0–30), `timing_basis` giải thích smoke/pilot + margin |
+| Dependency | `cloud.initialization_action` và `dependency_lock`: `{uri: gs://..., sha256: ...}`; init action phải đọc metadata `requirements_uri`, cài đúng lock trên driver/executors và đã được smoke kiểm tra |
+| Stage | `job`, `config`, `files`: refs GCS có checksum; `contract_version` và owner validator phù hợp; `files` của Silver phải có `project.yaml` |
+| Package/output | `--python-package` là zip GCS đã chốt, `--output` là GCS root được duyệt; input refs tương ứng GCS |
+
+Giữ region/resource cùng cấu hình team. Network private được truyền qua
+`--subnet --no-address`; subnet phải có đường truy cập Google APIs/dependencies
+phù hợp trước run. Runner không tạo IAM/network hoặc tự bật billing. Job dùng
+`--py-files`/`--files`, truyền config basename và lưu job ID khi CLI trả được;
+stdout/stderr giữ bằng chứng lỗi khi submission không trả JSON job ID.
+Silver có thêm hai optional flags `--config-uri --shared-config-uri`: so bytes
+config đã phân phối với URI gốc rồi ghi URI gốc trong manifest, không publish
+đường dẫn tạm trên driver. CLI Phase 2 local giữ nguyên khi không thêm flags.
+
+Không có timeout nào đảm bảo cleanup nếu máy bị tắt hoặc process bị force-kill;
+idle/max-age là fallback, còn `finally` và absence proof là đường cleanup
+chính. Tests Linux Docker kiểm tra external SIGTERM; Windows kiểm tra timeout
+và interruption tại ranh giới command bằng mock, không nhận forceful SIGTERM
+là graceful cleanup. Chưa ghi nhận Dataproc cleanup thật hoặc backup drill M2.
+
+Kết quả/evidence và mọi output đã lưu ở [Phase 3 results](phase3_results.md).
