@@ -48,7 +48,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ./.venv/Scripts/python.exe -m pip check
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          ./.venv/Scripts/python.exe -m pytest -q tests/ingestion tests/contracts tests/models/test_protocol_fixture.py
+          ./.venv/Scripts/python.exe -m pytest -q tests/ingestion tests/contracts tests/infrastructure tests/models/test_protocol_fixture.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Install and test with uv
         if: matrix.installer == 'uv'
@@ -62,7 +62,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           uv pip check --python .venv/Scripts/python.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          uv run python -m pytest -q tests/ingestion tests/contracts tests/models/test_protocol_fixture.py
+          uv run python -m pytest -q tests/ingestion tests/contracts tests/infrastructure tests/models/test_protocol_fixture.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   local-spark:
     runs-on: ubuntu-24.04

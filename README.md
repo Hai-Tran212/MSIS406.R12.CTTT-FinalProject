@@ -14,6 +14,11 @@ credentials, dữ liệu và môi trường cá nhân được giữ riêng trê
 
 Phạm vi hiện tại gồm **môi trường chung, Phase 0–1 và Phase 2 local**: profiler, contract/fixture, immutable uploader được unit test, Spark Silver/quarantine, ETL/ML samples và package/config rehearsal. [Phase 2 results](docs/person1/ingestion/phase2_results.md) ghi counts, đường dẫn output và giới hạn; [runbook](docs/person1/ingestion/runbook.md#phase-2--bronze-silver-và-samples-local) có lệnh tái lập/đọc sample. Contract chờ M2/M3 review; GCS/Dataproc thật và full-source chưa chạy. Các service Compose cùng dùng một runtime image.
 
+**Phase 3 local** bổ sung [runner](scripts/run_pipeline.py), retry/reuse qua
+accepted manifests và lifecycle tests bằng mock. [Phase 3 results](docs/person1/ingestion/phase3_results.md)
+ghi summaries/output và lệnh tái lập. Consumers trong rehearsal là fixture
+commands; tích hợp runner với modules M2/M3 và cloud thật còn pending.
+
 M2 đã có [protocol/fixture](docs/ml/protocol.md), [Spark preparation](docs/ml/preparation.md),
 [popularity/evaluator](docs/ml/popularity.md), [ALS baseline local](docs/ml/als.md)
 và [raw-ID export/fixture bàn giao M3](docs/ml/serving_export.md).

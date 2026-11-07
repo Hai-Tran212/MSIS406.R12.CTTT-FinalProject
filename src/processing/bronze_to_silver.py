@@ -278,6 +278,21 @@ def run_stage(spark, args):
             raise ValueError("input bytes differ from the selection manifest")
         input_manifests.append(file_reference(args.input_manifest))
     config = file_reference(args.config)
+    shared_config = file_reference(contract["shared_config"])
+    # --files supplies driver-local basenames, while published manifests must
+    # resolve the original immutable config URIs from any consumer machine.
+    for reference, uri in (
+        (config, getattr(args, "config_uri", None)),
+        (shared_config, getattr(args, "shared_config_uri", None)),
+    ):
+        if uri:
+            original = file_reference(uri)
+            if (original["sha256"], original["bytes"]) != (
+                reference["sha256"],
+                reference["bytes"],
+            ):
+                raise ValueError("distributed config differs from its original URI")
+            reference["uri"] = uri
     package = file_reference(args.python_package) if args.python_package else None
     reserve_attempt(output)
     classified = classify(read_raw(spark, args.input), contract).persist()
@@ -319,7 +334,7 @@ def run_stage(spark, args):
             "code_sha": args.code_sha,
             "contract_version": contract["contract_version"],
             "input_manifests": input_manifests,
-            "input_sources": sources + [file_reference(contract["shared_config"])],
+            "input_sources": sources + [shared_config],
             "config": config,
             "python_package": package,
             "output_uri": output,
@@ -353,6 +368,12 @@ def main(argv=None):
     parser.add_argument("--code-sha", required=True)
     parser.add_argument("--python-package")
     parser.add_argument("--input-manifest", help="accepted raw sample/Bronze selection")
+    parser.add_argument(
+        "--config-uri", help="original immutable URI for --files config"
+    )
+    parser.add_argument(
+        "--shared-config-uri", help="original shared project config URI"
+    )
     args = parser.parse_args(argv)
     spark = None
     try:

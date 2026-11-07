@@ -48,6 +48,13 @@ history trong Silver snapshot được khai báo; prefix ETL không xác nhận 
 khi chạy ML sample. Cloud vẫn nhận bucket/object qua CLI tường minh; chưa có
 resource chung hoặc loader cloud/env được freeze.
 
+[pipeline.yaml](pipeline.yaml) là config runner Phase 3. Mặc định chỉ chạy
+ba commands synthetic local, với validator/contract version rõ ràng. Runner
+không tự chạy cloud khi thiếu resource. Mode Dataproc đọc project/region/bucket
+từ `shared_config` chung, từ chối giá trị lặp khác file chung và input/output
+không phải GCS trước khi tạo cluster. Các settings riêng của cluster và
+commands/validators thật cần chốt theo [runbook Phase 3](../docs/person1/ingestion/runbook.md#phase-3--runner-local-retry-và-cleanup).
+
 - Chỉ commit cấu hình có thể chia sẻ trong team.
 - Giá trị cá nhân hoặc bí mật dùng `.env`/credential riêng và phải được bỏ qua bởi Git.
 - Dùng đường dẫn tương đối của repo; không ghi đường dẫn riêng của máy.

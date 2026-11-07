@@ -33,6 +33,7 @@ def main():
         ),
         Path("requirements/common.txt"),
         Path("src/ingestion/cloud_smoke.py"),
+        Path("src/processing/bronze_to_silver.py"),
     ]:
         destination = args.output / path.name
         shutil.copyfile(path, destination)

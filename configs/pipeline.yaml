@@ -1,0 +1,29 @@
+# Phase 3 command rehearsal only. M2/M3 replace their own commands/validators
+# in Phase 4; these fixture stages do not implement analytics or ML business code.
+config_version: 1
+shared_config: configs/project.yaml
+execution: local
+scope: synthetic_commands_not_end_to_end
+stage_timeout_seconds: 120
+validator_timeout_seconds: 60
+stages:
+  bronze_to_silver:
+    command: [python, tests/fixtures/pipeline_stage.py, --stage, bronze_to_silver]
+    validator: [python, -m, common.manifest]
+    config: tests/fixtures/pipeline_stage.yaml
+    files: [configs/project.yaml]
+    contract_version: '1.0.0'
+  analytics:
+    command: [python, tests/fixtures/pipeline_stage.py, --stage, analytics]
+    validator: [python, tests/fixtures/pipeline_stage.py, --validate]
+    config: tests/fixtures/pipeline_stage.yaml
+    files: [configs/project.yaml]
+    contract_version: '1.0.0'
+  ml:
+    command: [python, tests/fixtures/pipeline_stage.py, --stage, ml]
+    validator: [python, tests/fixtures/pipeline_stage.py, --validate]
+    config: tests/fixtures/pipeline_stage.yaml
+    files: [configs/project.yaml]
+    contract_version: '1.0.0'
+# No cloud resources are configured. Dataproc settings are documented in the
+# runbook; real billing/IAM/package/dependency verification is still pending.

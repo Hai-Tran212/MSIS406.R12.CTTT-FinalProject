@@ -45,3 +45,10 @@ Mỗi bộ phải commit fixture tổng hợp nhỏ + expected output + validato
 Coverage tối thiểu theo foundation guide: view/cart/purchase; event type null/unknown; price null/âm/NaN/vô cực; ID invalid; exact duplicate; timestamp ties; gap 29/30/31 phút; raw session present/missing xen kẽ; CSV quoted comma/escaped quote và thiếu/thừa trường; sự kiện trước/tại/sau ML cutoffs; known/unknown user/item; repeat purchase và missing prediction.
 
 Fixture không thay thế ETL smoke sample, mẫu ML khoảng 1M giữ lịch sử user hoặc workload benchmark. Bắt đầu phát triển khi runtime/contract/direct fixture/expected result/validator của module đã sẵn sàng, không đợi dữ liệu thật của role khác.
+
+Phase 3 có [pipeline_stage.py](pipeline_stage.py) và
+[pipeline_stage.yaml](pipeline_stage.yaml): commands/validator tổng hợp rất nhỏ
+để thử orchestration, failure, timeout và retry. Payload/counts là marker
+synthetic, không phải output RFM/ALS/serving. Tests lifecycle giả lập ranh giới
+`gcloud` và giữ mọi file trên local; không tạo resource GCP. Consumer nghiệp
+vụ và validators thật vẫn do M2/M3 triển khai ở Phase 4.
