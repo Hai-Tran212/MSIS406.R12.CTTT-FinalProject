@@ -53,7 +53,12 @@ try {
             }
             $target = Join-Path $sandbox $relative
             New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
-            Copy-Item -LiteralPath $relative -Destination $target
+            # Real links are checked by the repo job. Minimal test docs let module
+            # absence tests move suites without introducing unrelated broken links.
+            if ([IO.Path]::GetExtension($relative) -eq '.md') {
+                Set-Content -LiteralPath $target -Value '# Host-tooling test document'
+            }
+            else { Copy-Item -LiteralPath $relative -Destination $target }
         }
     }
     finally { Pop-Location }

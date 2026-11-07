@@ -1,0 +1,47 @@
+# Intuition: learn from the past, then predict purchases in the next time window.
+# These are proposed boundaries, not evidence of consumer approval or test access.
+protocol_version: "1.0.0"
+status: pending_consumer_review
+owner: M2
+reviewers: {silver_compatibility: M1, evaluation_semantics: M3}
+shared_config: configs/project.yaml
+silver_contract: configs/data_contract.yaml
+silver_contract_version: "1.0.0"
+timezone: UTC
+strategy: baseline_only
+objective: future_purchase_for_known_users
+target_event: purchase
+k: 10
+
+# Zero-weight events remain in Silver, but never create interactions or ID maps.
+event_weights: {view: 1.0, cart: 3.0, purchase: 5.0, remove_from_cart: 0.0}
+windows:
+  development_train: {start: '2019-10-01T00:00:00Z', end: '2019-11-01T00:00:00Z'}
+  development_holdout: {start: '2019-11-01T00:00:00Z', end: '2019-11-15T00:00:00Z'}
+  final_train: {start: '2019-10-01T00:00:00Z', end: '2019-11-15T00:00:00Z'}
+  final_test: {start: '2019-11-15T00:00:00Z', end: '2019-12-01T00:00:00Z'}
+window_convention: start_inclusive_end_exclusive
+
+# Eligibility is frozen before predictions; missing predictions cannot shrink it.
+candidates: positive_train_interaction_items
+known_users: positive_train_interaction_users
+seen_items: allow_repeat_purchases
+labels: distinct_candidate_purchase_items
+evaluation_users: known_users_with_at_least_one_eligible_label
+missing_predictions: empty_list_zero_contribution
+cold_entities: report_before_label_eligibility_joins
+mapping: sorted_train_raw_ids_to_int32
+ranking_ties: score_desc_product_id_asc
+k_effective: min_k_candidate_count
+metrics: [map_at_k, recall_at_k, catalog_coverage_at_k]
+catalog_coverage_denominator: train_candidate_items
+
+final_test_policy:
+  development_access: false
+  use_for_model_selection: false
+  # Real final-test execution belongs to a later stage, after recorded freeze.
+  required_freeze: [code_sha, protocol_sha256, input_manifest_sha256, mappings_sha256, model_parameters]
+  exact_rerun: logged_same_code_config_data
+  window_sha256: cd5240e8f643f4ceff22f0db964b273cc00e9f94a97a02dad4cdd4bdc41ea02c
+  # Populated from accepted real input later; the synthetic fixture is not that input.
+  data_sha256: null

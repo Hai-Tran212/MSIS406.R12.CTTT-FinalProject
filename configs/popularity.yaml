@@ -1,0 +1,7 @@
+# Intuition: recommend the items receiving the most weighted train activity.
+# This explicit baseline proposal still needs consumer review, like the protocol.
+baseline_version: "1.0.0"
+status: pending_consumer_review
+algorithm: weighted_popularity
+score: sum_train_preference
+evaluation_protocol: configs/evaluation_protocol.yaml

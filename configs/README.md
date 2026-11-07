@@ -17,6 +17,25 @@ Thứ tự resolve mà các role phải triển khai cho module: đọc YAML chu
 
 Cấu hình chuyên môn nằm ở file của role (`data_contract.yaml`, `evaluation_protocol.yaml`, `analytics.yaml`, `serving.yaml`) khi được tạo. Chúng phải tham chiếu cấu hình chung thay vì tự định nghĩa resource/study window khác.
 
+[evaluation_protocol.yaml](evaluation_protocol.yaml) là draft M02 của M2:
+baseline-only, purchase objective, weights, windows, candidates/population,
+metrics và final-window checksum. Chưa mở real final test hoặc xác nhận consumer
+approval. Xem [ML protocol](../docs/ml/protocol.md) và fixture/expected results.
+
+[popularity.yaml](popularity.yaml) khai báo weighted-popularity baseline bằng
+tổng train preference và tham chiếu evaluation protocol; không định nghĩa lại
+K/windows/weights. Công thức vẫn chờ consumer review. Xem
+[pipeline development và evaluator](../docs/ml/popularity.md).
+
+[als.yaml](als.yaml) khai báo một implicit ALS baseline local cố định, seed và
+workload limits; tham chiếu cùng evaluation protocol và popularity config để
+so sánh công bằng. Xem [ALS local và model persistence](../docs/ml/als.md).
+
+[serving_export.yaml](serving_export.yaml) là draft contract export của M2 cho
+M3: all-train-user raw-ID top-K và global popularity fallback cùng version.
+Không thay config vận hành serving hoặc cấp quyền activation của M3. Xem
+[fixture và consumer checks](../docs/ml/serving_export.md).
+
 [data_contract.yaml](data_contract.yaml) đã có ở Phase 1: schema/rules của
 Bronze → Silver/quarantine, với `shared_config: configs/project.yaml` để lấy
 study months. Contract đang chờ consumer review; Phase 2 đã dùng cùng contract

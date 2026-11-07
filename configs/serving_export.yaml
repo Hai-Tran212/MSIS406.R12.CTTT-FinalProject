@@ -1,0 +1,12 @@
+# Intuition: M3 consumes raw IDs from one verified model/mapping snapshot.
+# This is a development handoff proposal, not an active serving release.
+export_contract_version: "1.0.0"
+status: pending_consumer_review
+owner: M2
+consumer: M3
+evaluation_protocol: configs/evaluation_protocol.yaml
+source_stage: als_development
+primary_model: als
+fallback_model: weighted_popularity
+generation_users: all_train_users
+incomplete_predictions: fail_export

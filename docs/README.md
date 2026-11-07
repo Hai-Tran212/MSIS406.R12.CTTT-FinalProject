@@ -10,6 +10,7 @@ Chọn nhóm tài liệu theo việc đang làm:
 | Agent và harness | [Ownership, setup, verification và worktree](agent_workflow.md), [hướng dẫn cho agent](../AGENTS.md) |
 | Quyết định và cloud | [Decision log](decision_log.md), [access matrix](access_matrix.md), [milestones](milestones.yaml) |
 | Công việc M1 | **[Person 1 — setup, ingestion, evidence](person1/README.md)**; [dependencies/editor](person1/setup/dependencies.md) |
+| Công việc M2 | [M02 — ML protocol/fixture](ml/protocol.md), [Spark preparation](ml/preparation.md), [popularity/evaluator](ml/popularity.md), [ALS local](ml/als.md), [M2 → M3 export](ml/serving_export.md) |
 | Xác nhận setup chung | [M1](setup_verification/member_1.md), [M2](setup_verification/member_2.md), [M3](setup_verification/member_3.md) |
 
 Tài liệu hướng dẫn và quy ước dùng chung nằm ở `docs/`. Hướng dẫn vận hành,

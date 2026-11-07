@@ -10,6 +10,23 @@ Giữ nguyên fixture này và evidence Phase 0: 18 records đủ 9 cột, 2 rec
 
 Contract M1 đang chờ M2/M3 review. Chưa đánh dấu M02 hoàn tất ở cấp team; consumer validation còn thuộc bước tích hợp.
 
+M2 đã thêm [silver_ml_fixture.json](silver_ml_fixture.json) gồm 27 synthetic
+Silver events và [silver_ml_expected.json](silver_ml_expected.json) độc lập.
+Bộ này kiểm tra temporal boundaries, weights/maps, cold cases, repeat purchase
+và missing predictions. [Protocol M02](../../docs/ml/protocol.md) giải thích
+windows, final-test policy, cách chạy validator và phần chờ M1/M3 review.
+
+[popularity_expected.json](popularity_expected.json) tính tay scores, top-K và
+metrics của weighted-popularity trên M02 development pairs. Đây là expected
+nội bộ ML cho [baseline/evaluator](../../docs/ml/popularity.md), chưa phải fixture
+serving/fallback được M3 chấp nhận.
+
+[serving_export_fixture.json](serving_export_fixture.json) và
+[serving_export_expected.json](serving_export_expected.json) là draft M2 → M3:
+3 generation users, global fallback, raw BIGINT vượt `2^53`, ranks/ties và
+negative ALS scores. Expected viết tay; [consumer checks/cách chạy](../../docs/ml/serving_export.md)
+không cần dữ liệu thật. M3 review schema và fallback policy còn pending.
+
 Phase 2 đã đối chiếu Spark/Parquet với toàn bộ expected bằng
 [tests processing](../processing/test_bronze_to_silver.py). CSV fixtures được
 khóa LF trong `.gitattributes`: tự đổi embedded LF thành CRLF sẽ thay field
