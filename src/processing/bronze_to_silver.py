@@ -273,8 +273,15 @@ def run_stage(spark, args):
         selection = read_json(args.input_manifest)
         if selection.get("status") != "completed":
             raise ValueError("input selection manifest must be completed")
-        declared = {item["uri"]: item for item in selection["output_checksums"]}
-        if any(declared.get(item["uri"]) != item for item in sources):
+        entries = selection.get("output_checksums") or [selection["source"]]
+        # Bronze adds upload metadata; only URI/checksum/size identify input bytes.
+        declared = {
+            item["uri"]: {key: item[key] for key in ("uri", "sha256", "bytes")}
+            for item in entries
+        }
+        if len(declared) != len(sources) or any(
+            declared.get(item["uri"]) != item for item in sources
+        ):
             raise ValueError("input bytes differ from the selection manifest")
         input_manifests.append(file_reference(args.input_manifest))
     config = file_reference(args.config)

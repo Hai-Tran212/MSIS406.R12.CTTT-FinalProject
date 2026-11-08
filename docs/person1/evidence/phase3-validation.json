@@ -17,7 +17,7 @@
     "sha256": "a282fe0fd52ce4a1ad38f5c7a7fbd4d553d4085d9071426dc856e3377d213257",
     "bytes": 22782
   },
-  "package_matches_current_src": true,
+  "package_matches_current_src": false,
   "support_files": [
     {
       "uri": "configs/pipeline.yaml",
@@ -368,5 +368,402 @@
     "actual_cluster_cleanup_proof",
     "M2_backup_drill",
     "M2_M3_consumer_contract_review_and_real_modules_Phase4"
-  ]
+  ],
+  "package_scope": "historical_2026_11_05_source_snapshot_see_revalidation_for_current_package",
+  "revalidation": {
+    "created_at": "2026-11-07T09:02:59.948766+00:00",
+    "local_date": "2026-11-07",
+    "timezone": "Asia/Saigon",
+    "branch": "m1/phase3-verification",
+    "base_code_sha": "cfb8d0b2251a97687c6c1a2d825bb7837dfd25f9",
+    "code_sha_scope": "base_HEAD_only_uncommitted_Silver_and_tests_identified_by_checksums",
+    "status": "phase3_local_completed_cloud_deferred",
+    "workflow": "M1_Workstream_A_Dataproc_orchestration_retry_cleanup_supporting_M04",
+    "fix": "Silver_accepts_Bronze_upload_source_metadata_and_requires_all_declared_inputs",
+    "runner": {
+      "uri": "scripts/run_pipeline.py",
+      "sha256": "8f029b9f1238186ff7901788f4d911d8637056a3d91e1fdd8d49e758032e7f3e",
+      "bytes": 25727
+    },
+    "support_files": [
+      {
+        "uri": "src/processing/bronze_to_silver.py",
+        "sha256": "5a0bbcdf6c9360a32679e7be63995ea84f16a26c72b3a4439343cf3b1ba26216",
+        "bytes": 16067
+      },
+      {
+        "uri": "tests/processing/test_bronze_to_silver.py",
+        "sha256": "a89b7fa6f1fb21aa77ff66d039458a81f0efa7134f058c99b30b27647e27c57e",
+        "bytes": 9977
+      },
+      {
+        "uri": "configs/pipeline.yaml",
+        "sha256": "cbdb4e79bfd8ddd083981328ee31c30c8d8e92d1436649cad037fbe949d5ce66",
+        "bytes": 1278
+      },
+      {
+        "uri": "tests/infrastructure/test_run_pipeline.py",
+        "sha256": "123fc21e87d87fd3501aec5ce7007acb7bd6108c90d120c90d042567d7c79943",
+        "bytes": 17651
+      }
+    ],
+    "python_package": {
+      "uri": "artifacts/phase3-recheck/package/project.zip",
+      "sha256": "c4aca3238c988b17cdb7c2589a72d3453b2ac0c9cd3d03315a5c67fbc523559f",
+      "bytes": 22892
+    },
+    "package_matches_current_src": true,
+    "runtime": {
+      "python": "3.11.14",
+      "pyspark": "3.5.3",
+      "PyYAML": "6.0.2",
+      "execution": "Docker Linux local Spark"
+    },
+    "checks": {
+      "docker": {
+        "tests": 108,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 108,
+        "report": {
+          "uri": "artifacts/phase3-recheck/tests-docker-final.xml",
+          "sha256": "7bed61503bd4abdbd041626fda4f388cce521133336a016ea80c96d5158f3f2b",
+          "bytes": 15392
+        },
+        "duration_seconds": 215.973
+      },
+      "black": "passed",
+      "flake8": "passed",
+      "repository_check": "passed",
+      "git_diff_check": "passed",
+      "windows": "not_rerun_local_venv_base_interpreter_missing"
+    },
+    "runner_acceptance_cases": [
+      "test_success_accepted_manifests_and_immutable_attempt",
+      "test_silver_failure_blocks_both_consumers[--fail]",
+      "test_silver_failure_blocks_both_consumers[--invalid-manifest]",
+      "test_branch_failure_does_not_suppress_sibling[analytics]",
+      "test_branch_failure_does_not_suppress_sibling[ml]",
+      "test_owner_validator_failure_does_not_suppress_ml",
+      "test_retry_only_failed_ml_with_new_attempt_preserves_accepted_bytes",
+      "test_reuse_rejects_changed_provenance_or_artifacts[code]",
+      "test_reuse_rejects_changed_provenance_or_artifacts[contract]",
+      "test_reuse_rejects_changed_provenance_or_artifacts[config]",
+      "test_reuse_rejects_changed_provenance_or_artifacts[input]",
+      "test_reuse_rejects_changed_provenance_or_artifacts[output]",
+      "test_reuse_rejects_changed_provenance_or_artifacts[package]",
+      "test_reuse_rejects_changed_provenance_or_artifacts[validator]",
+      "test_timeout_returns_failure_without_waiting_for_sleep",
+      "test_external_sigterm_stops_child_and_publishes_interrupted_summary",
+      "test_one_cluster_cleanup_success_failure_and_interruption[None]",
+      "test_one_cluster_cleanup_success_failure_and_interruption[analytics]",
+      "test_one_cluster_cleanup_success_failure_and_interruption[ml]",
+      "test_one_cluster_cleanup_success_failure_and_interruption[interrupt]",
+      "test_cleanup_problems_and_existing_cluster_never_report_success[delete_fail]",
+      "test_cleanup_problems_and_existing_cluster_never_report_success[expire]",
+      "test_cleanup_problems_and_existing_cluster_never_report_success[create_fail]",
+      "test_cleanup_problems_and_existing_cluster_never_report_success[preexisting]",
+      "test_unsafe_cluster_name_rejected_before_cloud_commands",
+      "test_cloud_preflight_rejects_local_paths_or_unconfigured_shared_resources[True]",
+      "test_cloud_preflight_rejects_local_paths_or_unconfigured_shared_resources[False]"
+    ],
+    "rehearsal": {
+      "uri": "artifacts/phase3-recheck/rehearsal.json",
+      "sha256": "88dffa2a941f2fb3b537f98ad6c33cff28c9517052d2f01d1c4174294b892542",
+      "bytes": 10576
+    },
+    "runs": [
+      {
+        "run_id": "phase3-success",
+        "attempt_id": "01",
+        "status": "completed",
+        "scope": "synthetic_commands_not_end_to_end",
+        "summary": {
+          "uri": "artifacts/phase3-recheck/runs/run_id=phase3-success/stage=pipeline/attempt_id=01/pipeline_summary.json",
+          "sha256": "983ffe1dcc81af4606f5a75b720f1004fc49f3ff40ea20aa3daded42f862e980",
+          "bytes": 5192
+        },
+        "stages": {
+          "bronze_to_silver": {
+            "status": "completed",
+            "exit_code": 0,
+            "accepted_manifest": {
+              "uri": "artifacts/phase3-recheck/runs/run_id=phase3-success/stage=bronze_to_silver/attempt_id=01/manifest.json",
+              "sha256": "16ee6e11afb7a32ac400e6a0a49a14ba046b834cf28dfb2f207ed0be538b4370",
+              "bytes": 1499
+            },
+            "counts": {
+              "etl_input_events": 1,
+              "silver_events": 1,
+              "duplicates_removed": 0,
+              "quarantine_events": 0
+            }
+          },
+          "analytics": {
+            "status": "completed",
+            "exit_code": 0,
+            "accepted_manifest": {
+              "uri": "artifacts/phase3-recheck/runs/run_id=phase3-success/stage=analytics/attempt_id=01/manifest.json",
+              "sha256": "1146ee848a263e3eff797b141595e7d64ac614e75c3416fe828b8c1ae0affe2b",
+              "bytes": 1455
+            },
+            "counts": {
+              "fixture_records": 1
+            }
+          },
+          "ml": {
+            "status": "completed",
+            "exit_code": 0,
+            "accepted_manifest": {
+              "uri": "artifacts/phase3-recheck/runs/run_id=phase3-success/stage=ml/attempt_id=01/manifest.json",
+              "sha256": "2430dd3a513e271510364e624d6e33c0e72eb65b0a3ca9f374a04408d0e8f9ce",
+              "bytes": 1434
+            },
+            "counts": {
+              "fixture_records": 1
+            }
+          }
+        }
+      },
+      {
+        "run_id": "phase3-retry",
+        "attempt_id": "01",
+        "status": "failed",
+        "scope": "synthetic_commands_not_end_to_end",
+        "summary": {
+          "uri": "artifacts/phase3-recheck/runs/run_id=phase3-retry/stage=pipeline/attempt_id=01/pipeline_summary.json",
+          "sha256": "f048a232ed9c83e733f46d9675ba2afbc595e057d401e85e9003ae7a7230ab72",
+          "bytes": 4891
+        },
+        "stages": {
+          "bronze_to_silver": {
+            "status": "completed",
+            "exit_code": 0,
+            "accepted_manifest": {
+              "uri": "artifacts/phase3-recheck/runs/run_id=phase3-retry/stage=bronze_to_silver/attempt_id=01/manifest.json",
+              "sha256": "9a0cca016dc7bf45a75cf4bc49c6deb5e980ca3ccb016e548f93dd9263dafaa5",
+              "bytes": 1493
+            },
+            "counts": {
+              "etl_input_events": 1,
+              "silver_events": 1,
+              "duplicates_removed": 0,
+              "quarantine_events": 0
+            }
+          },
+          "analytics": {
+            "status": "completed",
+            "exit_code": 0,
+            "accepted_manifest": {
+              "uri": "artifacts/phase3-recheck/runs/run_id=phase3-retry/stage=analytics/attempt_id=01/manifest.json",
+              "sha256": "c8d69c673c3bbdcafa542199d847733fcfcfbae621306dad05a90f43b594546c",
+              "bytes": 1447
+            },
+            "counts": {
+              "fixture_records": 1
+            }
+          },
+          "ml": {
+            "status": "failed",
+            "exit_code": 7,
+            "accepted_manifest": null,
+            "counts": null
+          }
+        }
+      },
+      {
+        "run_id": "phase3-retry",
+        "attempt_id": "02",
+        "status": "completed",
+        "scope": "synthetic_commands_not_end_to_end",
+        "summary": {
+          "uri": "artifacts/phase3-recheck/runs/run_id=phase3-retry/stage=pipeline/attempt_id=02/pipeline_summary.json",
+          "sha256": "047cf4215b256d02dfcbbf3279255309cd5fd2abaecf242f8a34c7df2cb227e9",
+          "bytes": 5391
+        },
+        "stages": {
+          "bronze_to_silver": {
+            "status": "reused",
+            "exit_code": null,
+            "accepted_manifest": {
+              "uri": "artifacts/phase3-recheck/runs/run_id=phase3-retry/stage=bronze_to_silver/attempt_id=01/manifest.json",
+              "sha256": "9a0cca016dc7bf45a75cf4bc49c6deb5e980ca3ccb016e548f93dd9263dafaa5",
+              "bytes": 1493
+            },
+            "counts": {
+              "etl_input_events": 1,
+              "silver_events": 1,
+              "duplicates_removed": 0,
+              "quarantine_events": 0
+            }
+          },
+          "analytics": {
+            "status": "reused",
+            "exit_code": null,
+            "accepted_manifest": {
+              "uri": "artifacts/phase3-recheck/runs/run_id=phase3-retry/stage=analytics/attempt_id=01/manifest.json",
+              "sha256": "c8d69c673c3bbdcafa542199d847733fcfcfbae621306dad05a90f43b594546c",
+              "bytes": 1447
+            },
+            "counts": {
+              "fixture_records": 1
+            }
+          },
+          "ml": {
+            "status": "completed",
+            "exit_code": 0,
+            "accepted_manifest": {
+              "uri": "artifacts/phase3-recheck/runs/run_id=phase3-retry/stage=ml/attempt_id=02/manifest.json",
+              "sha256": "7e299b7b660f4b4b89d072bf6985043583ef9520a6a9f8f7bd224af4d0ada779",
+              "bytes": 1426
+            },
+            "counts": {
+              "fixture_records": 1
+            }
+          }
+        }
+      },
+      {
+        "run_id": "phase3-silver-failure",
+        "attempt_id": "01",
+        "status": "failed",
+        "scope": "synthetic_commands_not_end_to_end",
+        "summary": {
+          "uri": "artifacts/phase3-recheck/runs/run_id=phase3-silver-failure/stage=pipeline/attempt_id=01/pipeline_summary.json",
+          "sha256": "3942416c646b57f65ed6961073b1a3607fd32b804402d471becd685ca8766750",
+          "bytes": 2487
+        },
+        "stages": {
+          "bronze_to_silver": {
+            "status": "failed",
+            "exit_code": 7,
+            "accepted_manifest": null,
+            "counts": null
+          },
+          "analytics": {
+            "status": "blocked",
+            "exit_code": null,
+            "accepted_manifest": null,
+            "counts": null
+          },
+          "ml": {
+            "status": "blocked",
+            "exit_code": null,
+            "accepted_manifest": null,
+            "counts": null
+          }
+        }
+      },
+      {
+        "run_id": "phase3-real-silver",
+        "attempt_id": "01",
+        "status": "completed",
+        "scope": "real_spark_silver_with_fixture_consumers_not_end_to_end",
+        "summary": {
+          "uri": "artifacts/phase3-recheck/runs/run_id=phase3-real-silver/stage=pipeline/attempt_id=01/pipeline_summary.json",
+          "sha256": "2065b99b01ccde768927b7da7ef84393c1770e70c303f18bf170a25b08350371",
+          "bytes": 5234
+        },
+        "stages": {
+          "bronze_to_silver": {
+            "status": "completed",
+            "exit_code": 0,
+            "accepted_manifest": {
+              "uri": "artifacts/phase3-recheck/runs/run_id=phase3-real-silver/stage=bronze_to_silver/attempt_id=01/manifest.json",
+              "sha256": "9cf188f533c7f5bab6d0dbd7680e28d58246a0f21051b94cdec9001cf747a1dd",
+              "bytes": 4553
+            },
+            "counts": {
+              "etl_input_events": 40,
+              "silver_events": 18,
+              "duplicates_removed": 2,
+              "quarantine_events": 20
+            }
+          },
+          "analytics": {
+            "status": "completed",
+            "exit_code": 0,
+            "accepted_manifest": {
+              "uri": "artifacts/phase3-recheck/runs/run_id=phase3-real-silver/stage=analytics/attempt_id=01/manifest.json",
+              "sha256": "732fa7a095d679194dd112c08570cc6de9a2652235bf3bb119996102feed2f90",
+              "bytes": 1471
+            },
+            "counts": {
+              "fixture_records": 1
+            }
+          },
+          "ml": {
+            "status": "completed",
+            "exit_code": 0,
+            "accepted_manifest": {
+              "uri": "artifacts/phase3-recheck/runs/run_id=phase3-real-silver/stage=ml/attempt_id=01/manifest.json",
+              "sha256": "1d157f8b3f1b12de2e8d04823c825d9614136c432f443c77fafcc24ab9af34a4",
+              "bytes": 1450
+            },
+            "counts": {
+              "fixture_records": 1
+            }
+          }
+        }
+      },
+      {
+        "run_id": "phase3-bronze-handoff",
+        "attempt_id": "01",
+        "status": "completed",
+        "scope": "real_spark_silver_with_fixture_consumers_not_end_to_end",
+        "summary": {
+          "uri": "artifacts/phase3-recheck/runs/run_id=phase3-bronze-handoff/stage=pipeline/attempt_id=01/pipeline_summary.json",
+          "sha256": "ae88c332b0c8686137aaf97ab1e983007897775545647a7e13a4797d67097831",
+          "bytes": 5260
+        },
+        "stages": {
+          "bronze_to_silver": {
+            "status": "completed",
+            "exit_code": 0,
+            "accepted_manifest": {
+              "uri": "artifacts/phase3-recheck/runs/run_id=phase3-bronze-handoff/stage=bronze_to_silver/attempt_id=01/manifest.json",
+              "sha256": "7926d10b6b618e7153f2283dc9278265dd1e8f63a2ff312f9e1892eb768cf941",
+              "bytes": 2735
+            },
+            "counts": {
+              "etl_input_events": 20,
+              "silver_events": 5,
+              "duplicates_removed": 1,
+              "quarantine_events": 14
+            }
+          },
+          "analytics": {
+            "status": "completed",
+            "exit_code": 0,
+            "accepted_manifest": {
+              "uri": "artifacts/phase3-recheck/runs/run_id=phase3-bronze-handoff/stage=analytics/attempt_id=01/manifest.json",
+              "sha256": "483d7dfe39aae2dcbb15919584aee0f8cc142902ceb1ff67e793d42897b51cae",
+              "bytes": 1483
+            },
+            "counts": {
+              "fixture_records": 1
+            }
+          },
+          "ml": {
+            "status": "completed",
+            "exit_code": 0,
+            "accepted_manifest": {
+              "uri": "artifacts/phase3-recheck/runs/run_id=phase3-bronze-handoff/stage=ml/attempt_id=01/manifest.json",
+              "sha256": "be8a3532ad5d65e86551d1d363fb52af0c96946b8037ad348a4dc7e226a58020",
+              "bytes": 1462
+            },
+            "counts": {
+              "fixture_records": 1
+            }
+          }
+        }
+      }
+    ],
+    "retry_only_ml_preserves_accepted_silver_analytics": true,
+    "scope": "local_orchestration_and_real_Silver_fixtures_consumers_are_synthetic",
+    "cloud_lifecycle_validation": "mock_gcloud_no_real_resources",
+    "cloud_resources_created": false,
+    "review_status": "pending_independent_review"
+  }
 }

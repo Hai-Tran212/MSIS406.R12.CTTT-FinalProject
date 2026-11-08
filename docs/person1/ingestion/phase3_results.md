@@ -94,3 +94,61 @@ paths `phase3-final` phía trên là lượt với runner/config cuối cùng.
 
 AI hỗ trợ triển khai runner/tests và tài liệu. Các counts/pass statuses trên
 được lấy từ lệnh local đã chạy; cloud và consumer nghiệp vụ được ghi pending.
+
+## Kiểm chứng lại ngày 07/11/2026
+
+Nhánh `m1/phase3-verification`, base `cfb8d0b` (đã có runner Phase 3).
+Đã đọc lại personal guide, general/foundation/cooperation plan và Workstream A
+của M1. Chỉ sửa phần bàn giao M1 và tài liệu/evidence Person 1; không thêm
+dependency, thay runtime/contract hay triển khai business code của M2/M3.
+Sau `git fetch origin`, `origin/main` trùng base; các file sửa không trùng
+file đang thay đổi trên `origin/m2/m02-evaluation-contract` tại thời điểm kiểm tra.
+
+Phát hiện và tái hiện `KeyError: output_checksums` khi Silver nhận Bronze
+upload manifest có `source`, dù runner/runbook đã nhận dạng này. Đã sửa
+`processing.bronze_to_silver.run_stage` nhận cả Bronze và selection manifest,
+so đủ URI/checksum/size và toàn bộ source trước khi tạo output. Giữ nguyên
+CLI, schema Silver và metadata upload của producer.
+
+Rehearsal dùng lại helper local, đóng package mới từ source hiện tại và ghi
+dưới `artifacts/phase3-recheck/`:
+
+- Success và Silver failure: gate/status đúng; lỗi Silver chặn cả consumers.
+- ML failure attempt `01` → attempt `02`: Silver/analytics reused, chỉ ML
+  chạy lại; accepted manifest bytes/checksums cũ giữ nguyên.
+- Silver Spark thật trên hai fixtures: **40 = 18 Silver + 2 duplicates +
+  20 quarantine**.
+- Runner với Bronze manifest mô phỏng metadata upload, đọc fixture local:
+  **20 = 5 Silver + 1 duplicate + 14 quarantine**. Không phải upload GCS thật.
+- Regression bổ sung: Bronze handoff thực qua Spark; sai checksum/size hoặc
+  bỏ sót source bị từ chối trước Spark/output. Test handoff đã fail trước sửa
+  và đạt sau sửa.
+
+Kiểm tra cuối: `docker compose run --rm -T dev pytest -q tests
+--junitxml=artifacts/phase3-recheck/tests-docker-final.xml` — **108 passed**
+trong 215,99 giây, gồm 27 runner cases và 4 regression cases mới.
+`docker compose run --rm -T quality`, repository check và `git diff --check`
+đều **PASS**. Checksums source/package/reports và sáu run summaries được ghi
+ở trường `revalidation` trong [evidence](../evidence/phase3-validation.json).
+Phần đầu JSON và kết quả 05/11 phía trên giữ bằng chứng lịch sử; package cũ
+không đại diện source sau bản sửa này. `.venv` Windows hiện thiếu base
+interpreter nên lần này dùng Docker Linux đã khóa để kiểm chứng.
+
+| Tech dùng trong công việc này | Mục đích |
+|---|---|
+| Python 3.11, argparse/subprocess/try-finally | CLI runner, thứ tự stage, timeout/exit code và cleanup |
+| YAML/PyYAML, JSON và SHA-256 | Cấu hình, exact input/output manifests và kiểm tra reuse |
+| PySpark 3.5.3, Parquet, Docker/Compose | Chạy Silver thật và read-back bằng runtime chung |
+| pytest, Black, Flake8, Git | Regression, quality và nhánh M1 riêng |
+| Google Cloud CLI/Dataproc/GCS | Boundary lifecycle được mock; chưa chạy cloud thật |
+
+Công việc thuộc **M1 / Workstream A — Environment, ingestion, GCS và
+Dataproc**, phần orchestration/retry/cleanup phục vụ **M04**. Bản sửa Bronze →
+Silver là bàn giao nội bộ M1 với **Workstream B**. Workflow đã kiểm chứng:
+`input manifest → Silver gate → analytics → ML → pipeline summary → cleanup`;
+hai consumers đọc Silver độc lập, có thể chạy tuần tự trên một cluster.
+Tích hợp nghiệp vụ M2/M3 thuộc Phase 4. Billing/IAM, cloud smoke/absence proof,
+M2 backup drill và independent review vẫn pending. Merge vào `main` cần review
+độc lập theo quy tắc repo.
+
+AI hỗ trợ tìm lỗi, sửa code, chạy local checks và cập nhật bằng chứng này.

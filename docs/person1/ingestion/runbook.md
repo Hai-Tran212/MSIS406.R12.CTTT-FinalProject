@@ -367,6 +367,11 @@ Root nhận selection manifest có `output_checksums`, hoặc một Bronze uploa
 manifest có `source`. Snapshot nhiều source phải chốt danh sách URI/checksum
 trong selection manifest trước. Không dùng pointer `current`.
 
+Silver nhận cả hai dạng manifest trên, đối chiếu đủ URI/SHA-256/bytes với
+toàn bộ `--input` trước khi tạo attempt. Các metadata upload như `generation`
+và `upload_status` vẫn nằm trong Bronze manifest; chúng không làm sai phép
+đối chiếu file. Thiếu một source đã khai báo hoặc sai checksum/size thì fail.
+
 ### Ghép Silver thật và chuẩn bị module của owner
 
 Các command prefix/validator trong YAML là danh sách arguments, không phải

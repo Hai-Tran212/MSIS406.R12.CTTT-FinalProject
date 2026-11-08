@@ -13,6 +13,7 @@ import pytest
 from common.data_contract import load_contract
 from common.manifest import validate_local_files
 from common.spark import create_local_spark
+from common.storage import file_reference, write_json
 from ingestion.build_samples import select_user_history
 from processing.bronze_to_silver import classify, read_raw, run_stage, split_events
 from validate_fixture import validate_result
@@ -120,6 +121,62 @@ def test_distributed_config_mismatch_fails_before_attempt(spark, tmp_path):
     )
     with pytest.raises(ValueError, match="distributed config differs"):
         run_stage(spark, args)
+    assert not (tmp_path / "outputs").exists()
+
+
+def test_bronze_upload_manifest_is_accepted_by_real_silver(spark, tmp_path):
+    source = file_reference(INPUTS[0])
+    bronze = tmp_path / "bronze-manifest.json"
+    write_json(
+        bronze.as_posix(),
+        {
+            "status": "completed",
+            "stage": "bronze_upload",
+            "source": {**source, "generation": "7", "upload_status": "uploaded"},
+        },
+    )
+    args = SimpleNamespace(
+        input=[INPUTS[0]],
+        input_manifest=bronze.as_posix(),
+        output=(tmp_path / "outputs").as_posix(),
+        config=CONFIG,
+        run_id="bronze-handoff",
+        attempt_id="01",
+        code_sha="a" * 40,
+        python_package=None,
+    )
+    manifest = run_stage(spark, args)
+    validate_local_files(manifest)
+    assert manifest["input_manifests"] == [file_reference(bronze.as_posix())]
+    assert manifest["counts"]["etl_input_events"] == 20
+    assert manifest["counts"]["silver_events"] > 0
+
+
+@pytest.mark.parametrize("mismatch", ["checksum", "bytes", "missing_source"])
+def test_input_manifest_mismatch_fails_before_spark_or_attempt(tmp_path, mismatch):
+    source = file_reference(INPUTS[0])
+    selection = {"status": "completed", "source": source}
+    if mismatch == "checksum":
+        source["sha256"] = "0" * 64
+    elif mismatch == "bytes":
+        source["bytes"] += 1
+    else:
+        selection = {
+            "status": "completed",
+            "output_checksums": [source, file_reference(INPUTS[1])],
+        }
+    path = tmp_path / "input-manifest.json"
+    write_json(path.as_posix(), selection)
+    args = SimpleNamespace(
+        input=[INPUTS[0]],
+        input_manifest=path.as_posix(),
+        output=(tmp_path / "outputs").as_posix(),
+        config=CONFIG,
+        run_id="input-mismatch",
+        attempt_id="01",
+    )
+    with pytest.raises(ValueError, match="input bytes differ"):
+        run_stage(None, args)
     assert not (tmp_path / "outputs").exists()
 
 
