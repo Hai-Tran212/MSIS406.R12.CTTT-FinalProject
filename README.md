@@ -17,7 +17,8 @@ Phạm vi hiện tại gồm **môi trường chung, Phase 0–1 và Phase 2 loc
 **Phase 3 local** bổ sung [runner](scripts/run_pipeline.py), retry/reuse qua
 accepted manifests và lifecycle tests bằng mock. [Phase 3 results](docs/person1/ingestion/phase3_results.md)
 ghi summaries/output và lệnh tái lập. Consumers trong rehearsal là fixture
-commands; tích hợp runner với modules M2/M3 và cloud thật còn pending.
+commands. [Config integration local](docs/ml/runner_integration.md) nối code Silver
+và ML M2 thật trên fixture; analytics M3 vẫn là placeholder, cloud thật còn pending.
 
 M2 đã có [protocol/fixture](docs/ml/protocol.md), [Spark preparation](docs/ml/preparation.md),
 [popularity/evaluator](docs/ml/popularity.md), [ALS baseline local](docs/ml/als.md)

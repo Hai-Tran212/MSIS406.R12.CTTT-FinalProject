@@ -1,0 +1,7 @@
+# Intuition: one runner stage coordinates existing ML stages without redefining them.
+contract_version: "1.0.0"
+status: pending_consumer_review
+mode: development
+evaluation_protocol: configs/evaluation_protocol.yaml
+als_config: configs/als.yaml
+export_config: configs/serving_export.yaml

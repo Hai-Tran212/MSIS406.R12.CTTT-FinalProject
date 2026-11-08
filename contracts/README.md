@@ -108,3 +108,9 @@ dùng `models.export_serving.validate_serving_manifest`; raw-table checks dùng
 `models.serving_export.validate_serving_tables`, không cần indexed mappings hoặc
 training labels. Producer recheck đầy đủ provenance trước publish. Contract và
 fixture này còn chờ M3 review; chưa activation/consumer acceptance.
+
+[ML runner adapter](../docs/ml/runner_integration.md) xuất outer receipt
+`stage=ml` theo shared metadata/namespace, kèm đủ distributed config references
+và optional package identity. Owner validator CLI là
+`python -m models.run_ml --manifest <path>`. Ba child receipts giữ nguyên stage
+nghiệp vụ và nằm trong outer attempt; raw serving schema cho M3 không đổi.

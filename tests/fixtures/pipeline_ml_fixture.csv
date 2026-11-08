@@ -1,0 +1,21 @@
+event_time,event_type,product_id,category_id,category_code,brand,price,user_id,user_session
+2019-10-01 00:00:00 UTC,view,4000000001,201,synthetic.category,synthetic,10.0,3000000001,synthetic-3000000001
+2019-10-01 00:01:00 UTC,cart,4000000001,201,synthetic.category,synthetic,10.0,3000000001,
+2019-10-02 12:00:00 UTC,purchase,4000000002,201,synthetic.category,synthetic,10.0,3000000001,synthetic-3000000001
+2019-10-02 12:00:00 UTC,cart,4000000002,201,synthetic.category,synthetic,10.0,3000000001,synthetic-3000000001
+2019-10-03 12:00:00 UTC,view,4000000002,201,synthetic.category,synthetic,10.0,3000000002,synthetic-3000000002
+2019-10-03 12:05:00 UTC,cart,4000000003,201,synthetic.category,synthetic,10.0,3000000002,synthetic-3000000002
+2019-10-04 12:00:00 UTC,remove_from_cart,4000000004,201,synthetic.category,synthetic,10.0,3000000003,synthetic-3000000003
+2019-10-04 13:00:00 UTC,remove_from_cart,4000000004,201,synthetic.category,synthetic,10.0,3000000001,synthetic-3000000001
+2019-10-31 23:59:59 UTC,purchase,4000000001,201,synthetic.category,synthetic,10.0,3000000002,synthetic-3000000002
+2019-10-31 23:59:59 UTC,view,4000000003,201,synthetic.category,synthetic,10.0,3000000006,synthetic-3000000006
+2019-11-01 00:00:00 UTC,purchase,4000000001,201,synthetic.category,synthetic,10.0,3000000001,synthetic-3000000001
+2019-11-01 00:10:00 UTC,purchase,4000000001,201,synthetic.category,synthetic,10.0,3000000001,synthetic-3000000001
+2019-11-02 10:00:00 UTC,purchase,4000000004,201,synthetic.category,synthetic,10.0,3000000001,synthetic-3000000001
+2019-11-03 12:00:00 UTC,purchase,4000000003,201,synthetic.category,synthetic,10.0,3000000002,synthetic-3000000002
+2019-11-04 12:00:00 UTC,purchase,4000000002,201,synthetic.category,synthetic,10.0,3000000003,synthetic-3000000003
+2019-11-05 12:00:00 UTC,purchase,4000000005,201,synthetic.category,synthetic,10.0,3000000004,synthetic-3000000004
+2019-11-06 12:00:00 UTC,view,4000000005,201,synthetic.category,synthetic,10.0,3000000001,synthetic-3000000001
+2019-11-10 12:00:00 UTC,cart,4000000002,201,synthetic.category,synthetic,10.0,3000000002,synthetic-3000000002
+2019-11-14 23:59:59 UTC,purchase,4000000004,201,synthetic.category,synthetic,10.0,3000000006,synthetic-3000000006
+2019-11-14 23:59:59 UTC,view,4000000003,201,synthetic.category,synthetic,10.0,3000000001,synthetic-3000000001

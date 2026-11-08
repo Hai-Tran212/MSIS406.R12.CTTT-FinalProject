@@ -52,3 +52,9 @@ Phase 3 có [pipeline_stage.py](pipeline_stage.py) và
 synthetic, không phải output RFM/ALS/serving. Tests lifecycle giả lập ranh giới
 `gcloud` và giữ mọi file trên local; không tạo resource GCP. Consumer nghiệp
 vụ và validators thật vẫn do M2/M3 triển khai ở Phase 4.
+
+[pipeline_ml_fixture.csv](pipeline_ml_fixture.csv) và
+[pipeline_ml_input_manifest.json](pipeline_ml_input_manifest.json) thêm 20 raw
+development events từ cases M02 để chạy Silver thật → ML thật → raw-ID export
+qua runner. Analytics vẫn là placeholder; xem [config, CLI và acceptance scope](../../docs/ml/runner_integration.md).
+CSV giữ LF, selection manifest chốt byte checksum. Không có final-window rows.

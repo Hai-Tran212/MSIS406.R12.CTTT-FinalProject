@@ -36,6 +36,11 @@ M3: all-train-user raw-ID top-K và global popularity fallback cùng version.
 Không thay config vận hành serving hoặc cấp quyền activation của M3. Xem
 [fixture và consumer checks](../docs/ml/serving_export.md).
 
+[ml_pipeline.yaml](ml_pipeline.yaml) nối các component M2 qua một stage `ml`
+đúng contract runner. [pipeline_ml_local.yaml](pipeline_ml_local.yaml) dùng
+Silver/ML thật trên fixture và analytics placeholder; không thay rehearsal
+`pipeline.yaml` hoặc cấu hình cloud. Xem [integration guide](../docs/ml/runner_integration.md).
+
 [data_contract.yaml](data_contract.yaml) đã có ở Phase 1: schema/rules của
 Bronze → Silver/quarantine, với `shared_config: configs/project.yaml` để lấy
 study months. Contract đang chờ consumer review; Phase 2 đã dùng cùng contract

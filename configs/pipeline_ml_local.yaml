@@ -1,0 +1,32 @@
+# Real Silver and ML code on a tiny synthetic raw fixture; analytics is a placeholder.
+config_version: 1
+shared_config: configs/project.yaml
+execution: local
+scope: synthetic_silver_and_ml_with_fixture_analytics
+stage_timeout_seconds: 600
+validator_timeout_seconds: 120
+stages:
+  bronze_to_silver:
+    command: [python, -m, processing.bronze_to_silver]
+    validator: [python, -m, common.manifest]
+    config: configs/data_contract.yaml
+    files: [configs/project.yaml]
+    contract_version: '1.0.0'
+  analytics:
+    command: [python, tests/fixtures/pipeline_stage.py, --stage, analytics]
+    validator: [python, tests/fixtures/pipeline_stage.py, --validate]
+    config: tests/fixtures/pipeline_stage.yaml
+    files: [configs/project.yaml]
+    contract_version: '1.0.0'
+  ml:
+    command: [python, -m, models.run_ml]
+    validator: [python, -m, models.run_ml]
+    config: configs/ml_pipeline.yaml
+    files:
+      - configs/evaluation_protocol.yaml
+      - configs/project.yaml
+      - configs/data_contract.yaml
+      - configs/als.yaml
+      - configs/popularity.yaml
+      - configs/serving_export.yaml
+    contract_version: '1.0.0'

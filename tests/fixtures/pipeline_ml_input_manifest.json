@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "stage": "synthetic_raw_selection",
+  "scope": "synthetic_only_development_window",
+  "output_checksums": [
+    {
+      "uri": "tests/fixtures/pipeline_ml_fixture.csv",
+      "sha256": "b56cfd4bfbc029d9ca46c2dc964c3ef2654689b81ea4980ff44480d704f0c94c",
+      "bytes": 2332
+    }
+  ],
+  "counts": {
+    "sample_events": 20
+  },
+  "description": "M02 development cases projected to nine raw fields; no final-window records."
+}
