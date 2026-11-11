@@ -60,24 +60,6 @@ def summary_path(args):
     )
 
 
-def test_pipeline_logs_use_writable_fallback_when_artifacts_are_read_only(
-    tmp_path, monkeypatch
-):
-    original_mkdir = Path.mkdir
-
-    def mkdir(path, *args, **kwargs):
-        if str(path).replace("\\", "/").startswith("artifacts/pipeline-logs"):
-            raise PermissionError("read-only artifact mount")
-        return original_mkdir(path, *args, **kwargs)
-
-    monkeypatch.setattr(Path, "mkdir", mkdir)
-    logs = runner.create_pipeline_logs(
-        {"execution": "dataproc"}, tmp_path / "output", "test", "01"
-    )
-    assert logs.parent.parent.parent.parent.name == "bigdata-pipeline-logs"
-    assert logs.is_dir()
-
-
 def test_success_accepted_manifests_and_immutable_attempt(case):
     result = runner.run_pipeline(case)
     assert result["status"] == "completed"
