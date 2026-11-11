@@ -1,5 +1,5 @@
 version: "m3.contract.v1"
-status: "pending_m1_review"
+status: "approved"
 reference_date: "2019-12-01"
 study_window:
   start: "2019-10-01"
@@ -53,9 +53,13 @@ rfm_thresholds:
     - 300
 
 review_status:
-  pending_review_by: "M1"
-  approved: false
-  notes: "Draft contract for M3 analytics. Final approval requires M1 review and alignment with the Silver producer contract."
+  pending_review_by: null
+  approved: true
+  reviewed_by: "M1"
+  reviewed_on: "2026-11-11"
+  scope: "Silver producer fields/types, UTC, derived sessions and study-window compatibility"
+  evidence: "docs/person1/ingestion/silver_m3_handoff.md"
+  notes: "M1 technical compatibility review only. M3 owns analytics logic/thresholds and consumer acceptance; team/cloud approval remains separate."
 
 load_route:
   proposed: "gcs_parquet_load_api"
