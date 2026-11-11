@@ -102,5 +102,6 @@ guards, workload caps và failure/tamper/retry. Popularity vẫn khớp expected
 tính tay; ALS metrics không dùng làm golden scores hoặc chứng minh model tốt hơn.
 
 [Raw-ID serving export/fixture](serving_export.md) đã có cho M3 review. Tiếp theo
-là tích hợp bounded Silver thật và benchmark khi M1 bàn giao đúng scope. Chưa thực hiện
+là tích hợp bounded Silver thật và benchmark dữ liệu thật khi M1 bàn giao đúng scope.
+[Local readiness](local_readiness.md) ghi clean-clone refits và bounded synthetic benchmark. Chưa thực hiện
 cloud/full-source, final-test execution, tuning hoặc consumer acceptance.

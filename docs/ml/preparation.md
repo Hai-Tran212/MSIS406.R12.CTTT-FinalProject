@@ -100,4 +100,5 @@ fixture nhỏ, không phải cách triển khai production.
 [Popularity baseline và evaluator](popularity.md) đã dùng lại các artifacts này
 trong pipeline development synthetic. [ALS local](als.md) cũng tiêu thụ cùng input.
 [Raw-ID export](serving_export.md) đã có trên fixture; final-test labels thật,
-cloud execution, scale benchmark và consumer acceptance vẫn chưa có.
+cloud execution, real-data scale benchmark và consumer acceptance vẫn chưa có.
+[Local readiness](local_readiness.md) ghi lần tái lập từ clone sạch và benchmark synthetic có giới hạn.

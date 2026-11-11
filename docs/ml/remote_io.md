@@ -116,6 +116,10 @@ Source chưa commit; baseline HEAD không đại diện thay đổi này, checks
 xác định chính xác source đã đóng gói. Live cloud smoke chưa chạy; theo xác
 nhận của M2, hiện dừng ở code/tests local vì upstream/cloud chưa sẵn sàng.
 
+Sau commit `9edbd81`, [local readiness](local_readiness.md) ghi lần build/checks
+từ clone sạch, hai lần fit độc lập cùng Silver receipt và benchmark synthetic
+có giới hạn. Các kết quả này chưa thay thế live cloud smoke bên dưới.
+
 ## Điểm cần người hoặc upstream để đi tiếp
 
 1. **M1 + team:** accepted project/region/bucket, budget/IAM, dependency và GCS
