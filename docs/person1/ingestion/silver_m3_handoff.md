@@ -66,12 +66,6 @@ Windows có 4 builder tests và 16 M3 fixture/serving tests đạt; Black/Flake8
 builder/tests mới và repository check đạt. Tests builder bao phủ config drift,
 checksum tampering, immutable output và giải nén mà không cần full raw source.
 
-CI đầu của PR #5: Windows pip/uv và repository check đạt; Linux Spark có
-8 mock cleanup tests lỗi `PermissionError` khi ghi `artifacts/pipeline-logs`.
-Workflow đã được sửa để truyền UID/GID thật của runner qua `LOCAL_UID`/
-`LOCAL_GID` cho image build và Compose runtime. Không thêm fallback logs hoặc
-đổi lifecycle logic; kết quả CI sau sửa được theo dõi trong PR.
-
 | Count | Kết quả |
 |---|---:|
 | Raw events | 20.000 |
