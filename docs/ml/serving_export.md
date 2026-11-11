@@ -113,5 +113,9 @@ finite scores, effective K, một global fallback và cùng version. M3 tiếp t
 chịu trách nhiệm serving lookup, fallback usage, Firestore read-back và
 activation/rollback; chưa có acceptance của các phần đó trong task này.
 
+[Consumer integration local](serving_consumer.md) nối output producer thật vào
+`MemoryStore` M3, giữ requested K=10 và effective K theo catalog. Có bounded
+read-back/failure checks; human acceptance và Firestore/cloud vẫn còn riêng.
+
 [Runner integration](runner_integration.md) nối Silver và ML thật trên fixture
 đến receipt này; adapter giữ cùng raw schema và consumer checks cho M3.
