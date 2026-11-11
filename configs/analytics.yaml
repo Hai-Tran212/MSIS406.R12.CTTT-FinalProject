@@ -1,5 +1,6 @@
-version: "m3.contract.v1-draft"
-reference_date: "2019-11-30"
+version: "m3.contract.v1"
+status: "approved"
+reference_date: "2019-12-01"
 study_window:
   start: "2019-10-01"
   end_exclusive: "2019-12-01"
@@ -21,7 +22,7 @@ silver_contract:
 
 analytics_definitions:
   frequency_definition: "distinct purchase sessions from Silver, using the derived 30-minute user_session"
-  monetary_definition: "sum of purchase-event value from validated Silver rows"
+  monetary_definition: "sum of purchase-event value from validated Silver rows; not accounting revenue"
   recency_definition: "days between reference_date and the last purchase event_time for each user"
 
 funnel:
@@ -32,6 +33,7 @@ funnel:
     purchase: "purchase"
   zero_denominator_policy: "null"
   metric_definition: "event ratio per grain"
+  missing_category_code: "__unknown__"
 
 rfm_thresholds:
   recency_max_days_for_scores_5_to_2:
@@ -51,6 +53,15 @@ rfm_thresholds:
     - 300
 
 review_status:
-  pending_review_by: "M1"
-  approved: false
-  notes: "Draft contract for M3 analytics. Final approval requires M1 review and alignment with the Silver producer contract."
+  pending_review_by: null
+  approved: true
+  reviewed_by: "M1"
+  reviewed_on: "2026-11-11"
+  scope: "Silver producer fields/types, UTC, derived sessions and study-window compatibility"
+  evidence: "docs/person1/ingestion/silver_m3_handoff.md"
+  notes: "M1 technical compatibility review only. M3 owns analytics logic/thresholds and consumer acceptance; team/cloud approval remains separate."
+
+load_route:
+  proposed: "gcs_parquet_load_api"
+  status: "selected_pending_cloud_validation"
+  reason: "The repository does not yet pin a Dataproc-compatible Spark BigQuery connector."

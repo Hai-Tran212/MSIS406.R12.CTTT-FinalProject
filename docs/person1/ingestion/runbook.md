@@ -427,3 +427,71 @@ và interruption tại ranh giới command bằng mock, không nhận forceful S
 là graceful cleanup. Chưa ghi nhận Dataproc cleanup thật hoặc backup drill M2.
 
 Kết quả/evidence và mọi output đã lưu ở [Phase 3 results](phase3_results.md).
+
+## Handoff Silver local M1 → M3
+
+[Handoff record](silver_m3_handoff.md) giữ counts/schema, review M1, limitation,
+archive SHA-256 và phần cloud/consumer acceptance còn pending.
+
+### M1 chuẩn bị archive
+
+Chạy tại repo root bằng `.venv` đã cài requirements. Input phải là completed
+Silver manifest dùng paths repo-relative và upstream `etl_sample` manifest.
+Output là một thư mục mới; retry build chọn tên khác. Với run Phase 2 đã có:
+
+```powershell
+$env:PYTHONPATH = 'src'
+.venv/Scripts/python.exe scripts/build_silver_handoff.py --manifest artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01/manifest.json --project-config-snapshot artifacts/phase2-package/project.yaml --output artifacts/handoffs/silver-m3-20261111
+```
+
+Builder kiểm tra checksum/size trước copy, giữ nguyên manifest/config/source
+bytes và archive paths; chỉ copy bounded sample, không mở raw sources nhiều GB.
+`--project-config-snapshot` chỉ thay nguồn copy cho `configs/project.yaml`
+trong snapshot riêng và phải khớp checksum đã ghi. Bỏ flag nếu config checkout
+vẫn đúng identity của run. Builder không chạy lại ETL hoặc sửa manifest cũ.
+
+Output gồm `snapshot/`, `silver-handoff.zip` và `bundle.json` có archive checksum.
+Gói đã tạo nằm local và được Git ignore; chuyển riêng zip cho M3 qua kênh team
+cho phép, không commit dataset. Chưa có bằng chứng chuyển/nhận chỉ từ bước build.
+
+### M3 nhận archive và kiểm tra
+
+Tại repo root với runtime Docker đã setup. Đặt zip đã nhận tại `$bundleZip`,
+so SHA-256 với handoff record qua kênh đáng tin cậy trước khi giải nén. Dùng
+destination mới, không giải nén lên configs của checkout:
+
+```powershell
+$bundleZip = 'artifacts/handoffs/silver-m3-20261111/silver-handoff.zip'
+(Get-FileHash -Algorithm SHA256 -LiteralPath $bundleZip).Hash.ToLower()
+Expand-Archive -LiteralPath $bundleZip -DestinationPath 'artifacts/handoffs/m3-received'
+docker compose run --rm -T -w /workspace/artifacts/handoffs/m3-received -e PYTHONPATH=/workspace/src dev python -m common.manifest --manifest artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01/manifest.json
+```
+
+Validator resolve relative paths từ root archive để dùng đúng config snapshot
+lịch sử. Command ở root checkout với config mới sẽ từ chối checksum; không sửa
+manifest để né kiểm tra. M3 có thể đọc lại Parquet bằng cùng check producer:
+
+```powershell
+@'
+from common.storage import read_json
+from common.data_contract import load_contract
+from common.spark import create_local_spark
+from processing.bronze_to_silver import validate_outputs
+m = read_json('artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01/manifest.json')
+s = create_local_spark('m3-silver-handoff')
+try:
+    root = m['output_uri']
+    silver = s.read.parquet(root + '/silver')
+    quarantine = s.read.parquet(root + '/quarantine')
+    validate_outputs(silver, quarantine, m['counts'], load_contract(m['config']['uri']))
+    print(m['counts'])
+    silver.printSchema()
+finally:
+    s.stop()
+'@ | docker compose run --rm -T -w /workspace/artifacts/handoffs/m3-received -e PYTHONPATH=/workspace/src dev python -
+```
+
+Input analytics là thư mục Silver và exact completed manifest trong root nhận,
+không phải CSV raw sample. Consumer checks/RFM/funnel vẫn do M3 thực hiện;
+ghi acknowledgement và output identity riêng. Chưa có analytics CLI tương thích
+runner hoặc Firestore thật thì không đánh dấu Phase 4 end-to-end completed.

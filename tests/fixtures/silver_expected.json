@@ -1,118 +1,24 @@
 {
-    "reference_date": "2019-11-30",
+    "reference_date": "2019-12-01",
     "study_window": {
         "start": "2019-10-01",
         "end_exclusive": "2019-12-01"
     },
     "rfm": [
-        {
-            "user_id": 1,
-            "recency_days": 29,
-            "frequency": 1,
-            "monetary": 99.9,
-            "r_score": 2,
-            "f_score": 2,
-            "m_score": 2,
-            "rfm_score": "222"
-        },
-        {
-            "user_id": 2,
-            "recency_days": 28,
-            "frequency": 1,
-            "monetary": 49.5,
-            "r_score": 2,
-            "f_score": 2,
-            "m_score": 1,
-            "rfm_score": "221"
-        },
-        {
-            "user_id": 3,
-            "recency_days": 25,
-            "frequency": 2,
-            "monetary": 49.98,
-            "r_score": 2,
-            "f_score": 2,
-            "m_score": 1,
-            "rfm_score": "221"
-        },
-        {
-            "user_id": 4,
-            "recency_days": 20,
-            "frequency": 1,
-            "monetary": 79.0,
-            "r_score": 2,
-            "f_score": 2,
-            "m_score": 2,
-            "rfm_score": "222"
-        },
-        {
-            "user_id": 5,
-            "recency_days": 19,
-            "frequency": 2,
-            "monetary": 270.0,
-            "r_score": 2,
-            "f_score": 2,
-            "m_score": 4,
-            "rfm_score": "224"
-        },
-        {
-            "user_id": 6,
-            "recency_days": 0,
-            "frequency": 1,
-            "monetary": 20.0,
-            "r_score": 5,
-            "f_score": 2,
-            "m_score": 1,
-            "rfm_score": "521"
-        },
-        {
-            "user_id": 7,
-            "recency_days": 0,
-            "frequency": 2,
-            "monetary": 60.0,
-            "r_score": 5,
-            "f_score": 2,
-            "m_score": 2,
-            "rfm_score": "522"
-        },
-        {
-            "user_id": 8,
-            "recency_days": 0,
-            "frequency": 2,
-            "monetary": 20.0,
-            "r_score": 5,
-            "f_score": 2,
-            "m_score": 1,
-            "rfm_score": "521"
-        }
+        {"user_id": 1, "recency_days": 61, "frequency": 1, "monetary": 99.9, "r_score": 1, "f_score": 2, "m_score": 3, "rfm_score": "123"},
+        {"user_id": 2, "recency_days": 60, "frequency": 1, "monetary": 49.5, "r_score": 1, "f_score": 2, "m_score": 2, "rfm_score": "122"},
+        {"user_id": 3, "recency_days": 57, "frequency": 1, "monetary": 49.98, "r_score": 1, "f_score": 2, "m_score": 2, "rfm_score": "122"},
+        {"user_id": 4, "recency_days": 52, "frequency": 1, "monetary": 79.0, "r_score": 1, "f_score": 2, "m_score": 3, "rfm_score": "123"},
+        {"user_id": 5, "recency_days": 51, "frequency": 1, "monetary": 270.0, "r_score": 1, "f_score": 2, "m_score": 4, "rfm_score": "124"},
+        {"user_id": 6, "recency_days": 1, "frequency": 1, "monetary": 20.0, "r_score": 5, "f_score": 2, "m_score": 2, "rfm_score": "522"},
+        {"user_id": 7, "recency_days": 1, "frequency": 1, "monetary": 60.0, "r_score": 5, "f_score": 2, "m_score": 3, "rfm_score": "523"},
+        {"user_id": 8, "recency_days": 1, "frequency": 1, "monetary": 20.0, "r_score": 5, "f_score": 2, "m_score": 2, "rfm_score": "522"}
     ],
     "funnel": [
-        {
-            "event_date": "2019-10-01",
-            "category_code": "electronics",
-            "views": 1,
-            "carts": 1,
-            "purchases": 1,
-            "view_to_cart_rate": 1.0,
-            "cart_to_purchase_rate": 1.0
-        },
-        {
-            "event_date": "2019-10-02",
-            "category_code": "home",
-            "views": 1,
-            "carts": 0,
-            "purchases": 1,
-            "view_to_cart_rate": 0.0,
-            "cart_to_purchase_rate": null
-        },
-        {
-            "event_date": "2019-11-30",
-            "category_code": "books",
-            "views": 1,
-            "carts": 0,
-            "purchases": 2,
-            "view_to_cart_rate": 0.0,
-            "cart_to_purchase_rate": null
-        }
+        {"event_date": "2019-10-01", "category_code": "electronics", "views": 1, "carts": 1, "purchases": 1, "view_to_cart_rate": 1.0, "cart_to_purchase_rate": 1.0},
+        {"event_date": "2019-10-02", "category_code": "home", "views": 1, "carts": 0, "purchases": 1, "view_to_cart_rate": 0.0, "cart_to_purchase_rate": null},
+        {"event_date": "2019-10-10", "category_code": "apparel", "views": 1, "carts": 1, "purchases": 1, "view_to_cart_rate": 1.0, "cart_to_purchase_rate": 1.0},
+        {"event_date": "2019-11-30", "category_code": "books", "views": 1, "carts": 0, "purchases": 3, "view_to_cart_rate": 0.0, "cart_to_purchase_rate": null},
+        {"event_date": "2019-11-30", "category_code": "home", "views": 2, "carts": 0, "purchases": 0, "view_to_cart_rate": 0.0, "cart_to_purchase_rate": null}
     ]
 }

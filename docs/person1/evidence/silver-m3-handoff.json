@@ -1,0 +1,188 @@
+{
+  "status": "producer_verified_consumer_acceptance_pending",
+  "local_date": "2026-11-11",
+  "timezone": "Asia/Saigon",
+  "verified_at": "2026-11-11T16:04:54.488701+00:00",
+  "artifact_creation_date": "2026-11-04",
+  "reviewed_base_code_sha": "6ecc37ac0d9ef69f1ca748e2969641d07ca5d6f4",
+  "artifact_code_sha": "3187ee815cd02923ee1eed0a44dc169fc3d25dc9",
+  "artifact_code_sha_scope": "base_HEAD_only; original_executed_source_is_identified_by_python_package_checksum",
+  "python_package": {
+    "uri": "artifacts/phase2-package/project.zip",
+    "sha256": "a8db72e856a11ba7d6bd95f5a62b5a2d2d7f212c6ce921939e95733cd9dd9ead",
+    "bytes": 22370
+  },
+  "run_id": "phase2-real",
+  "attempt_id": "01",
+  "contract_version": "1.0.0",
+  "silver_manifest": {
+    "uri": "artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01/manifest.json",
+    "sha256": "066db106a0d3045a588ffa7959f8743b14d250587064a43997e56d8679b7dd9a",
+    "bytes": 4524
+  },
+  "selection_manifest": {
+    "uri": "data/samples/run_id=phase2-real/stage=etl_sample/attempt_id=01/manifest.json",
+    "sha256": "3dbd0e23ddb7a98573bfb26eaa4bf895fb5a5f88a7c4137e98c4bb1b897d11ef",
+    "bytes": 2008
+  },
+  "counts": {
+    "etl_input_events": 20000,
+    "silver_events": 19996,
+    "duplicates_removed": 4,
+    "quarantine_events": 0
+  },
+  "schema": {
+    "type": "struct",
+    "fields": [
+      {
+        "name": "event_time",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "event_type",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "product_id",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "category_id",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "category_code",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "brand",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "price",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "user_id",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "source_user_session",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "source_user_session_valid",
+        "type": "boolean",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "event_fingerprint",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "user_session",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "event_date",
+        "type": "date",
+        "nullable": true,
+        "metadata": {}
+      }
+    ]
+  },
+  "required_fields_m3": [
+    "event_time",
+    "event_type",
+    "product_id",
+    "category_id",
+    "category_code",
+    "brand",
+    "price",
+    "user_id",
+    "user_session",
+    "source_user_session",
+    "event_date",
+    "event_fingerprint"
+  ],
+  "study_window_utc": {
+    "start": "2019-10-01",
+    "end_exclusive": "2019-12-01"
+  },
+  "actual_event_dates": {
+    "2019-10-01": 9996,
+    "2019-11-01": 10000
+  },
+  "actual_event_types": {
+    "purchase": 220,
+    "cart": 190,
+    "view": 19586
+  },
+  "event_time_bounds_utc": [
+    "2019-10-01T00:00:00+00:00",
+    "2019-11-01T00:56:00+00:00"
+  ],
+  "scope": "first_10000_logical_records_per_source; not_full_source_or_complete_user_history",
+  "checks": {
+    "extracted_archive_manifest_and_artifact_checksums": "passed",
+    "schema_types_and_forbidden_nulls": "passed",
+    "silver_and_quarantine_readback_counts": "passed",
+    "fingerprint_uniqueness_and_utc_date": "passed",
+    "raw_silver_duplicate_quarantine_reconciliation": "passed",
+    "m3_required_fields_present": "passed",
+    "original_manifest_and_checkout_config_unmodified": "checked_separately_by_builder_and_tests"
+  },
+  "archive": {
+    "uri": "artifacts/handoffs/silver-m3-20261111/silver-handoff.zip",
+    "sha256": "2479f4cb12e9340035c875a0a2b69de9aac366c05d908e33ffcbe783f7b5a0c8",
+    "bytes": 2081992
+  },
+  "archive_file_count": 17,
+  "restored_project_config": {
+    "uri": "artifacts/phase2-package/project.yaml",
+    "sha256": "664db359ebe183e65023a7d3de4d0e31e0b97c51a40d9eed58fd723290ce854f",
+    "bytes": 899
+  },
+  "runtime": {
+    "spark": "3.5.3",
+    "timezone": "UTC"
+  },
+  "verification": {
+    "docker_pytest": {
+      "command": "docker compose run --rm -T dev pytest -q -p no:cacheprovider tests --junitxml=artifacts/handoffs/silver-m3-20261111/tests-docker.xml",
+      "passed": 124,
+      "failures": 0,
+      "seconds": 241.28
+    },
+    "windows_handoff_tests_passed": 4,
+    "windows_m3_fixture_serving_tests_passed": 16,
+    "black_flake8_new_builder_and_tests": "passed",
+    "repository_check": "passed",
+    "received_archive_common_manifest_cli": "passed"
+  },
+  "consumer_acknowledgement": "pending; no transfer or M3 real-data acceptance claimed",
+  "cloud": "not_executed; team decisions_and_credentials_pending"
+}
