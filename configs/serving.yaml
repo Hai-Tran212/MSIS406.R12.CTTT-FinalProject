@@ -1,0 +1,21 @@
+version: "m3.serving.v1"
+status: "fixture_ready_pending_m2_review"
+namespace: "dev"
+model_version_pattern: "^[A-Za-z0-9_-]+$"
+collection_prefix: "user_recommendations_"
+pointer_path: "model_registry/active"
+popularity_document_id: "__popularity__"
+document_id: "raw_user_id_as_string"
+retention_validated_versions: 1
+max_served_users: 20
+k_requested: 3
+batch_size: 2
+indexing:
+  recommendations: "exempt"
+recommendation_fields:
+  - product_id
+  - rank
+  - score
+rank_policy: "1..k_effective"
+fallback_policy: "same_version_popularity"
+activation_policy: "validate_complete_version_then_switch_one_pointer"
