@@ -1,4 +1,4 @@
-"""Publish a local M2-to-M3 development handoff from one completed comparison.
+"""Publish an M2-to-M3 development handoff from one completed comparison.
 
 Intuition: a version names an immutable bundle, not a claim that ALS won model
 selection. Bind the ALS receipt, export config and code SHA to both raw-ID tables.
@@ -13,7 +13,6 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import math
-import os
 import re
 import sys
 import time
@@ -27,7 +26,7 @@ from common.storage import (
     write_json,
 )
 from models.development_io import validate_outputs
-from models.prepare_training_data import local_path
+from models.artifacts import artifact_path, check_execution
 from models.protocol import load_protocol
 from models.run_als import validate_als_manifest
 from models.serving_export import (
@@ -49,14 +48,16 @@ def export_version(source_ref, config_ref, code_sha):
 
 
 def comparison_input(path, root, protocol_ref):
-    source = read_json(local_path(path).as_posix())
+    source = read_json(artifact_path(path).as_posix())
     validate_als_manifest(source)
     if (
-        local_path(source["output_uri"]) != local_path(root)
+        artifact_path(source["output_uri"]) != artifact_path(root)
         or source["protocol"] != protocol_ref
     ):
         raise ValueError("export must use the comparison's exact root and protocol")
-    preparation = read_json(local_path(source["input_manifests"][0]["uri"]).as_posix())
+    preparation = read_json(
+        artifact_path(source["input_manifests"][0]["uri"]).as_posix()
+    )
     return source, preparation
 
 
@@ -129,13 +130,13 @@ def validate_serving_manifest(manifest):
         != min(manifest["k_requested"], counts["candidate_items"])
     ):
         raise ValueError("export population/catalog/K counts do not reconcile")
-    root = local_path(manifest["output_uri"])
+    root = artifact_path(manifest["output_uri"])
     if set(manifest["outputs"]) != set(TABLE_SCHEMAS):
         raise ValueError("both serving and global fallback outputs are required")
     for name, output in manifest["outputs"].items():
         rows = counts["served_users"] if name == "top_k_serving" else 1
         if (
-            local_path(output["uri"]) != root / name
+            artifact_path(output["uri"]) != root / name
             or output["schema"] != TABLE_SCHEMAS[name]
             or output["rows"] != rows
         ):
@@ -143,7 +144,7 @@ def validate_serving_manifest(manifest):
     if output_references(root.as_posix()) != manifest["output_checksums"]:
         raise ValueError("serving output inventory/checksums differ")
     covered = {
-        local_path(ref["uri"]).relative_to(root).parts[0]
+        artifact_path(ref["uri"]).relative_to(root).parts[0]
         for ref in manifest["output_checksums"]
     }
     if covered != set(TABLE_SCHEMAS):
@@ -152,8 +153,10 @@ def validate_serving_manifest(manifest):
 
 def verify_export_provenance(manifest):
     """Producer-only gate: recheck upstream/config bytes after all export I/O."""
-    config = load_export_config(local_path(manifest["config"]["uri"]))
-    protocol_ref = file_reference(local_path(config["evaluation_protocol"]).as_posix())
+    config = load_export_config(artifact_path(manifest["config"]["uri"]))
+    protocol_ref = file_reference(
+        artifact_path(config["evaluation_protocol"]).as_posix()
+    )
     protocol = load_protocol(protocol_ref["uri"])
     upstream = manifest["input_manifests"][0]
     source, preparation = comparison_input(
@@ -172,31 +175,32 @@ def verify_export_provenance(manifest):
     ):
         raise ValueError("export differs from the verified preparation/config scope")
     for reference in (upstream, manifest["config"]):
-        if file_reference(local_path(reference["uri"]).as_posix()) != reference:
+        if file_reference(artifact_path(reference["uri"]).as_posix()) != reference:
             raise ValueError("serving input/config checksum mismatch")
 
 
 def run_stage(spark, args):
     started = time.monotonic()
-    if not spark.sparkContext.master.startswith("local"):
-        raise ValueError("serving export currently supports local Spark only")
-    config_ref = file_reference(local_path(args.config).as_posix())
+    check_execution(args, spark.sparkContext.master)
+    config_ref = file_reference(artifact_path(args.config).as_posix())
     config = load_export_config(args.config)
-    protocol_ref = file_reference(local_path(config["evaluation_protocol"]).as_posix())
+    protocol_ref = file_reference(
+        artifact_path(config["evaluation_protocol"]).as_posix()
+    )
     protocol = load_protocol(protocol_ref["uri"])
     if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", args.code_sha):
         raise ValueError("code_sha must be a full Git SHA")
-    root = local_path(
+    root = artifact_path(
         attempt_path(args.output, args.run_id, "serving_export", args.attempt_id)
     )
-    input_root = local_path(args.input)
+    input_root = artifact_path(args.input)
     if root.exists():
         raise FileExistsError("export attempt already exists; use a new attempt_id")
-    upstream = file_reference(local_path(args.input_manifest).as_posix())
+    upstream = file_reference(artifact_path(args.input_manifest).as_posix())
     source, preparation = comparison_input(
         args.input_manifest, input_root, protocol_ref
     )
-    for parent in (input_root, local_path(preparation["output_uri"])):
+    for parent in (input_root, artifact_path(preparation["output_uri"])):
         if root.is_relative_to(parent) or parent.is_relative_to(root):
             raise ValueError("export output must not overlap comparison or preparation")
     version = export_version(upstream, config_ref, args.code_sha)
@@ -288,13 +292,11 @@ def main(argv=None):
         "code-sha",
     ):
         parser.add_argument(f"--{name}", required=True)
+    parser.add_argument("--storage", choices=("local", "gcs"), default="local")
     args = parser.parse_args(argv)
     spark = None
     try:
-        for path in (args.input, args.input_manifest, args.output, args.config):
-            local_path(path)
-        if not os.environ.get("SPARK_MASTER", "local[*]").startswith("local"):
-            raise ValueError("serving export currently supports local Spark only")
+        check_execution(args)
         spark = create_stage_spark("raw-id-serving-export")
         spark.sparkContext.setLogLevel("WARN")
         manifest = run_stage(spark, args)

@@ -10,10 +10,7 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import math
-from pathlib import Path
-
-import yaml
-
+from common.config import load_yaml
 from common.data_contract import load_contract
 
 
@@ -145,8 +142,8 @@ def validate_protocol(protocol, contract):
 
 
 def load_protocol(path):
-    """Load repo-relative context before validating the ML agreement."""
-    protocol = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    """Load the config graph before validating the ML agreement."""
+    protocol = load_yaml(path, ("silver_contract", "shared_config"))
     contract = load_contract(protocol["silver_contract"])
     if protocol["shared_config"] != contract["shared_config"]:
         raise ValueError("ML and Silver must reference the same shared config")

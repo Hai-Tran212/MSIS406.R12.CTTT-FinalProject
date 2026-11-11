@@ -1,4 +1,4 @@
-"""Publish a validated local development preparation attempt.
+"""Publish a validated local or GCS development preparation attempt.
 
 Intuition: a completed manifest is a receipt for verified outputs, not a promise
 that a Spark write probably worked. A failed attempt must never replace a receipt.
@@ -9,18 +9,19 @@ Pipeline: validate metadata -> select development files -> verify selected bytes
 -> prepare Spark frames -> write once -> read back -> publish the manifest last.
 
 Final-test isolation happens before spark.read: only permitted partition paths
-are opened or hashed. This local CLI has no final-test mode or cloud side effects.
+are opened or hashed. The CLI defaults to local I/O; GCS requires explicit
+opt-in. There is no final-test mode.
 """
 
 import argparse
-from datetime import date, datetime, time as midnight, timezone
+from datetime import date, datetime, time as midnight, timedelta, timezone
 import math
-from pathlib import Path
 import re
 import sys
 import time
 
 from common.data_contract import load_contract
+from models.artifacts import GCSPath, artifact_path, check_execution
 from common.manifest import validate_manifest
 from common.spark import create_stage_spark
 from common.storage import (
@@ -39,20 +40,13 @@ from models.preparation import (
 from models.protocol import load_protocol, utc_timestamp
 
 
-def local_path(value):
-    """Keep this integration local until remote storage has a verified route."""
-    if "://" in str(value):
-        raise ValueError("development preparation currently requires local paths")
-    return Path(value).resolve()
-
-
 def development_inputs(input_uri, manifest_uri, protocol):
     """Select immutable files before reading; a later DataFrame filter is too late.
 
     Only directory names and upstream metadata are inspected for final partitions.
     Their file contents, checksums and source raw CSVs are never read by this route.
     """
-    root, manifest_path = local_path(input_uri), local_path(manifest_uri)
+    root, manifest_path = artifact_path(input_uri), artifact_path(manifest_uri)
     if manifest_path.suffix != ".json":
         raise ValueError("upstream manifest must be a JSON metadata file")
     source = read_json(manifest_path.as_posix())
@@ -62,7 +56,7 @@ def development_inputs(input_uri, manifest_uri, protocol):
         or source["contract_version"] != protocol["silver_contract_version"]
     ):
         raise ValueError("input must be a compatible completed M1 Silver manifest")
-    if root != local_path(source["output_uri"]) / "silver":
+    if root != artifact_path(source["output_uri"]) / "silver":
         raise ValueError("input must resolve the upstream manifest's Silver directory")
     start = utc_timestamp(protocol["windows"]["development_train"]["start"])
     end = utc_timestamp(protocol["windows"]["development_holdout"]["end"])
@@ -78,13 +72,23 @@ def development_inputs(input_uri, manifest_uri, protocol):
 
     declared = {}
     for reference in source["output_checksums"]:
-        path = local_path(reference["uri"])
+        path = artifact_path(reference["uri"])
         if path.is_relative_to(root) and selected(path):
             if path in declared:
                 raise ValueError("duplicate upstream Silver file reference")
             declared[path] = reference
+    # List only allowed GCS partitions; final objects are never opened or hashed.
+    roots = [root]
+    if isinstance(root, GCSPath):
+        roots = [
+            root / f"event_date={start.date() + timedelta(days=offset)}"
+            for offset in range((end.date() - start.date()).days)
+        ]
     inventory = {
-        path.resolve() for path in root.rglob("*.parquet") if selected(path.resolve())
+        path.resolve()
+        for prefix in roots
+        for path in prefix.rglob("*.parquet")
+        if selected(path.resolve())
     }
     if not declared or set(declared) != inventory:
         raise ValueError(
@@ -103,7 +107,7 @@ def validate_preparation_manifest(manifest):
     """Validate this ML receipt independently of the M1-only manifest validator.
 
     Content/schema checks belong to the Spark read-back step. This check verifies
-    metadata, count relationships, artifact coverage and all recorded local bytes.
+    metadata, count relationships, artifact coverage and all recorded bytes.
     It rechecks selected development inputs, never the upstream final partitions.
     """
     if (
@@ -170,7 +174,7 @@ def validate_preparation_manifest(manifest):
         or duration < 0
     ):
         raise ValueError("duration must be finite and nonnegative")
-    protocol = load_protocol(local_path(manifest["config"]["uri"]))
+    protocol = load_protocol(artifact_path(manifest["config"]["uri"]))
     expected_selection = {
         "start": protocol["windows"]["development_train"]["start"],
         "end": protocol["windows"]["development_holdout"]["end"],
@@ -185,19 +189,19 @@ def validate_preparation_manifest(manifest):
         )
     if manifest["k_effective"] != min(protocol["k"], counts["train_items"]):
         raise ValueError("effective K differs from the frozen candidate catalog")
-    root = local_path(manifest["output_uri"])
+    root = artifact_path(manifest["output_uri"])
     if set(manifest["outputs"]) != set(OUTPUT_SCHEMAS):
         raise ValueError("all five preparation tables are required")
     for name, output in manifest["outputs"].items():
         if (
-            local_path(output["uri"]) != root / name
+            artifact_path(output["uri"]) != root / name
             or output["schema"] != OUTPUT_SCHEMAS[name]
             or output["rows"] != counts[OUTPUT_COUNTS[name]]
         ):
             raise ValueError(f"invalid output declaration: {name}")
     covered, recorded_paths = set(), []
     for reference in manifest["output_checksums"]:
-        path = local_path(reference["uri"])
+        path = artifact_path(reference["uri"])
         if (
             not path.is_relative_to(root)
             or len(path.relative_to(root).parts) != 2
@@ -221,19 +225,19 @@ def validate_preparation_manifest(manifest):
     if len(manifest["input_manifests"]) != 1:
         raise ValueError("preparation requires one upstream Silver manifest")
     upstream = manifest["input_manifests"][0]
-    source = read_json(local_path(upstream["uri"]).as_posix())
+    source = read_json(artifact_path(upstream["uri"]).as_posix())
     _, selected, checked_upstream = development_inputs(
-        local_path(source["output_uri"]) / "silver", upstream["uri"], protocol
+        artifact_path(source["output_uri"]) / "silver", upstream["uri"], protocol
     )
     if manifest["input_sources"] != selected or upstream != checked_upstream:
         raise ValueError(
             "manifest input references differ from the development selection"
         )
     expected_configs = {
-        local_path(protocol[name]) for name in ("silver_contract", "shared_config")
+        artifact_path(protocol[name]) for name in ("silver_contract", "shared_config")
     }
     if {
-        local_path(ref["uri"]) for ref in manifest["supporting_configs"]
+        artifact_path(ref["uri"]) for ref in manifest["supporting_configs"]
     } != expected_configs:
         raise ValueError("supporting configs differ from the protocol")
     references = (
@@ -242,7 +246,7 @@ def validate_preparation_manifest(manifest):
         + manifest["output_checksums"]
     )
     for reference in references:
-        actual = file_reference(local_path(reference["uri"]).as_posix())
+        actual = file_reference(artifact_path(reference["uri"]).as_posix())
         if (
             actual["sha256"] != reference["sha256"]
             or actual["bytes"] != reference["bytes"]
@@ -253,19 +257,20 @@ def validate_preparation_manifest(manifest):
 def run_stage(spark, args):
     """Write into a new attempt and publish only after all five tables read back."""
     started = time.monotonic()
+    check_execution(args, spark.sparkContext.master)
     protocol = load_protocol(args.config)
     contract = load_contract(protocol["silver_contract"])
-    config_ref = file_reference(local_path(args.config).as_posix())
+    config_ref = file_reference(artifact_path(args.config).as_posix())
     supporting_configs = [
-        file_reference(local_path(path).as_posix())
+        file_reference(artifact_path(path).as_posix())
         for path in (protocol["silver_contract"], protocol["shared_config"])
     ]
     if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", args.code_sha):
         raise ValueError("code_sha must be a full Git SHA")
-    output = local_path(
+    output = artifact_path(
         attempt_path(args.output, args.run_id, "ml_preparation", args.attempt_id)
     )
-    input_root = local_path(args.input)
+    input_root = artifact_path(args.input)
     if output.is_relative_to(input_root) or input_root.is_relative_to(output):
         raise ValueError("input and output attempt must not overlap")
     if output.exists():
@@ -335,7 +340,7 @@ def main(argv=None):
         "--input-manifest", required=True, help="completed M1 Silver manifest"
     )
     parser.add_argument("--output", required=True)
-    parser.add_argument("--config", required=True, type=Path)
+    parser.add_argument("--config", required=True)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--attempt-id", required=True)
     parser.add_argument(
@@ -343,12 +348,12 @@ def main(argv=None):
         required=True,
         help="full Git SHA; commit source before a reproducible handoff",
     )
+    parser.add_argument("--storage", choices=("local", "gcs"), default="local")
     args = parser.parse_args(argv)
     spark = None
     try:
         # Reject remote paths before starting Spark or resolving any credentials.
-        for path in (args.input, args.input_manifest, args.output, args.config):
-            local_path(path)
+        check_execution(args)
         spark = create_stage_spark("ml-development-preparation")
         spark.sparkContext.setLogLevel("WARN")
         manifest = run_stage(spark, args)

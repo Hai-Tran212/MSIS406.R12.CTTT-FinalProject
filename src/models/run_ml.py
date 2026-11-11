@@ -13,21 +13,19 @@ children and bytes -> publish last. Validator mode needs no Spark session.
 
 import argparse
 from datetime import datetime, timezone
-import os
 import re
 import sys
 import time
 from types import SimpleNamespace
 
-import yaml
-
+from common.config import load_yaml
 from common.manifest import validate_artifacts, validate_stage_metadata
 from common.spark import create_stage_spark
 from common.storage import attempt_path, file_reference, read_json, write_json
 from models import export_serving, prepare_training_data, run_als
 from models.als import load_als_config
 from models.popularity import load_popularity_config
-from models.prepare_training_data import local_path
+from models.artifacts import artifact_path, check_execution, check_manifest_access
 from models.protocol import load_protocol
 from models.serving_export import load_export_config
 
@@ -41,7 +39,7 @@ CHILD_STAGES = {
 
 def load_components(path):
     """Follow one config graph; reject mismatched protocols before starting work."""
-    settings = yaml.safe_load(local_path(path).read_text(encoding="utf-8"))
+    settings = load_yaml(path, ("evaluation_protocol", "als_config", "export_config"))
     if (
         settings.get("mode") != "development"
         or settings.get("status") not in {"pending_consumer_review", "accepted"}
@@ -49,13 +47,13 @@ def load_components(path):
         or not settings["contract_version"].strip()
     ):
         raise ValueError("unsupported local ML pipeline config")
-    protocol = load_protocol(local_path(settings["evaluation_protocol"]))
-    als = load_als_config(local_path(settings["als_config"]))
-    popularity = load_popularity_config(local_path(als["popularity_config"]))
-    export = load_export_config(local_path(settings["export_config"]))
-    expected = local_path(settings["evaluation_protocol"])
+    protocol = load_protocol(artifact_path(settings["evaluation_protocol"]))
+    als = load_als_config(artifact_path(settings["als_config"]))
+    popularity = load_popularity_config(artifact_path(als["popularity_config"]))
+    export = load_export_config(artifact_path(settings["export_config"]))
+    expected = artifact_path(settings["evaluation_protocol"])
     if any(
-        local_path(component["evaluation_protocol"]) != expected
+        artifact_path(component["evaluation_protocol"]) != expected
         for component in (als, popularity, export)
     ):
         raise ValueError("all ML components must reference the same protocol")
@@ -146,7 +144,7 @@ def validate_ml_manifest(manifest):
         raise ValueError("ML envelope config/file/protocol identities differ")
     if len(manifest["input_manifests"]) != 1:
         raise ValueError("ML requires exactly one Silver upstream manifest")
-    root = local_path(manifest["output_uri"])
+    root = artifact_path(manifest["output_uri"])
     if root.parts[-3:] != (
         f"run_id={manifest['run_id']}",
         "stage=ml",
@@ -156,7 +154,7 @@ def validate_ml_manifest(manifest):
     if set(manifest["children"]) != set(CHILD_STAGES):
         raise ValueError("ML requires preparation, comparison and serving receipts")
     if [
-        local_path(ref["uri"]) for ref in manifest["output_checksums"]
+        artifact_path(ref["uri"]) for ref in manifest["output_checksums"]
     ] != artifact_paths(root):
         raise ValueError("ML output inventory differs from the completed attempt")
     # This official shared check also enforces config/package/upstream checksums.
@@ -165,7 +163,7 @@ def validate_ml_manifest(manifest):
     for name, stage in CHILD_STAGES.items():
         reference = manifest["children"][name]
         expected = (
-            local_path(
+            artifact_path(
                 attempt_path(
                     (root / "children").as_posix(),
                     manifest["run_id"],
@@ -176,7 +174,7 @@ def validate_ml_manifest(manifest):
             / "manifest.json"
         )
         if (
-            local_path(reference["uri"]) != expected
+            artifact_path(reference["uri"]) != expected
             or file_reference(expected.as_posix()) != reference
         ):
             raise ValueError(f"{name}: child identity/namespace differs")
@@ -193,7 +191,7 @@ def validate_ml_manifest(manifest):
     export_serving.verify_export_provenance(serving)
     # Preparation normalizes local URIs; the outer receipt preserves runner URIs.
     upstream = manifest["input_manifests"][0]
-    normalized_upstream = file_reference(local_path(upstream["uri"]).as_posix())
+    normalized_upstream = file_reference(artifact_path(upstream["uri"]).as_posix())
     if (
         preparation["input_manifests"] != [normalized_upstream]
         or comparison["input_manifests"] != [manifest["children"]["preparation"]]
@@ -206,7 +204,7 @@ def validate_ml_manifest(manifest):
         "serving": settings["export_config"],
     }
     for name, path in expected_configs.items():
-        if children[name]["config"] != file_reference(local_path(path).as_posix()):
+        if children[name]["config"] != file_reference(artifact_path(path).as_posix()):
             raise ValueError(f"{name}: config differs from ML definition")
     if (
         manifest["counts"] != population_counts(preparation, comparison, serving)
@@ -221,18 +219,17 @@ def validate_ml_manifest(manifest):
 
 def run_stage(spark, args):
     started = time.monotonic()
-    if not spark.sparkContext.master.startswith("local"):
-        raise ValueError("ML adapter currently supports local Spark only")
+    check_execution(args, spark.sparkContext.master)
     if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", args.code_sha):
         raise ValueError("code_sha must be a full Git SHA")
-    if local_path(args.input_manifest).suffix != ".json":
+    if artifact_path(args.input_manifest).suffix != ".json":
         raise ValueError("ML adapter requires a Silver JSON manifest")
     settings, protocol, files = load_components(args.config)
     config_ref = file_reference(str(args.config))
     upstream = file_reference(args.input_manifest)
     package = file_reference(args.python_package) if args.python_package else None
     output_uri = attempt_path(args.output, args.run_id, "ml", args.attempt_id)
-    root, input_root = local_path(output_uri), local_path(args.input)
+    root, input_root = artifact_path(output_uri), artifact_path(args.input)
     if root.is_relative_to(input_root) or input_root.is_relative_to(root):
         raise ValueError("ML input and output attempt must not overlap")
     root.mkdir(parents=True, exist_ok=False)
@@ -247,6 +244,7 @@ def run_stage(spark, args):
             run_id=args.run_id,
             attempt_id=args.attempt_id,
             code_sha=args.code_sha,
+            storage=getattr(args, "storage", "local"),
         )
 
     preparation = prepare_training_data.run_stage(
@@ -313,6 +311,7 @@ def main(argv=None):
     parser.add_argument(
         "--manifest", help="validate an existing ML receipt without Spark"
     )
+    parser.add_argument("--config-uri", help="original GCS identity of --files config")
     required = (
         "input",
         "input-manifest",
@@ -324,6 +323,7 @@ def main(argv=None):
     )
     for name in (*required, "python-package"):
         parser.add_argument(f"--{name}")
+    parser.add_argument("--storage", choices=("local", "gcs"), default="local")
     args = parser.parse_args(argv)
     if args.manifest:
         if any(
@@ -338,14 +338,22 @@ def main(argv=None):
     spark = None
     try:
         if args.manifest:
-            validate_ml_manifest(read_json(local_path(args.manifest).as_posix()))
+            if args.config_uri:
+                raise ValueError("--config-uri belongs to run mode")
+            check_manifest_access(args.manifest, args.storage)
+            manifest = read_json(artifact_path(args.manifest).as_posix())
+            check_manifest_access(manifest, args.storage)
+            validate_ml_manifest(manifest)
             print("PASS: completed ML runner receipt, children and byte identities")
             return 0
-        for name in ("input", "input_manifest", "output", "config", "python_package"):
-            if getattr(args, name):
-                local_path(getattr(args, name))
-        if not os.environ.get("SPARK_MASTER", "local[*]").startswith("local"):
-            raise ValueError("ML adapter currently supports local Spark only")
+        check_execution(args)
+        if args.config_uri:
+            # Verify the localized --files bytes before using the durable identity.
+            local = file_reference(args.config)
+            remote = file_reference(args.config_uri)
+            if any(local[key] != remote[key] for key in ("sha256", "bytes")):
+                raise ValueError("distributed ML config differs from its original URI")
+            args.config = args.config_uri
         spark = create_stage_spark("runner-development-ml")
         spark.sparkContext.setLogLevel("WARN")
         result = run_stage(spark, args)

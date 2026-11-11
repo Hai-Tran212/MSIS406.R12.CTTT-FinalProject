@@ -1,4 +1,4 @@
-"""Share only the local artifact boundary used by both development baselines.
+"""Share only the artifact boundary used by both development baselines.
 
 Intuition: models should consume the same frozen preparation receipt, and a
 successful write must preserve values, not merely row counts.
@@ -8,14 +8,15 @@ written tables against those computed frames before the caller publishes.
 """
 
 from common.storage import read_json
-from models.prepare_training_data import local_path, validate_preparation_manifest
+from models.artifacts import artifact_path
+from models.prepare_training_data import validate_preparation_manifest
 
 
 def preparation_input(path, root, protocol_ref):
     """Follow the development receipt; never infer inputs by scanning Silver."""
-    source = read_json(local_path(path).as_posix())
+    source = read_json(artifact_path(path).as_posix())
     validate_preparation_manifest(source)
-    if local_path(source["output_uri"]) != local_path(root):
+    if artifact_path(source["output_uri"]) != artifact_path(root):
         raise ValueError("input must be the preparation manifest's output directory")
     if source["config"] != protocol_ref:
         raise ValueError("baseline and preparation must use the identical protocol")

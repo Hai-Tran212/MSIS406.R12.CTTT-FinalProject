@@ -14,11 +14,10 @@ Exact local scoring preserves ties at the K boundary; it is not a scale strategy
 """
 
 import math
-from pathlib import Path
 
 from pyspark.ml.recommendation import ALS
 from pyspark.sql import Window, functions as F
-import yaml
+from common.config import load_yaml
 
 from models.preparation import OUTPUT_SCHEMAS
 from models.ranking import (
@@ -76,7 +75,7 @@ def validate_als_config(config):
 
 
 def load_als_config(path):
-    config = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    config = load_yaml(path, ("evaluation_protocol", "popularity_config"))
     validate_als_config(config)
     return config
 

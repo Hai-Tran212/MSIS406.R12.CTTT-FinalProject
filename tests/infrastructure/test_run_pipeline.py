@@ -362,7 +362,8 @@ def cloud_harness(case, monkeypatch):
         arguments[arguments.index("--config") + 1] = settings["stages"][name]["config"][
             "uri"
         ]
-        for flag in ("--config-uri", "--shared-config-uri"):
+        # The command boundary is remote; its marker stage still executes locally.
+        for flag in ("--config-uri", "--shared-config-uri", "--storage"):
             if flag in arguments:
                 index = arguments.index(flag)
                 del arguments[index : index + 2]
@@ -407,6 +408,12 @@ def test_one_cluster_cleanup_success_failure_and_interruption(cloud_harness, fai
         assert any(item.startswith("--files=") for item in command)
         arguments = command[command.index("--") + 1 :]
         assert arguments[arguments.index("--config") + 1] == "pipeline_stage.yaml"
+        if any("stage=ml" in part for part in command):
+            assert arguments[arguments.index("--storage") + 1] == "gcs"
+            assert (
+                arguments[arguments.index("--config-uri") + 1]
+                == settings["stages"]["ml"]["config"]["uri"]
+            )
 
 
 @pytest.mark.parametrize(

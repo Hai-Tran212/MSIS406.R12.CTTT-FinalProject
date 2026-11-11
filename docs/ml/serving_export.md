@@ -77,7 +77,8 @@ $codeSha = git rev-parse HEAD
 docker compose run --rm -T dev python -m models.export_serving --input artifacts/ml/run_id=ml-development/stage=als_development/attempt_id=01 --input-manifest artifacts/ml/run_id=ml-development/stage=als_development/attempt_id=01/manifest.json --output artifacts/ml --config configs/serving_export.yaml --run-id ml-development --attempt-id 01 --code-sha $codeSha
 ```
 
-CLI chỉ dùng local paths/Spark; không có activation hoặc final-test mode.
+CLI mặc định local; [GCS I/O](remote_io.md) cần `--storage gcs` và chưa có
+live cloud verification. Không có activation hoặc final-test mode.
 Spark chỉ đọc predictions và mappings. Producer provenance checks vẫn hash
 selected development bytes theo upstream validators; không scan/hash raw CSV
 hoặc final partitions. Output URI lấy từ receipt, không đoán theo `current`.

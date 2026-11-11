@@ -56,7 +56,8 @@ generation bằng zero; cold entities của holdout vẫn nằm ở preparation 
 ## Artifacts, CLI và provenance
 
 [run_als.py](../../src/models/run_als.py) chỉ nhận completed `ml_preparation`
-artifact local; không có cloud/final-test mode. Dùng accepted bounded input,
+artifact local mặc định; [GCS I/O](remote_io.md) cần `--storage gcs`, chưa có
+live cloud verification hoặc final-test mode. Dùng accepted bounded input,
 không dùng full dataset chỉ vì CLI có thể nhận một đường dẫn.
 
 ```text

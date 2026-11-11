@@ -12,10 +12,8 @@ Pipeline: validate train pairs -> sum per item -> check scores/catalog -> select
 global top-K -> broadcast that single bounded list to the requested users.
 """
 
-from pathlib import Path
-
 from pyspark.sql import functions as F
-import yaml
+from common.config import load_yaml
 
 from models.preparation import OUTPUT_SCHEMAS
 from models.ranking import (
@@ -29,7 +27,7 @@ from models.ranking import (
 
 
 def load_popularity_config(path):
-    config = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    config = load_yaml(path, ("evaluation_protocol",))
     if (
         config.get("algorithm") != "weighted_popularity"
         or config.get("score") != "sum_train_preference"

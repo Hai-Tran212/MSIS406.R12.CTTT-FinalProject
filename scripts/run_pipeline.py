@@ -412,6 +412,8 @@ def stage_command(name, stage, inputs, upstream, args, settings):
             "--shared-config-uri",
             shared["uri"],
         ]
+    if settings["execution"] == "dataproc" and name == "ml":
+        command += ["--storage", "gcs", "--config-uri", stage["config"]["uri"]]
     return command
 
 

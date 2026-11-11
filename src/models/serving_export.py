@@ -13,11 +13,10 @@ Pipeline: validate mappings/population/lists -> translate raw IDs -> stamp one
 version -> validate the consumer tables. No fitting, label joins or activation.
 """
 
-from pathlib import Path
 import re
 
 from pyspark.sql import Window, functions as F
-import yaml
+from common.config import load_yaml
 
 from models.preparation import OUTPUT_SCHEMAS
 from models.ranking import (
@@ -45,7 +44,7 @@ TABLE_SCHEMAS = {
 
 
 def load_export_config(path):
-    config = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    config = load_yaml(path, ("evaluation_protocol",))
     policies = {
         "source_stage": "als_development",
         "primary_model": "als",

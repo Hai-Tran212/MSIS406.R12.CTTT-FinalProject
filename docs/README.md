@@ -11,6 +11,8 @@ Chọn nhóm tài liệu theo việc đang làm:
 | Quyết định và cloud | [Decision log](decision_log.md), [access matrix](access_matrix.md), [milestones](milestones.yaml) |
 | Công việc M1 | **[Person 1 — setup, ingestion, evidence](person1/README.md)**; [dependencies/editor](person1/setup/dependencies.md) |
 | Công việc M2 | [M02 — ML protocol/fixture](ml/protocol.md), [Spark preparation](ml/preparation.md), [popularity/evaluator](ml/popularity.md), [ALS local](ml/als.md), [M2 → M3 export](ml/serving_export.md), [runner integration](ml/runner_integration.md) |
+| Analytics draft M3 | [Contract draft](../configs/analytics.yaml), [M2 review schema/session/RFM/funnel](ml/m3_analytics_review.md); chưa có analytics implementation/acceptance |
+| M2 remote I/O | [GCS/Dataproc route và điểm chờ upstream](ml/remote_io.md); đã kiểm thử transport mô phỏng, live cloud pending |
 | Xác nhận setup chung | [M1](setup_verification/member_1.md), [M2](setup_verification/member_2.md), [M3](setup_verification/member_3.md) |
 
 Tài liệu hướng dẫn và quy ước dùng chung nằm ở `docs/`. Hướng dẫn vận hành,

@@ -1,4 +1,4 @@
-"""Run the local development baseline from a completed preparation attempt.
+"""Run the bounded development baseline from a completed preparation attempt.
 
 Intuition: reuse the frozen train catalog, labels and users rather than deriving
 a new experiment while fitting a model. Publish a receipt only after predictions
@@ -8,7 +8,7 @@ Schema: input is an ml_preparation manifest and its five Parquet tables. Output
 is item_scores, predictions, per_user_metrics, metrics.json and manifest.json.
 Pipeline: verify input/config bytes -> fit train-only popularity -> evaluate ->
 write a new attempt -> read back -> recheck provenance -> publish the receipt.
-This route accepts local development artifacts only; it has no final-test mode.
+This route defaults to local I/O; GCS is explicit. It has no final-test mode.
 """
 
 import argparse
@@ -29,7 +29,7 @@ from common.storage import (
 from models.development_io import preparation_input, validate_outputs
 from models.popularity import fit_popularity, load_popularity_config
 from models.preparation import OUTPUT_SCHEMAS
-from models.prepare_training_data import local_path
+from models.artifacts import artifact_path, check_execution
 from models.protocol import load_protocol
 from models.ranking import PREDICTION_SCHEMA, USER_METRIC_SCHEMA, evaluate_ranking
 
@@ -47,7 +47,7 @@ TABLE_COUNTS = {
 
 
 def validate_popularity_manifest(manifest):
-    """Check local receipt metadata and bytes, without recomputing Spark metrics.
+    """Check receipt metadata and bytes, without recomputing Spark metrics.
 
     The input owner validates preparation provenance, including its restricted
     development selection. This validator adds model config, output inventory,
@@ -72,8 +72,10 @@ def validate_popularity_manifest(manifest):
         or duration < 0
     ):
         raise ValueError("duration must be finite and nonnegative")
-    config = load_popularity_config(local_path(manifest["config"]["uri"]))
-    protocol_ref = file_reference(local_path(config["evaluation_protocol"]).as_posix())
+    config = load_popularity_config(artifact_path(manifest["config"]["uri"]))
+    protocol_ref = file_reference(
+        artifact_path(config["evaluation_protocol"]).as_posix()
+    )
     protocol = load_protocol(protocol_ref["uri"])
     if (
         manifest["protocol"] != protocol_ref
@@ -89,8 +91,8 @@ def validate_popularity_manifest(manifest):
     source = preparation_input(upstream["uri"], manifest["input_uri"], protocol_ref)
     if manifest["contract_version"] != source["contract_version"]:
         raise ValueError("contract version differs from preparation")
-    root = local_path(manifest["output_uri"])
-    if local_path(manifest["metrics"]["uri"]) != root / "metrics.json":
+    root = artifact_path(manifest["output_uri"])
+    if artifact_path(manifest["metrics"]["uri"]) != root / "metrics.json":
         raise ValueError("metrics must belong to the output attempt")
     report = read_json(manifest["metrics"]["uri"])
     counts = manifest["counts"]
@@ -120,7 +122,7 @@ def validate_popularity_manifest(manifest):
         raise ValueError("all three popularity tables are required")
     for name, output in manifest["outputs"].items():
         if (
-            local_path(output["uri"]) != root / name
+            artifact_path(output["uri"]) != root / name
             or output["schema"] != TABLE_SCHEMAS[name]
             or output["rows"] != counts[TABLE_COUNTS[name]]
         ):
@@ -129,35 +131,38 @@ def validate_popularity_manifest(manifest):
     if output_references(root.as_posix()) != manifest["output_checksums"]:
         raise ValueError("output inventory/checksums differ from the manifest")
     covered = {
-        local_path(ref["uri"]).relative_to(root).parts[0]
+        artifact_path(ref["uri"]).relative_to(root).parts[0]
         for ref in manifest["output_checksums"]
     }
     if covered != set(TABLE_SCHEMAS):
         raise ValueError("output checksums must cover every popularity table")
     for reference in (upstream, manifest["config"], manifest["metrics"]):
-        if file_reference(local_path(reference["uri"]).as_posix()) != reference:
+        if file_reference(artifact_path(reference["uri"]).as_posix()) != reference:
             raise ValueError("popularity input/config/metrics checksum mismatch")
 
 
 def run_stage(spark, args):
     started = time.monotonic()
-    config_ref = file_reference(local_path(args.config).as_posix())
+    check_execution(args, spark.sparkContext.master)
+    config_ref = file_reference(artifact_path(args.config).as_posix())
     config = load_popularity_config(args.config)
-    protocol_ref = file_reference(local_path(config["evaluation_protocol"]).as_posix())
+    protocol_ref = file_reference(
+        artifact_path(config["evaluation_protocol"]).as_posix()
+    )
     protocol = load_protocol(protocol_ref["uri"])
     if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", args.code_sha):
         raise ValueError("code_sha must be a full Git SHA")
-    root = local_path(
+    root = artifact_path(
         attempt_path(
             args.output, args.run_id, "popularity_development", args.attempt_id
         )
     )
-    input_root = local_path(args.input)
+    input_root = artifact_path(args.input)
     if root.is_relative_to(input_root) or input_root.is_relative_to(root):
         raise ValueError("input and output attempt must not overlap")
     if root.exists():
         raise FileExistsError("attempt already exists; use a new attempt_id")
-    upstream = file_reference(local_path(args.input_manifest).as_posix())
+    upstream = file_reference(artifact_path(args.input_manifest).as_posix())
     source = preparation_input(args.input_manifest, input_root, protocol_ref)
     cached = []
 
@@ -256,11 +261,11 @@ def main(argv=None):
         "code-sha",
     ):
         parser.add_argument(f"--{name}", required=True)
+    parser.add_argument("--storage", choices=("local", "gcs"), default="local")
     args = parser.parse_args(argv)
     spark = None
     try:
-        for path in (args.input, args.input_manifest, args.output, args.config):
-            local_path(path)
+        check_execution(args)
         spark = create_stage_spark("weighted-popularity-development")
         spark.sparkContext.setLogLevel("WARN")
         manifest = run_stage(spark, args)

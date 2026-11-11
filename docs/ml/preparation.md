@@ -1,6 +1,8 @@
 # Development ML preparation — Spark và Parquet
 
-M2 đã có stage local cho temporal preparation theo [protocol M02](protocol.md).
+M2 có stage temporal preparation theo [protocol M02](protocol.md).
+Local vẫn là mặc định; [GCS/config route](remote_io.md) là phần bổ sung được
+kiểm chứng bằng transport mô phỏng, chưa phải live cloud acceptance.
 Stage chưa huấn luyện model, chưa chạy real-data integration và không có chế
 độ final test. Protocol/consumer acceptance vẫn chờ M1/M3 review.
 
@@ -42,7 +44,8 @@ driver; chỉ collect aggregate diagnostics.
 `bronze_to_silver` manifest của M1. Nó đối chiếu root/version và chọn exact
 Parquet files có `event_date` trong development range trước khi Spark mở file.
 Outer bounds phải là UTC midnight để file-level partition selection giữ đúng
-ranh giới. CLI hiện chỉ nhận local paths; không nhận GCS hoặc ML-sample manifest.
+ranh giới. CLI mặc định nhận local paths; GCS cần explicit `--storage gcs`.
+ML-sample manifest không thay thế completed Silver manifest.
 
 Chỉ metadata của toàn snapshot và bytes của selected development files được
 kiểm tra. Không hash raw CSV upstream, quarantine hoặc final-test partitions.

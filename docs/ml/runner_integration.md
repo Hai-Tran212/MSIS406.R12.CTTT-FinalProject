@@ -76,7 +76,8 @@ docker compose run --rm -T dev python -m models.run_ml --manifest artifacts/ml-r
 
 Local `--python-package` là checksum attachment để khớp runner provenance;
 local code vẫn chạy từ checkout. Nó không chứng minh worker/Dataproc đã chạy
-archive đó. Không có cloud mode trong adapter này.
+archive đó. [GCS/Dataproc I/O bổ sung](remote_io.md) có explicit opt-in và
+kiểm thử transport mô phỏng; live cloud verification vẫn pending.
 
 ## Failure, retry và kiểm chứng
 

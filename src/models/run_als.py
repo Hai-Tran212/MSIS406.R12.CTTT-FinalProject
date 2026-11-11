@@ -1,4 +1,4 @@
-"""Compare local implicit ALS and popularity on one frozen development experiment.
+"""Compare bounded implicit ALS and popularity on one frozen development experiment.
 
 Intuition: model comparison is meaningful only when inputs, candidates, labels
 and evaluation users stay identical. Save/reload ALS before generating its final
@@ -7,14 +7,13 @@ predictions so the published comparison describes the persisted model.
 Schema: input is a completed ml_preparation attempt. Output contains model/,
 four Parquet tables (predictions and per-user metrics for each model), a shared
 metrics.json comparison and a completed manifest with input/config/model bytes.
-Pipeline: enforce local bounds -> verify preparation -> fit/save/reload ALS ->
+Pipeline: enforce development bounds -> verify preparation -> fit/save/reload ALS ->
 predict both models -> shared evaluator -> read-back -> publish manifest last.
 """
 
 import argparse
 from datetime import datetime, timezone
 import math
-import os
 import re
 import sys
 import time
@@ -33,7 +32,7 @@ from models.als import fit_als, load_als_config, recommend_als, validate_model_r
 from models.development_io import preparation_input, validate_outputs
 from models.popularity import fit_popularity, load_popularity_config
 from models.preparation import OUTPUT_SCHEMAS
-from models.prepare_training_data import local_path
+from models.artifacts import artifact_path, check_execution
 from models.protocol import load_protocol
 from models.ranking import PREDICTION_SCHEMA, USER_METRIC_SCHEMA, evaluate_ranking
 
@@ -86,16 +85,20 @@ def validate_als_manifest(manifest):
         or duration < 0
     ):
         raise ValueError("duration must be finite and nonnegative")
-    config = load_als_config(local_path(manifest["config"]["uri"]))
-    protocol_ref = file_reference(local_path(config["evaluation_protocol"]).as_posix())
-    popularity_ref = file_reference(local_path(config["popularity_config"]).as_posix())
+    config = load_als_config(artifact_path(manifest["config"]["uri"]))
+    protocol_ref = file_reference(
+        artifact_path(config["evaluation_protocol"]).as_posix()
+    )
+    popularity_ref = file_reference(
+        artifact_path(config["popularity_config"]).as_posix()
+    )
     protocol = load_protocol(protocol_ref["uri"])
     popularity = load_popularity_config(popularity_ref["uri"])
     if (
         manifest["protocol"] != protocol_ref
         or manifest["popularity_config"] != popularity_ref
-        or local_path(popularity["evaluation_protocol"])
-        != local_path(protocol_ref["uri"])
+        or artifact_path(popularity["evaluation_protocol"])
+        != artifact_path(protocol_ref["uri"])
         or manifest["parameters"] != config["parameters"]
         or manifest["baseline_version"] != config["baseline_version"]
         or manifest["baseline_status"] != config["status"]
@@ -123,8 +126,8 @@ def validate_als_manifest(manifest):
         or counts["train_interactions"] > config["limits"]["max_train_interactions"]
     ):
         raise ValueError("ALS counts differ from the bounded preparation experiment")
-    root = local_path(manifest["output_uri"])
-    if local_path(manifest["metrics"]["uri"]) != root / "metrics.json":
+    root = artifact_path(manifest["output_uri"])
+    if artifact_path(manifest["metrics"]["uri"]) != root / "metrics.json":
         raise ValueError("metrics must belong to the ALS attempt")
     reports = read_json(manifest["metrics"]["uri"])
     if set(reports) != {"als", "popularity"}:
@@ -156,14 +159,14 @@ def validate_als_manifest(manifest):
             else counts["train_users"]
         )
         if (
-            local_path(output["uri"]) != root / name
+            artifact_path(output["uri"]) != root / name
             or output["schema"] != TABLE_SCHEMAS[name]
             or output["rows"] != expected_rows
         ):
             raise ValueError(f"invalid ALS output declaration: {name}")
     if table_references(root) != manifest["output_checksums"]:
         raise ValueError("ALS table inventory/checksums differ")
-    model_root = local_path(manifest["model"]["uri"])
+    model_root = artifact_path(manifest["model"]["uri"])
     if (
         model_root != root / "model"
         or not manifest["model"]["files"]
@@ -171,34 +174,39 @@ def validate_als_manifest(manifest):
     ):
         raise ValueError("ALS model inventory/checksums differ")
     for reference in (upstream, manifest["config"], manifest["metrics"]):
-        if file_reference(local_path(reference["uri"]).as_posix()) != reference:
+        if file_reference(artifact_path(reference["uri"]).as_posix()) != reference:
             raise ValueError("ALS input/config/metrics checksum mismatch")
 
 
 def run_stage(spark, args):
     started = time.monotonic()
-    if not spark.sparkContext.master.startswith("local"):
-        raise ValueError("ALS baseline currently supports local Spark only")
-    config_ref = file_reference(local_path(args.config).as_posix())
+    check_execution(args, spark.sparkContext.master)
+    config_ref = file_reference(artifact_path(args.config).as_posix())
     config = load_als_config(args.config)
-    protocol_ref = file_reference(local_path(config["evaluation_protocol"]).as_posix())
+    protocol_ref = file_reference(
+        artifact_path(config["evaluation_protocol"]).as_posix()
+    )
     protocol = load_protocol(protocol_ref["uri"])
-    popularity_ref = file_reference(local_path(config["popularity_config"]).as_posix())
+    popularity_ref = file_reference(
+        artifact_path(config["popularity_config"]).as_posix()
+    )
     popularity = load_popularity_config(popularity_ref["uri"])
-    if local_path(popularity["evaluation_protocol"]) != local_path(protocol_ref["uri"]):
+    if artifact_path(popularity["evaluation_protocol"]) != artifact_path(
+        protocol_ref["uri"]
+    ):
         raise ValueError("ALS and popularity must use the identical protocol")
     if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", args.code_sha):
         raise ValueError("code_sha must be a full Git SHA")
-    root = local_path(
+    root = artifact_path(
         attempt_path(args.output, args.run_id, "als_development", args.attempt_id)
     )
-    input_root = local_path(args.input)
+    input_root = artifact_path(args.input)
     if root.is_relative_to(input_root) or input_root.is_relative_to(root):
         raise ValueError("input and output attempt must not overlap")
     if root.exists():
         raise FileExistsError("attempt already exists; use a new attempt_id")
     # Fail from metadata before hashing/reading an oversized preparation artifact.
-    header = read_json(local_path(args.input_manifest).as_posix())
+    header = read_json(artifact_path(args.input_manifest).as_posix())
     if (
         header["counts"]["train_interactions"]
         > config["limits"]["max_train_interactions"]
@@ -206,7 +214,7 @@ def run_stage(spark, args):
         > config["limits"]["max_scoring_pairs"]
     ):
         raise ValueError("preparation exceeds ALS local limits")
-    upstream = file_reference(local_path(args.input_manifest).as_posix())
+    upstream = file_reference(artifact_path(args.input_manifest).as_posix())
     source = preparation_input(args.input_manifest, input_root, protocol_ref)
     cached = []
 
@@ -321,13 +329,11 @@ def main(argv=None):
         "code-sha",
     ):
         parser.add_argument(f"--{name}", required=True)
+    parser.add_argument("--storage", choices=("local", "gcs"), default="local")
     args = parser.parse_args(argv)
     spark = None
     try:
-        for path in (args.input, args.input_manifest, args.output, args.config):
-            local_path(path)
-        if not os.environ.get("SPARK_MASTER", "local[*]").startswith("local"):
-            raise ValueError("ALS baseline currently supports local Spark only")
+        check_execution(args)
         spark = create_stage_spark("implicit-als-development")
         spark.sparkContext.setLogLevel("WARN")
         manifest = run_stage(spark, args)
