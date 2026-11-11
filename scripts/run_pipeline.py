@@ -9,6 +9,7 @@ import re
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 import uuid
 
@@ -29,6 +30,33 @@ from common.storage import (
 
 
 STAGES = ("bronze_to_silver", "analytics", "ml")
+
+
+def create_pipeline_logs(settings, output, run_id, attempt_id):
+    """Create the pipeline log directory, with a writable local fallback."""
+    if settings["execution"] == "local":
+        logs = Path(output) / "logs"
+    else:
+        logs = (
+            Path("artifacts/pipeline-logs")
+            / run_id
+            / "stage=pipeline"
+            / attempt_id
+            / "logs"
+        )
+    try:
+        logs.mkdir(parents=True, exist_ok=True)
+    except PermissionError:
+        logs = (
+            Path(tempfile.gettempdir())
+            / "bigdata-pipeline-logs"
+            / run_id
+            / "stage=pipeline"
+            / attempt_id
+            / "logs"
+        )
+        logs.mkdir(parents=True, exist_ok=True)
+    return logs
 
 
 def checked_reference(value):
@@ -430,17 +458,7 @@ def run_pipeline(args):
         raise ValueError("reuse-summary must belong to the same run_id")
     output = attempt_path(args.output, args.run_id, "pipeline", args.attempt_id)
     reserve_attempt(output)
-    logs = (
-        Path(
-            output
-            if settings["execution"] == "local"
-            else attempt_path(
-                "artifacts/pipeline-logs", args.run_id, "pipeline", args.attempt_id
-            )
-        )
-        / "logs"
-    )
-    logs.mkdir(parents=True, exist_ok=True)
+    logs = create_pipeline_logs(settings, output, args.run_id, args.attempt_id)
     summary = {
         "status": "running",
         "run_id": args.run_id,
