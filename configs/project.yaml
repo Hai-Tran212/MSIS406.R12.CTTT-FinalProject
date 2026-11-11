@@ -27,5 +27,5 @@ cloud:
   gcs_bucket: null
   bigquery_dataset: null
   firestore_database: null
-  bigquery_load_route: null
+  bigquery_load_route: gcs_parquet_load_api
 # Exact versions belong in docs/environment.lock.md after verification.
