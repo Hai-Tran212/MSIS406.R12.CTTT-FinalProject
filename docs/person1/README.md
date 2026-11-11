@@ -15,6 +15,7 @@ GCS/Dataproc thật và full-source chưa được xác nhận.
 | Contract/fixture — kết quả | Schema, expected Silver/quarantine, validator và phần chưa kiểm tra | [Phase 1 results](ingestion/phase1_results.md), [data contract](../../configs/data_contract.yaml) |
 | Silver/sample — kết quả | Counts, công việc đã xong và vị trí mọi output local | [Phase 2 results](ingestion/phase2_results.md) |
 | Runner/retry — kết quả | Stage order, reuse, cleanup tests và summaries local | [Phase 3 results](ingestion/phase3_results.md) |
+| Silver → M3 — handoff | Archive local, config snapshot, review fields M1 và cách nhận/validate | [Handoff record](ingestion/silver_m3_handoff.md) |
 | Evidence | Kiểm tra output JSON hiện tại hoặc lịch sử | [Danh mục bên dưới](#evidence) |
 
 ```text
@@ -53,6 +54,7 @@ cách chạy pip/uv/Docker. Các công cụ này không tạo loại artifact ri
 | **Phase 1** | [phase1-validation.json](evidence/phase1-validation.json) | Synthetic fixture: 40 raw = 18 Silver + 2 duplicates + 20 quarantine; validator local |
 | **Phase 2 local** | [phase2-validation.json](evidence/phase2-validation.json) | 20.000 raw → 19.996 Silver; ML 1.828 events/509 users; 76 Docker tests, zip/config rehearsal |
 | **Phase 3 local** | [phase3-validation.json](evidence/phase3-validation.json) | Order/failure/retry/reuse; lifecycle mock; real Silver fixture với hai consumers tổng hợp |
+| **Silver → M3 local** | [silver-m3-handoff.json](evidence/silver-m3-handoff.json) | Exact config snapshot; archive checksum; Spark read-back 19.996 Silver; M3 acknowledgement pending |
 | Lịch sử — v2 | [phase0-data-health.json](evidence/archive/phase0-data-health.json) | Health check trước khi bổ sung descriptive statistics |
 | Lịch sử — v1 | [phase0-source-profile.json](evidence/archive/phase0-source-profile.json) | Profile ban đầu và source checksums đã tính trong lần chạy cũ |
 
