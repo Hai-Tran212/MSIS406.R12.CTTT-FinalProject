@@ -116,3 +116,7 @@ M3 có thể review fixture output và chạy lại consumer ngay, không cần 
 hoặc training data. Khi chuyển sang dữ liệu thật, cần M1 bàn giao artifact
 thật và kiểm tra development eligibility; khi chuyển sang Firestore/release,
 cần M3/team hoàn tất implementation, review và acceptance tương ứng.
+
+[Bundle fixture bàn giao M3](m3_handoff.md) ghi archive/checksums, nội dung và
+lệnh nhận/kiểm chứng trong thư mục độc lập. Consumer code đã commit; producer
+receipt và identities của lần chạy trước được giữ nguyên.
