@@ -490,3 +490,72 @@ Input analytics là thư mục Silver và exact completed manifest trong root nh
 không phải CSV raw sample. Consumer checks/RFM/funnel vẫn do M3 thực hiện;
 ghi acknowledgement và output identity riêng. Chưa có analytics CLI tương thích
 runner hoặc Firestore thật thì không đánh dấu Phase 4 end-to-end completed.
+
+## Phase 4 — phần M1 cho sample local
+
+Scope hiện hành theo SCOPE-001: pipeline sample local trước, cloud chỉ dùng
+sample đủ minh chứng khi được triển khai; không tự scan/upload toàn source hoặc
+bắt buộc ~1M để đóng demo. Lệnh dưới đây dùng lại **hai CSV prefix nhỏ đã có**.
+Các output roots phải mới; thay run/attempt/output nếu đã tồn tại.
+
+### Tạo lại input và chạy Silver bằng code hiện tại
+
+```powershell
+docker compose run --rm -T dev python scripts/build_job_package.py --output artifacts/m1-sample-reproduce/package
+docker compose run --rm -T dev python -m ingestion.build_samples --mode etl --input data/samples/run_id=phase2-real/stage=etl_sample/attempt_id=01/source-00.csv data/samples/run_id=phase2-real/stage=etl_sample/attempt_id=01/source-01.csv --output artifacts/m1-sample-reproduce/input --config configs/sampling.yaml --run-id m1-local-input --attempt-id 01
+$inputManifest = 'artifacts/m1-sample-reproduce/input/run_id=m1-local-input/stage=etl_sample/attempt_id=01/manifest.json'
+$sampleRoot = 'artifacts/m1-sample-reproduce/input/run_id=m1-local-input/stage=etl_sample/attempt_id=01'
+$codeSha = git rev-parse HEAD
+docker compose run --rm -T dev python -m processing.bronze_to_silver --input "$sampleRoot/source-00.csv" "$sampleRoot/source-01.csv" --input-manifest $inputManifest --output artifacts/m1-sample-reproduce/runs --config configs/data_contract.yaml --run-id m1-local-silver --attempt-id 01 --code-sha $codeSha --python-package artifacts/m1-sample-reproduce/package/project.zip
+docker compose run --rm -T dev python -m common.manifest --manifest artifacts/m1-sample-reproduce/runs/run_id=m1-local-silver/stage=bronze_to_silver/attempt_id=01/manifest.json
+```
+
+Selection mới ghi config hiện dùng và hash hai CSV nhỏ; raw source gốc không
+được mở trong các lệnh trên. Silver nay cũng nhận Bronze upload manifest có
+`source` (URI/SHA-256/bytes), kể cả metadata generation/upload_status bổ sung.
+Thiếu/thừa source, checksum hoặc size sai đều fail trước tạo output attempt.
+Package checksum và runner/driver checksums cần lưu cùng evidence nếu code
+chưa commit: HEAD khi đó không tự đại diện thay đổi trong working tree.
+
+Để lặp kiểm tra Silver, chạy cùng command/input/config với attempt `02`, rồi
+đối chiếu counts và giá trị hai chiều, gồm fingerprints/session/date partitions.
+Tên part files/Parquet bytes giữa hai attempt không phải tiêu chí semantic
+repeatability. Kết quả đã kiểm chứng nằm trong [Phase 4 M1 results](phase4_results.md).
+
+### Nối serving và retry load riêng
+
+Runner mặc định vẫn có ba stage `bronze_to_silver` → `analytics` → `ml`.
+Khi nhận CLI/config/validator đúng contract từ M3, thêm `stages.serving` với
+cùng năm keys: `command`, `validator`, `config`, `files`, `contract_version`.
+Chỉ hỗ trợ serving trong `execution: local` ở scope hiện tại.
+
+- Analytics và ML cùng nhận Silver; serving chỉ nhận exact accepted **ML**
+  manifest/root. M3 resolve top-K/fallback từ receipt đó, không lấy mutable pointer.
+- Silver hoặc ML fail/validator fail thì serving blocked. Analytics fail vẫn
+  thử ML và serving nếu ML đạt; overall run vẫn fail do analytics là stage bắt buộc.
+- Serving fail hoặc validator fail làm overall run fail; các accepted manifests
+  trước đó được giữ lại. Sửa stage serving, dùng attempt mới và `--reuse-summary`
+  trỏ summary lỗi để chỉ chạy lại serving. Code/contract/config/files/package/
+  input identities và owner validators của stages reuse vẫn phải khớp.
+- Accepted ML hợp lệ không bị chạy lại khi retry serving. Spark stage subprocess
+  đã kết thúc trước khi gọi serving; không tạo cluster cho đường local.
+- Summary ba stage cũ vẫn đọc được; thêm serving vào lần chạy mới sẽ reuse
+  các stages hợp lệ và thực thi serving mới sau ML.
+
+Marker commands trong `tests/fixtures/pipeline_stage.py` chỉ dành cho acceptance
+tests/rehearsal của M1. Không dùng chúng làm validator analytics/ML/Firestore thật.
+Không publish config "end-to-end" với entry points chưa có hoặc manifests chưa
+đủ fields. Config tích hợp thật sẽ chốt khi M2/M3 bàn giao interfaces phù hợp.
+
+### Input consumer còn chờ
+
+M1 đã có data/runtime/runner và local retry. Để chạy toàn bộ đường nghiệp vụ:
+
+1. M2 đưa `models.run_ml`, validator và config graph vào checkout tích hợp.
+2. M3 cung cấp analytics CLI/shared manifest/validator, với attempt độc lập Silver.
+3. M3 cung cấp serving local/emulator CLI/client/validator tiêu thụ export M2.
+4. M2/M3 chốt K, same-version fallback và served-user scope; không cắt evaluation
+   users theo serving cap. Sau đó M1 nối config thật và chạy owner validators.
+
+Chưa có các input này thì chỉ đóng phần M1 đã kiểm chứng. Cloud project/IAM/
+billing/Dataproc không là blocker cho các bước local ở mục này.
