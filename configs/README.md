@@ -36,6 +36,14 @@ từ `shared_config` chung, từ chối giá trị lặp khác file chung và in
 không phải GCS trước khi tạo cluster. Các settings riêng của cluster và
 commands/validators thật cần chốt theo [runbook Phase 3](../docs/person1/ingestion/runbook.md#phase-3--runner-local-retry-và-cleanup).
 
+Runner giữ ba stage trên và cho phép thêm duy nhất `stages.serving` trong
+`execution: local`, dùng cùng cấu trúc `command`, `validator`, `config`, `files`,
+`contract_version`. Stage này nhận exact accepted **ML manifest** và ML output
+root; analytics/ML vẫn là hai consumer Silver độc lập. Validator serving của
+owner phải pass để cả run đạt. Không cấu hình serving thì behavior cũ giữ nguyên.
+Config có serving trong Dataproc mode bị từ chối; cloud serving chưa triển khai.
+Xem [hướng dẫn tích hợp local](../docs/person1/ingestion/runbook.md#phase-4--phần-m1-cho-sample-local).
+
 - Chỉ commit cấu hình có thể chia sẻ trong team.
 - Giá trị cá nhân hoặc bí mật dùng `.env`/credential riêng và phải được bỏ qua bởi Git.
 - Dùng đường dẫn tương đối của repo; không ghi đường dẫn riêng của máy.

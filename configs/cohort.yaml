@@ -1,0 +1,8 @@
+config_version: 1
+shared_config: configs/project.yaml
+cohort:
+  # Opt-in starting policy; run M2 readiness before fitting a real cohort.
+  study_start: '2019-10-01'
+  study_end_exclusive: '2019-11-15'
+  modulo: 100000
+  selected_buckets: [0]

@@ -1,4 +1,4 @@
-"""Run Silver, analytics and ML sequentially with explicit validation and cleanup."""
+"""Run Silver, analytics, ML and optional local serving with validated handoffs."""
 
 import argparse
 from datetime import datetime, timezone
@@ -106,6 +106,10 @@ def load_settings(args):
     settings = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
     if settings.get("execution") not in {"local", "dataproc"}:
         raise ValueError("execution must be local or dataproc")
+    if set(settings["stages"]) not in (set(STAGES), {*STAGES, "serving"}):
+        raise ValueError("requires Silver, analytics and ML, with optional serving")
+    if "serving" in settings["stages"] and settings["execution"] != "local":
+        raise ValueError("serving integration currently requires local execution")
     if settings["execution"] == "dataproc":
         if not args.input.startswith("gs://") or not args.output.startswith("gs://"):
             raise ValueError("Dataproc input manifest and output must be GCS URIs")
@@ -127,8 +131,6 @@ def load_settings(args):
         raw_files = source.get("output_checksums") or [source["source"]]
         if any(not ref["uri"].startswith("gs://") for ref in raw_files):
             raise ValueError("Dataproc raw sources must resolve to GCS URIs")
-    if set(settings["stages"]) != set(STAGES):
-        raise ValueError("this runner requires exactly Silver, analytics and ML")
     if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", args.code_sha):
         raise ValueError("--code-sha must be a full Git SHA")
     for key in ("stage_timeout_seconds", "validator_timeout_seconds"):
@@ -418,6 +420,7 @@ def stage_command(name, stage, inputs, upstream, args, settings):
 def run_pipeline(args):
     started = time.monotonic()
     settings = load_settings(args)
+    stage_names = (*STAGES, "serving") if "serving" in settings["stages"] else STAGES
     source_ref = checked_reference(args.input)
     source = read_json(args.input)
     if source.get("status") != "completed":
@@ -459,7 +462,7 @@ def run_pipeline(args):
         "logs": logs.as_posix(),
         "stages": {
             name: {"status": "blocked", "exit_code": None, "accepted_manifest": None}
-            for name in STAGES
+            for name in stage_names
         },
         "cleanup": {"status": "not_needed"},
         "created_at": datetime.now(timezone.utc).isoformat(),
@@ -469,9 +472,12 @@ def run_pipeline(args):
     cluster_state = {"attempted": False, "ready": False}
     active = None
     silver_manifest = silver_ref = None
+    ml_manifest = ml_ref = None
     try:
-        for name in STAGES:
+        for name in stage_names:
             if name != STAGES[0] and silver_ref is None:
+                continue
+            if name == "serving" and ml_ref is None:
                 continue
             active = summary["stages"][name]
             active["status"] = "running"
@@ -479,17 +485,20 @@ def run_pipeline(args):
             stage = settings["stages"][name]
             active["definition"] = stage
             upstream = source_ref if name == STAGES[0] else silver_ref
+            if name == "serving":
+                upstream = ml_ref
             try:
-                reused = previous and previous["stages"][name].get("accepted_manifest")
+                prior_stage = previous["stages"].get(name, {}) if previous else {}
+                reused = prior_stage.get("accepted_manifest")
                 if reused:
-                    if previous["stages"][name]["status"] not in {
+                    if prior_stage["status"] not in {
                         "completed",
                         "reused",
                     }:
                         raise ValueError(
                             f"{name}: only accepted completed stages can be reused"
                         )
-                    if previous["stages"][name].get("definition") != stage:
+                    if prior_stage.get("definition") != stage:
                         raise ValueError(
                             f"{name}: stage command/config definition changed"
                         )
@@ -528,6 +537,10 @@ def run_pipeline(args):
                         if name == STAGES[0]
                         else [silver_manifest["output_uri"] + "/silver"]
                     )
+                    if name == "serving":
+                        # The owner resolves versioned top-K/fallback from this
+                        # exact accepted ML receipt, without training again.
+                        inputs = [ml_manifest["output_uri"]]
                     command = stage_command(
                         name, stage, inputs, upstream, args, settings
                     )
@@ -572,6 +585,8 @@ def run_pipeline(args):
                 )
                 if name == STAGES[0]:
                     silver_ref, silver_manifest = ref, manifest
+                elif name == "ml":
+                    ml_ref, ml_manifest = ref, manifest
             except Exception as exc:
                 # A stage I/O/validator failure must not suppress its sibling.
                 active.update(status="failed", error=str(exc))

@@ -8,6 +8,13 @@ Repo cung cấp runtime Python/Java/Spark chung, setup Google Cloud CLI, quy ư�
 
 Danh mục: [tài liệu chung](docs/README.md) · [tài liệu Person 1](docs/person1/README.md).
 
+**Scope cập nhật 13/11/2026 theo xác nhận của người dùng về yêu cầu giảng viên:**
+ưu tiên chạy pipeline bằng module thật trên sample local và lưu bằng chứng
+output/validation/retry. Khi triển khai cloud, sample đủ chứng minh hoạt động
+là phạm vi cần dùng; không bắt buộc upload/xử lý 100% CSV trên cloud. Cloud
+resources không chặn tích hợp local; ~1M/full-source không là gate cho demo sample.
+Xem quyết định SCOPE-001 trong [decision log](docs/decision_log.md).
+
 Phạm vi hiện tại gồm **môi trường chung, Phase 0–1 và Phase 2 local**: profiler, contract/fixture, immutable uploader được unit test, Spark Silver/quarantine, ETL/ML samples và package/config rehearsal. [Phase 2 results](docs/person1/ingestion/phase2_results.md) ghi counts, đường dẫn output và giới hạn; [runbook](docs/person1/ingestion/runbook.md#phase-2--bronze-silver-và-samples-local) có lệnh tái lập/đọc sample. Contract chờ M2/M3 review; GCS/Dataproc thật và full-source chưa chạy. Các service Compose cùng dùng một runtime image.
 
 **Phase 3 local** bổ sung [runner](scripts/run_pipeline.py), retry/reuse qua
