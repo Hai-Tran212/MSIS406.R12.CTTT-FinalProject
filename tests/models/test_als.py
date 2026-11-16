@@ -236,6 +236,11 @@ def test_complete_comparison_and_failure_receipts(
     )
     manifest = run_als.run_stage(spark, args)
     run_als.validate_als_manifest(manifest)
+    assert manifest["scoring"]["strategy"] == "blockwise_exact"
+    damaged_scoring = deepcopy(manifest)
+    damaged_scoring["scoring"]["max_block_pairs"] += 1
+    with pytest.raises(ValueError, match="scoring blocks"):
+        run_als.validate_als_manifest(damaged_scoring)
     reports = read_json(manifest["metrics"]["uri"])
     expected_popularity = json.loads(
         Path("tests/fixtures/popularity_expected.json").read_text()

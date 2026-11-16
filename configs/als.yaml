@@ -23,3 +23,8 @@ parameters:
 limits:
   max_train_interactions: 100000
   max_scoring_pairs: 1000000
+# Total work remains capped above; each score table is bounded independently.
+scoring:
+  strategy: blockwise_exact
+  user_block_size: 128
+  item_block_size: 256

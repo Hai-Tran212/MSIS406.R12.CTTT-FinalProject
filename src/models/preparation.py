@@ -85,13 +85,15 @@ def in_window(events, window):
 
 
 @contextmanager
-def prepare_development(events, protocol, contract):
+def prepare_development(events, protocol, contract, *, require_evaluation_users=True):
     """Keep only train knowledge while preparing future labels.
 
     The caller owns the input boundary: the CLI selects development files before
     reading them. Direct DataFrame tests may also contain synthetic final events;
     these are excluded from development artifacts and split diagnostics. The
     input counter still describes every row supplied by the caller.
+    Readiness inspection may explicitly allow empty evaluation users to report
+    why an input is blocked. Training stages retain the default hard failure.
     """
     cached = []
 
@@ -191,7 +193,7 @@ def prepare_development(events, protocol, contract):
             .agg(F.sort_array(F.collect_set("item_idx")).alias("relevant"))
         )
         evaluation_count = labels.count()
-        if not evaluation_count:
+        if not evaluation_count and require_evaluation_users:
             raise ValueError(
                 "development has no eligible evaluation users; "
                 f"cold_user_pairs={summary['cold_user_pairs']}, "

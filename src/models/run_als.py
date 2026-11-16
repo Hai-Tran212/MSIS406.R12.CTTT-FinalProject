@@ -12,6 +12,7 @@ predict both models -> shared evaluator -> read-back -> publish manifest last.
 """
 
 import argparse
+from contextlib import ExitStack
 from datetime import datetime, timezone
 import math
 import re
@@ -34,6 +35,7 @@ from models.popularity import fit_popularity, load_popularity_config
 from models.preparation import OUTPUT_SCHEMAS
 from models.artifacts import artifact_path, check_execution
 from models.protocol import load_protocol
+from models.scoring import recommend_als_blockwise
 from models.ranking import PREDICTION_SCHEMA, USER_METRIC_SCHEMA, evaluate_ranking
 
 
@@ -126,6 +128,27 @@ def validate_als_manifest(manifest):
         or counts["train_interactions"] > config["limits"]["max_train_interactions"]
     ):
         raise ValueError("ALS counts differ from the bounded preparation experiment")
+    if "scoring" in config:
+        scoring = manifest.get("scoring", {})
+        block_users = config["scoring"]["user_block_size"]
+        block_items = config["scoring"]["item_block_size"]
+        expected_blocks = (
+            (counts["requested_users"] + block_users - 1) // block_users
+        ) * ((counts["candidate_items"] + block_items - 1) // block_items)
+        if (
+            any(scoring.get(key) != value for key, value in config["scoring"].items())
+            or type(scoring.get("blocks_scored")) is not int
+            or scoring["blocks_scored"] != expected_blocks
+            or type(scoring.get("max_block_pairs")) is not int
+            or scoring["max_block_pairs"]
+            != min(block_users, counts["requested_users"])
+            * min(block_items, counts["candidate_items"])
+            or scoring.get("checkpoint_storage") != "executor_local_disk"
+            or type(scoring.get("retained_topk_rows")) is not int
+            or scoring["retained_topk_rows"]
+            != counts["requested_users"] * min(protocol["k"], counts["candidate_items"])
+        ):
+            raise ValueError("ALS scoring blocks differ from the declared workload")
     root = artifact_path(manifest["output_uri"])
     if artifact_path(manifest["metrics"]["uri"]) != root / "metrics.json":
         raise ValueError("metrics must belong to the ALS attempt")
@@ -217,6 +240,7 @@ def run_stage(spark, args):
     upstream = file_reference(artifact_path(args.input_manifest).as_posix())
     source = preparation_input(args.input_manifest, input_root, protocol_ref)
     cached = []
+    resources = ExitStack()
 
     def cache(frame):
         cached.append(frame.persist())
@@ -235,13 +259,28 @@ def run_stage(spark, args):
         model.write().save(model_root.as_posix())  # No overwrite, even on retries.
         restored = ALSModel.load(model_root.as_posix())
         validate_model_readback(model, restored, users, catalog)
-        als_predictions, diagnostics = recommend_als(
-            restored,
-            users,
-            catalog,
-            protocol["k"],
-            config["limits"]["max_scoring_pairs"],
-        )
+        scoring = None
+        if "scoring" in config:
+            als_predictions, diagnostics, scoring = resources.enter_context(
+                recommend_als_blockwise(
+                    restored,
+                    users,
+                    catalog,
+                    protocol["k"],
+                    config["limits"]["max_scoring_pairs"],
+                    user_block_size=config["scoring"]["user_block_size"],
+                    item_block_size=config["scoring"]["item_block_size"],
+                )
+            )
+        else:
+            # Historical configs/receipts retain the bounded Cartesian path.
+            als_predictions, diagnostics = recommend_als(
+                restored,
+                users,
+                catalog,
+                protocol["k"],
+                config["limits"]["max_scoring_pairs"],
+            )
         _, popularity_predictions = fit_popularity(train, catalog, users, protocol["k"])
         frames, reports = {}, {}
         for name, predictions in (
@@ -309,12 +348,15 @@ def run_stage(spark, args):
             "created_at": datetime.now(timezone.utc).isoformat(),
             "duration_seconds": time.monotonic() - started,
         }
+        if scoring is not None:
+            manifest["scoring"] = scoring
         validate_als_manifest(manifest)
         write_json((root / "manifest.json").as_posix(), manifest)
         return manifest
     finally:
         for frame in reversed(cached):
             frame.unpersist()
+        resources.close()
 
 
 def main(argv=None):

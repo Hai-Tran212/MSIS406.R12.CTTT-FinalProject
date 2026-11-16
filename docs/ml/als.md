@@ -35,17 +35,24 @@ lưu, code kiểm tra UID/rank, factor keys và exact factor multiset equality.
 Tests chỉ yêu cầu persistence giữ giá trị, không khóa exact scores của refits.
 
 Predictions dùng shared schema `user_idx int, recommendations
-array<struct<item_idx:int,score:double>>`. Bản local chấm điểm **toàn bộ** frozen
+array<struct<item_idx:int,score:double>>`. Scorer chấm điểm **toàn bộ** frozen
 candidate catalog rồi chọn `score DESC, raw product_id ASC`. Điều này xử lý
 được ties ngay tại K boundary; sắp lại một list đã truncate không đủ. Seen
 items vẫn được giữ theo repeat-purchase protocol.
 
-Hai giới hạn mặc định được kiểm tra trước workload tương ứng:
+Config hiện chọn [blockwise exact scorer](block_scoring.md): mỗi score table
+tối đa 128 users × 256 items = 32.768 pairs. Spark tính scores như exact
+Cartesian reference; partial top-K được gộp với cùng ordering. Reference vẫn
+giữ trong `als.recommend_als` để kiểm chứng trên fixture nhỏ. Context quản lý
+disk checkpoint của top-K; dynamic allocation phải tắt cho execution mode này.
+
+Hai giới hạn tổng workload vẫn được kiểm tra trước workload tương ứng:
 
 - Tối đa **100.000 train interactions**; CLI kiểm tra preparation metadata trước
   khi đi xác minh byte identities upstream.
-- Tối đa **1.000.000 requested users × candidates** trước khi tạo cross join.
-  Đây là exact scorer cho fixture/bounded local sample, chưa phải scale strategy.
+- Tối đa **1.000.000 requested users × candidates** trước khi tạo scoring pairs.
+  Chia block kiểm soát kích thước trung gian; không giảm tổng chi phí U×I hoặc
+  chứng minh sẵn sàng cho pilot/full-data. Chưa tăng caps.
 
 Candidate thiếu factor làm stage fail, không silently thu hẹp catalog. Cold
 requested users được đếm riêng và không có prediction row; evaluator vẫn giữ
@@ -84,6 +91,10 @@ workload counts và checksums. Model checksums bao gồm JSON metadata và facto
 hidden CRC files là bookkeeping, không nằm trong model identity. Khi failure,
 attempt có thể còn partial artifacts nhưng không publish completed manifest.
 
+Config có `scoring` yêu cầu receipt ghi strategy, block sizes, số blocks,
+max block pairs và retained top-K rows; validator đối chiếu với workload.
+Historical configs không có `scoring` giữ Cartesian path/receipt cũ.
+
 `validate_als_manifest` kiểm tra metadata/counts/bytes, không tự fit/evaluate lại.
 Nó theo preparation provenance và chỉ recheck selected development data; không
 hash raw CSV/final partitions. Giữ các parent artifacts/configs khi handoff.
@@ -92,7 +103,7 @@ Source chưa commit chưa được HEAD đại diện; commit trước handoff c
 ## Kiểm chứng và giới hạn
 
 ```powershell
-docker compose run --rm -T dev pytest -q -p no:cacheprovider tests/models/test_als.py
+docker compose run --rm -T dev pytest -q -p no:cacheprovider tests/models/test_als.py tests/models/test_block_scoring.py
 powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/verify.ps1 -Scope ml
 ```
 

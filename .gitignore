@@ -2,6 +2,7 @@
 # Personal planning documents are local only
 /.personal/
 /.worktrees/
+/new 3mems/
 /End_to_End_Project_Plan.md
 /Feedback_Use_With_Plan.md
 /MEMBER_1_PLATFORM_DATA.md

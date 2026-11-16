@@ -20,13 +20,12 @@ from pyspark.sql import Window, functions as F
 from common.config import load_yaml
 
 from models.preparation import OUTPUT_SCHEMAS
+from models.scoring import validate_block_config, validate_scoring_request
 from models.ranking import (
     check_rows,
     check_schema,
     check_unique,
-    effective_k,
     validate_catalog,
-    validate_users,
 )
 
 
@@ -72,6 +71,8 @@ def validate_als_config(config):
         type(value) is not int or value < 1 for value in limits.values()
     ):
         raise ValueError("ALS local limits must be positive integers")
+    if "scoring" in config:
+        validate_block_config(config["scoring"])
 
 
 def load_als_config(path):
@@ -171,25 +172,9 @@ def recommend_als(model, users, catalog, k, max_scoring_pairs):
     Score the whole permitted catalog before limiting K: sorting an already
     truncated ALS recommendation list cannot resolve ties across its boundary.
     """
-    if model.getColdStartStrategy() != "nan":
-        raise ValueError("ALS scoring requires the declared nan cold-start policy")
-    candidates, requested = validate_catalog(catalog), validate_users(users)
-    k_effective = effective_k(k, candidates)
-    if type(max_scoring_pairs) is not int or max_scoring_pairs < 1:
-        raise ValueError("max_scoring_pairs must be a positive integer")
-    if requested * candidates > max_scoring_pairs:
-        raise ValueError("ALS scoring pairs exceed the local limit before cross join")
-    model_users = model.userFactors.select(F.col("id").alias("user_idx"))
-    model_items = model.itemFactors.select(F.col("id").alias("item_idx"))
-    expected_items = catalog.select("item_idx")
-    if (
-        model_items.exceptAll(expected_items)
-        .unionByName(expected_items.exceptAll(model_items))
-        .limit(1)
-        .count()
-    ):
-        raise ValueError("ALS model items differ from the frozen catalog")
-    cold_users = users.join(model_users, "user_idx", "left_anti").count()
+    k_effective, model_users, diagnostics = validate_scoring_request(
+        model, users, catalog, k, max_scoring_pairs
+    )
     # Keep scoring inputs independent of model factors. Feeding their lineage
     # back into ALSModel.transform causes ambiguous self-joins after model load.
     pairs = users.crossJoin(catalog)
@@ -234,11 +219,7 @@ def recommend_als(model, users, catalog, k, max_scoring_pairs):
             ),
         ).alias("recommendations"),
     )
-    return predictions, {
-        "requested_users": requested,
-        "cold_generation_users": cold_users,
-        "scored_pairs": requested * candidates,
-    }
+    return predictions, diagnostics
 
 
 def validate_model_readback(original, restored, users, catalog):

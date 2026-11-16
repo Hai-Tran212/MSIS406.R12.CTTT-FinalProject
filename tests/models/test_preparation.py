@@ -112,6 +112,21 @@ def test_no_eligible_development_users_is_explicit(events, context):
             )
 
 
+def test_readiness_reports_empty_evaluation_without_enabling_training(events, context):
+    train_only = events.filter(
+        F.col("event_time") < F.to_timestamp(F.lit("2019-11-01T00:00:00Z"))
+    )
+    with prepare_development(train_only, *context, require_evaluation_users=False) as (
+        frames,
+        counts,
+    ):
+        assert counts["train_interactions"] == 6
+        assert counts["train_users"] == 3
+        assert counts["evaluation_users"] == counts["raw_label_users"] == 0
+        assert counts["development_holdout_events"] == counts["purchase_events"] == 0
+        assert frames["development_labels"].count() == 0
+
+
 def args_for(upstream, output):
     silver, manifest = upstream
     return SimpleNamespace(

@@ -102,3 +102,7 @@ trong pipeline development synthetic. [ALS local](als.md) cũng tiêu thụ cùn
 [Raw-ID export](serving_export.md) đã có trên fixture; final-test labels thật,
 cloud execution, real-data scale benchmark và consumer acceptance vẫn chưa có.
 [Local readiness](local_readiness.md) ghi lần tái lập từ clone sạch và benchmark synthetic có giới hạn.
+
+[Readiness Silver thật 20k](silver_readiness.md) kiểm tra schema, populations,
+mappings và workload trước training. Sample nhận ngày 2026-11-16 có 0 eligible
+evaluation users; đây là diagnostics, không phải real-data baseline đã accepted.
