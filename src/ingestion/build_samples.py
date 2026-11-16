@@ -1,4 +1,4 @@
-"""Build a bounded raw ETL smoke sample or a history-preserving Silver ML sample."""
+"""Build raw ETL/development cohorts or a history-preserving Silver ML sample."""
 
 import argparse
 from collections import Counter
@@ -6,6 +6,7 @@ import csv
 from datetime import datetime, timezone
 from itertools import islice
 from pathlib import Path
+import re
 import sys
 import time
 
@@ -180,6 +181,120 @@ def build_ml(spark, args, settings, output):
         selected.unpersist()
 
 
+def cohort_records(paths, start, end):
+    """Stream every source record; only time/user keys determine cohort membership."""
+    for path in paths:
+        with Path(path).open(encoding="utf-8-sig", newline="") as source:
+            reader = csv.reader(source, strict=True)
+            if next(reader, None) != RAW_COLUMNS:
+                raise ValueError(f"unexpected header: {path}")
+            for number, row in enumerate(reader, 1):
+                if len(row) != len(RAW_COLUMNS):
+                    raise ValueError(f"{path}: record {number} must have nine fields")
+                # Unknown selection keys cannot be dropped while promising history.
+                event_time = datetime.strptime(row[0], "%Y-%m-%d %H:%M:%S UTC")
+                if not start <= event_time < end:
+                    continue
+                if not re.fullmatch(r"\s*[+-]?[0-9]+\s*", row[7]):
+                    raise ValueError(f"{path}: record {number} has invalid user_id")
+                user_id = int(row[7])
+                if not 0 < user_id <= 9223372036854775807:
+                    raise ValueError(f"{path}: record {number} has invalid user_id")
+                yield row, event_time.replace(tzinfo=timezone.utc), user_id
+
+
+def build_cohort(spark, args, settings, output):
+    if any("://" in str(path) for path in [*args.input, output]):
+        raise ValueError("development cohort requires local CSV inputs and output")
+    if not spark.sparkContext.master.startswith("local"):
+        raise ValueError("development cohort requires local Spark")
+    if spark.conf.get("spark.sql.session.timeZone") != "UTC":
+        raise ValueError("development cohort requires Spark timezone UTC")
+    policy = settings["cohort"]
+    start = datetime.strptime(policy["study_start"], "%Y-%m-%d")
+    end = datetime.strptime(policy["study_end_exclusive"], "%Y-%m-%d")
+    sources = []
+    for path in map(Path, args.input):
+        stat = path.stat()
+        sources.append(
+            {
+                "uri": path.as_posix(),
+                "bytes": stat.st_size,
+                "mtime_ns": stat.st_mtime_ns,
+                "checksum_scope": "source_not_hashed_size_mtime_checked",
+            }
+        )
+
+    def read_sources(paths):
+        tasks = spark.sparkContext.parallelize(paths, len(paths))
+        return spark.createDataFrame(
+            tasks.mapPartitions(lambda part: cohort_records(part, start, end)),
+            "raw_fields array<string>, event_time timestamp, user_id long",
+        )
+
+    # Persist only selected users, never the complete multi-GB input DataFrame.
+    selected = select_user_history(read_sources(args.input), policy).persist()
+    try:
+        count = selected.count()
+        if not count:
+            raise ValueError("development cohort is empty; choose buckets explicitly")
+        for ref in sources:
+            after = Path(ref["uri"]).stat()
+            if (after.st_size, after.st_mtime_ns) != (ref["bytes"], ref["mtime_ns"]):
+                raise ValueError(f"source changed during sampling: {ref['uri']}")
+        raw = selected.select(
+            *[
+                F.col("raw_fields")[index].alias(name)
+                for index, name in enumerate(RAW_COLUMNS)
+            ]
+        )
+        raw.write.mode("errorifexists").options(
+            header=True,
+            quote='"',
+            escape='"',
+            ignoreLeadingWhiteSpace=False,
+            ignoreTrailingWhiteSpace=False,
+        ).csv(output + "/raw")
+        files = sorted(path.as_posix() for path in Path(output, "raw").glob("*.csv"))
+        read_back = read_sources(files)
+        if (
+            read_back.count() != count
+            or selected.select("raw_fields")
+            .exceptAll(read_back.select("raw_fields"))
+            .limit(1)
+            .count()
+        ):
+            raise ValueError("development cohort CSV read-back mismatch")
+        return {
+            "selection": {
+                **policy,
+                "hash": "pmod(xxhash64(canonical_BIGINT_user_as_string), modulo)",
+            },
+            "scope": "all_selected_user_events_in_window_within_supplied_sources",
+            "source_scan": "all_logical_records_of_supplied_files; no_prefix_limit",
+            "input_sources": sources,
+            "sampler": file_reference(Path(__file__).as_posix()),
+            "shared_config": file_reference(settings["shared_config"]),
+            "output_checksums": [file_reference(path) for path in files],
+            "counts": {
+                "sample_events": count,
+                "sample_users": selected.select("user_id").distinct().count(),
+            },
+            "coverage": {
+                "dates_utc": {
+                    row.event_date.isoformat(): row["count"]
+                    for row in selected.groupBy(
+                        F.to_date("event_time").alias("event_date")
+                    )
+                    .count()
+                    .collect()
+                },
+            },
+        }
+    finally:
+        selected.unpersist()
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", nargs="+", required=True)
@@ -187,7 +302,7 @@ def main(argv=None):
     parser.add_argument("--config", required=True, type=Path)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--attempt-id", required=True)
-    parser.add_argument("--mode", choices=["etl", "ml"], required=True)
+    parser.add_argument("--mode", choices=["etl", "ml", "cohort"], required=True)
     parser.add_argument("--source-manifest")
     args = parser.parse_args(argv)
     spark = None
@@ -196,7 +311,11 @@ def main(argv=None):
         if len(set(args.input)) != len(args.input):
             raise ValueError("inputs must be distinct")
         settings = yaml.safe_load(args.config.read_text(encoding="utf-8"))
-        stage = "etl_sample" if args.mode == "etl" else "ml_sample"
+        stage = {
+            "etl": "etl_sample",
+            "ml": "ml_sample",
+            "cohort": "development_cohort",
+        }[args.mode]
         output = attempt_path(args.output, args.run_id, stage, args.attempt_id)
         reserve_attempt(output)
         if args.mode == "etl":
@@ -204,7 +323,11 @@ def main(argv=None):
         else:
             spark = create_stage_spark("history-preserving-sample")
             spark.sparkContext.setLogLevel("WARN")
-            result = build_ml(spark, args, settings, output)
+            result = (
+                build_cohort(spark, args, settings, output)
+                if args.mode == "cohort"
+                else build_ml(spark, args, settings, output)
+            )
         result.update(
             sample_version=1,
             status="completed",

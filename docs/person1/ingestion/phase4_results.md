@@ -116,3 +116,69 @@ Cloud/IAM/billing và scale lớn không chặn local work ở scope hiện hàn
 AI hỗ trợ code/tests và evidence/tài liệu. Các pass/counts phía trên đến từ
 lệnh đã thực thi; giới hạn marker consumers và trạng thái code lúc kiểm chứng
 được ghi riêng.
+
+## Kiểm chứng cohort trên CSV thật — 16/11/2026
+
+Đã chạy `ingestion.build_samples --mode cohort` với `configs/cohort.yaml` trên
+hai source gốc `data/raw/2019-Oct.csv` và `data/raw/2019-Nov.csv`, tổng
+**14.675.375.250 bytes**. Quét toàn file local để lấy đủ history của users đã
+chọn trong **[2019-10-01, 2019-11-15) UTC**; không chọn theo purchase labels.
+Policy cố định: `pmod(xxhash64(canonical_BIGINT_user_as_string), 100000) = 0`.
+Không đổi buckets, windows hoặc guards sau khi xem kết quả.
+
+| Kiểm tra | Kết quả thật |
+|---|---:|
+| Cohort raw events / users | 454 / 46 |
+| Ngày có events / khoảng ngày | 41 / 01/10–14/11/2019 |
+| Raw / Silver / duplicates / quarantine | 454 / 454 / 0 / 0 |
+| Train / holdout events | 372 / 82 |
+| Train users / items / interactions | 32 / 229 / 236 |
+| Holdout purchases / distinct purchase pairs | 4 / 2 |
+| Raw label users / excluded label users / eligible evaluation users | 2 / 1 / **1** |
+| Eligible purchase pairs | 1 |
+| Train-interaction guard | 236 <= 100.000 — đạt |
+| Scoring toàn train users × train items | 7.328 <= 1.000.000 — đạt |
+| Serving toàn train users theo cap M3 hiện tại | 32 > 20 — chưa đạt |
+
+CSV cohort đã qua kiểm tra count và multiset raw fields sau khi ghi/đọc lại.
+Silver CLI đã kiểm tra schema/nulls, counts, fingerprint uniqueness, UTC date
+partitions và reconciliation; `common.manifest` pass metadata/checksums.
+Sau đó chạy **CLI thật `models.prepare_training_data`** từ snapshot M2 bất biến
+commit `6edb4b6d760707b96fc5dfd623f8458ffe0d7470`, đặt riêng trong ignored
+`artifacts/cohort-real-20261116/m2-owner/`, với `PYTHONPATH` trỏ snapshot này
+trước `/workspace/src`. Preparation pass schema/values/read-back/checksums của
+cả 5 tables và publish completed manifest. Không sửa source/config M2 hay merge
+nhánh M2 vào M1.
+
+**ML-ready trong phạm vi này**: Silver được M2 chấp nhận, có positive train
+interactions và ít nhất một user đã biết trong train có purchase label hợp lệ
+trong holdout, đồng thời workload nằm dưới guards hiện tại. Sample cũ có 0
+evaluation users và 11.892.316 scoring pairs; cohort mới đạt hai điểm này với
+history trải rộng hơn. Chỉ **1 evaluation user** đủ chứng minh đường chuẩn bị
+dữ liệu hoạt động, chưa đủ đánh giá chất lượng hay tính đại diện. Chưa train
+ALS/popularity, tính metric, export, chạy analytics/serving hoặc cloud.
+
+Protocol M2 vẫn `pending_consumer_review`. Generation hiện là all-train users;
+cap serving 20 và K M2=10/M3=3 vẫn cần owners thống nhất. Không thu nhỏ evaluation
+population để né cap serving và không đánh dấu Phase 4 end-to-end completed.
+
+Evidence mới: [cohort-real-validation.json](../evidence/cohort-real-validation.json).
+Các manifests/output local:
+
+- Selection: `data/samples/run_id=dev-cohort-real-20261116/stage=development_cohort/attempt_id=01/manifest.json`.
+- Silver: `artifacts/cohort-real-20261116/runs/run_id=cohort-real-20261116/stage=bronze_to_silver/attempt_id=01/manifest.json`.
+- Preparation: `artifacts/cohort-real-20261116/runs/run_id=cohort-real-20261116/stage=ml_preparation/attempt_id=01/manifest.json`.
+- M1 source package: `artifacts/cohort-real-20261116/package/project.zip`.
+
+M1 base commit là `37a08ae`; sampler/config chưa commit nên exact sampler và
+package SHA-256 trong evidence mới xác định bytes đã chạy. M2 preparation dùng
+code từ commit trên, không phải inspection script chưa được bàn giao trong
+readiness JSON cũ. Source gốc giữ nguyên và kiểm tra size/mtime, chưa hash toàn
+source; CSV cohort, Silver/ML Parquet và manifests có checksum.
+
+Sampler đọc cả source November và parse timestamp ngoài window để loại khỏi
+cohort; không được diễn giải là chưa đọc byte nào thuộc final-test source.
+Không dùng final-test purchase labels để chọn user; Silver chỉ có development
+events, và M2 preparation chỉ đọc development partitions (`final_test_data_read=false`
+trong receipt của riêng stage M2). Lượt quét nguồn mất khoảng 33 phút; không
+train trên toàn CSV hay đưa dữ liệu lên cloud.

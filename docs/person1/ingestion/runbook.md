@@ -559,3 +559,55 @@ M1 đã có data/runtime/runner và local retry. Để chạy toàn bộ đườ
 
 Chưa có các input này thì chỉ đóng phần M1 đã kiểm chứng. Cloud project/IAM/
 billing/Dataproc không là blocker cho các bước local ở mục này.
+
+### Development cohort từ raw CSV — opt-in
+
+`--mode cohort` dùng [config riêng](../../../configs/cohort.yaml), giữ nguyên
+config/behavior của các mode `etl` và `ml`. Đây là đường tạo raw input nhỏ cho
+Silver, không phải ML preparation hoặc readiness/training của M2.
+
+```powershell
+docker compose run --rm -T dev python -m ingestion.build_samples --mode cohort --input data/raw/2019-Oct.csv data/raw/2019-Nov.csv --output data/samples --config configs/cohort.yaml --run-id dev-cohort --attempt-id 01
+```
+
+**Chỉ chạy command trên khi chủ động tạo cohort thật:** nó đọc hết các CSV được
+chỉ định, không lấy prefix và không dừng ở một số rows nhất định. Lượt CSV thật
+ngày 16/11/2026 đã hoàn tất; xem [kết quả](phase4_results.md#kiểm-chứng-cohort-trên-csv-thật--16112026)
+và [evidence](../evidence/cohort-real-validation.json). Quét nguồn mất khoảng
+33 phút trên local[2]; các bước Silver/ML sau đó chỉ đọc cohort nhỏ.
+
+Mode này lọc **[study_start, study_end_exclusive) UTC**, canonicalize positive
+BIGINT user ID để dùng cùng `xxhash64`/`pmod` như ML sampling hiện có, rồi giữ
+mọi event của users đã chọn trong window. Nó không xem event type/purchase label
+để chọn user và không cắt history theo row limit. Parser CSV chuẩn giữ quoted
+comma/newline; selection key không xác định được làm stage fail, không bị bỏ
+qua âm thầm. Các data rules còn lại tiếp tục do Silver xử lý.
+
+Output ở `run_id=dev-cohort/stage=development_cohort/attempt_id=01/`: `raw/*.csv`
+giữ đúng 9 raw fields, cùng completed selection `manifest.json`. Manifest ghi
+sampling policy, source size/mtime/checksum scope, sampler/config identity,
+selected counts/dates và SHA-256 các CSV output. Chỉ cache cohort đã chọn;
+source gốc không bị sửa và không hash lại toàn file. History chỉ được cam kết
+trong **các source đã cung cấp**, không tự suy ra đó là toàn dataset.
+
+Lấy exact CSV URIs từ `output_checksums` để truyền cho
+`processing.bronze_to_silver`, cùng selection manifest qua `--input-manifest`;
+không đưa raw cohort trực tiếp cho ML stage đang yêu cầu typed Silver.
+Bucket ratio trong config là điểm khởi đầu, chưa bảo đảm eligible users/scoring
+workload. Sau Silver vẫn cần kiểm tra bằng protocol/code M2. Lượt đã chạy đạt
+eligibility và train/scoring guards, nhưng chỉ có 1 evaluation user; đó là bằng
+chứng kỹ thuật, chưa đủ kết luận chất lượng dự đoán hoặc Phase 4 end-to-end.
+
+Với output thật đã có, lệnh Silver đã chạy là:
+
+```powershell
+$selectionPath = 'data/samples/run_id=dev-cohort-real-20261116/stage=development_cohort/attempt_id=01/manifest.json'
+$selection = Get-Content -LiteralPath $selectionPath -Raw | ConvertFrom-Json
+$csvInputs = @($selection.output_checksums | ForEach-Object { $_.uri })
+docker compose run --rm -T dev python -m processing.bronze_to_silver --input @csvInputs --input-manifest $selectionPath --output artifacts/cohort-real-20261116/runs --config configs/data_contract.yaml --run-id cohort-real-20261116 --attempt-id 01 --code-sha 37a08aef038756eca3503591d2e6717f496909e1 --python-package artifacts/cohort-real-20261116/package/project.zip
+```
+
+Đây là command lưu lại lượt đã chạy, không ghi đè attempt khi chạy lại. Package
+ở path trên được tạo bằng `scripts/build_job_package.py`; checksum trong evidence
+xác định working tree có sampler chưa commit. Dùng run/attempt/output mới cho
+lượt tiếp theo.
