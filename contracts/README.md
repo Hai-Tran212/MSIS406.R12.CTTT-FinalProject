@@ -75,6 +75,13 @@ giữ CLI chi tiết và giới hạn rehearsal.
 
 ## 5. Ownership và acceptance
 
+Trong local mode, runner có optional stage `serving` sau ML. `--input` là ML
+output root, `--input-manifest` là exact accepted `ml` receipt; owner dùng receipt
+đó để resolve top-K/popularity cùng version. Stage dùng shared metadata/namespace
+và owner validator như các stage còn lại. Khi serving fail, run fail nhưng ML
+hợp lệ giữ nguyên; retry attempt mới với summary cũ chỉ chạy lại serving. Contract
+và validator nghiệp vụ serving vẫn do M3 cung cấp, M1 không thay bằng marker tests.
+
 | Ranh giới | Producer | Consumer / người xác nhận | Fixture chính |
 |---|---|---|---|
 | Bronze → Silver | M1 | M1; M2/M3 review field cần dùng | `bronze_fixture` |

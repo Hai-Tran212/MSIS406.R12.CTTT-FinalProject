@@ -14,6 +14,7 @@ Chọn nhóm tài liệu theo việc đang làm:
 | Quyết định và cloud | [Decision log](decision_log.md), [access matrix](access_matrix.md), [milestones](milestones.yaml) |
 | Công việc M1 | **[Person 1 — setup, ingestion, evidence](person1/README.md)**; [dependencies/editor](person1/setup/dependencies.md) |
 | Công việc M2 | [M02 — ML protocol/fixture](ml/protocol.md), [Spark preparation](ml/preparation.md), [popularity/evaluator](ml/popularity.md), [ALS local](ml/als.md), [blockwise exact scorer](ml/block_scoring.md), [M2 → M3 export](ml/serving_export.md), [runner integration](ml/runner_integration.md) |
+| M2 H01 local | [Code/config, protocol, resource guards và commands comparison không phụ thuộc serving](ml/h01_local_handoff.md) |
 | Analytics/serving M3 | [Contract](../configs/analytics.yaml), [RFM/funnel local](../src/analytics/rfm.py), [serving store local](../src/serving/store.py); real-data/cloud/consumer acceptance còn pending. [M2 review cũ](ml/m3_analytics_review.md) cần đối chiếu code hiện tại |
 | M2 verification | [GCS/Dataproc route và điểm chờ upstream](ml/remote_io.md), [clean clone, reproducibility và bounded synthetic benchmark](ml/local_readiness.md), [consumer M2 → M3 local](ml/serving_consumer.md); live cloud pending |
 | Xác nhận setup chung | [M1](setup_verification/member_1.md), [M2](setup_verification/member_2.md), [M3](setup_verification/member_3.md) |
