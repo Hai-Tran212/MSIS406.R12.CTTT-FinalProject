@@ -69,6 +69,28 @@ def test_limits_reported_without_raising_or_training(spark, upstream, tmp_path):
     assert not report["ready_for_current_als"] and not report["model_trained"]
 
 
+def test_eval_only_readiness_uses_full_frozen_population(spark, upstream, tmp_path):
+    args = arguments(upstream, tmp_path)
+    settings = yaml.safe_load(Path("configs/als_eval_only.yaml").read_text())
+    settings["limits"]["max_scoring_pairs"] = 6  # Legacy 3x3 would fail.
+    config_path = tmp_path / "eval-only.yaml"
+    config_path.write_text(yaml.safe_dump(settings))
+    args.als_config = str(config_path)
+    report = readiness.assess(spark, args, readiness.inspect_inputs(args))
+    assert report["generation_scope"] == "evaluation_users"
+    assert report["generation_users"] == report["counts"]["evaluation_users"] == 2
+    assert report["counts"]["train_users"] == 3
+    assert report["scoring_pairs"] == 6 and report["all_train_scoring_pairs"] == 9
+    assert report["ready_for_current_als"]
+    assert not report["ready_for_current_local_pipeline"]
+    assert report["coverage_user_scope"] == "evaluation_users"
+    settings["limits"]["max_scoring_pairs"] = 5
+    config_path.write_text(yaml.safe_dump(settings))
+    blocked = readiness.assess(spark, args, readiness.inspect_inputs(args))
+    assert not blocked["checks"]["als_scoring_limit"]
+    assert not blocked["ready_for_current_als"]
+
+
 def test_declared_bound_fails_before_file_selection(upstream, tmp_path, monkeypatch):
     args = arguments(upstream, tmp_path)
     args.max_events = 26  # Upstream includes 27 rows; only 20 are development.

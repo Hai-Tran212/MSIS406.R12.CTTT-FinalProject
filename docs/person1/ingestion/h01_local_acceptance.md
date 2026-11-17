@@ -142,7 +142,8 @@ quality results and this replay is not the independent M3 rerun for F05.
 The user instructed M1 to adopt M2's supplied proposal ("chốt theo m2").
 For **M1-02/M1-03 and H02**, use the following baseline from
 [M2 H01](../../ml/h01_local_handoff.md), the current ML configs and
-[M2's scope review](../../new_scope_plan_review_20261116.md):
+M2's historical scope review (`docs/new_scope_plan_review_20261116.md`,
+retained in Git history):
 
 | Dimension | Adopted planning decision |
 |---|---|

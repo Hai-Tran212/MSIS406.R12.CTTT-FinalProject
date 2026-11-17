@@ -210,8 +210,9 @@ def test_unsupported_configuration_is_explicit(config, key, value):
         als.validate_als_config(changed)
 
 
+@pytest.mark.parametrize("scope", ["all_train_users", "evaluation_users"])
 def test_complete_comparison_and_failure_receipts(
-    spark, upstream, model, tmp_path, monkeypatch
+    spark, upstream, model, tmp_path, monkeypatch, scope
 ):
     prep = prepare_training_data.run_stage(
         spark,
@@ -234,8 +235,44 @@ def test_complete_comparison_and_failure_receipts(
         attempt_id="01",
         code_sha="b" * 40,
     )
+    # Use one fixed fitted model for both scopes. Eval-only must retain all
+    # three factor users, but may score 2x3 pairs under a cap that rejects 3x3.
+    requested = 2 if scope == "evaluation_users" else 3
+    if scope == "evaluation_users":
+        settings = als.load_als_config("configs/als_eval_only.yaml")
+        settings["limits"]["max_scoring_pairs"] = 6
+        config_path = tmp_path / "eval-only.yaml"
+        config_path.write_text(yaml.safe_dump(settings))
+        args.config = str(config_path)
+    monkeypatch.setattr(run_als, "fit_als", lambda *_: model)
     manifest = run_als.run_stage(spark, args)
     run_als.validate_als_manifest(manifest)
+    assert manifest["generation_scope"] == scope
+    assert manifest["counts"]["train_users"] == 3
+    assert manifest["counts"]["requested_users"] == requested
+    assert ALSModel.load(manifest["model"]["uri"]).userFactors.count() == 3
+    for name in ("als_predictions", "popularity_predictions"):
+        generated = spark.read.parquet(manifest["outputs"][name]["uri"]).select(
+            "user_idx"
+        )
+        assert generated.count() == requested
+        if scope == "evaluation_users":
+            frozen = spark.read.parquet(prep["outputs"]["evaluation_users"]["uri"])
+            assert not generated.exceptAll(frozen).take(1)
+            assert not frozen.exceptAll(generated).take(1)
+    damaged_scope = deepcopy(manifest)
+    damaged_scope["generation_scope"] = (
+        "evaluation_users" if scope == "all_train_users" else "all_train_users"
+    )
+    with pytest.raises(ValueError, match="generation scope"):
+        run_als.validate_als_manifest(damaged_scope)
+    historical = deepcopy(manifest)
+    del historical["generation_scope"]
+    if scope == "all_train_users":
+        run_als.validate_als_manifest(historical)
+    else:
+        with pytest.raises(ValueError, match="generation scope"):
+            run_als.validate_als_manifest(historical)
     assert manifest["scoring"]["strategy"] == "blockwise_exact"
     damaged_scoring = deepcopy(manifest)
     damaged_scoring["scoring"]["max_block_pairs"] += 1
@@ -245,13 +282,28 @@ def test_complete_comparison_and_failure_receipts(
     expected_popularity = json.loads(
         Path("tests/fixtures/popularity_expected.json").read_text()
     )["report"]
+    expected_popularity["generated_users"] = requested
     assert reports["popularity"] == pytest.approx(expected_popularity)
     assert (
         reports["als"]["evaluation_users"]
         == reports["popularity"]["evaluation_users"]
         == 2
     )
-    assert manifest["counts"]["scored_pairs"] == 9
+    assert manifest["counts"]["scored_pairs"] == requested * 3
+    # Primary quality metrics and coverage use frozen evaluation users, even
+    # when extra non-evaluation users receive predictions in the legacy path.
+    frozen_users = spark.read.parquet(prep["outputs"]["evaluation_users"]["uri"])
+    catalog = spark.read.parquet(prep["outputs"]["item_mapping"]["uri"])
+    reference, _ = als.recommend_als(model, frozen_users, catalog, 10, 6)
+    _, reference_report = evaluate_ranking(
+        reference,
+        spark.read.parquet(prep["outputs"]["development_labels"]["uri"]),
+        frozen_users,
+        catalog,
+        10,
+    )
+    for key in ("map_at_k", "recall_at_k", "catalog_coverage_at_k"):
+        assert reports["als"][key] == pytest.approx(reference_report[key])
     assert manifest["parameters"]["implicitPrefs"] is True
     receipt = Path(manifest["output_uri"]) / "manifest.json"
     before = receipt.read_bytes()

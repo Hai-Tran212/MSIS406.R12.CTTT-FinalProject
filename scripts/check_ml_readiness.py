@@ -15,9 +15,9 @@ from common.config import load_yaml
 from common.data_contract import load_contract
 from common.spark import create_local_spark
 from common.storage import file_reference, read_json, write_json
-from models.als import load_als_config
+from models.als import generation_scope, generation_user_count, load_als_config
 from models.artifacts import artifact_path, check_execution, check_manifest_access
-from models import preparation
+from models import als as als_module, preparation
 from models.prepare_training_data import development_inputs
 from models.protocol import load_protocol
 
@@ -70,7 +70,8 @@ def assess(spark, args, inputs):
             name: {"rows": frames[name].count(), "schema": dict(frames[name].dtypes)}
             for name in ("user_mapping", "item_mapping")
         }
-        pairs = counts["train_users"] * counts["train_items"]
+        requested = generation_user_count(als, counts)
+        pairs = requested * counts["train_items"]
         checks = {
             "eligible_evaluation_users": counts["evaluation_users"] > 0,
             "als_train_limit": counts["train_interactions"]
@@ -116,6 +117,10 @@ def assess(spark, args, inputs):
             "development_coverage": coverage,
             "requested_event_bound": args.max_events,
             "scoring_pairs": pairs,
+            "generation_scope": generation_scope(als),
+            "generation_users": requested,
+            "all_train_scoring_pairs": counts["train_users"] * counts["train_items"],
+            "coverage_user_scope": "evaluation_users",
             "k_requested": protocol["k"],
             "k_effective": min(protocol["k"], counts["train_items"]),
             "limits": {
@@ -132,7 +137,9 @@ def assess(spark, args, inputs):
                     "als_scoring_limit",
                 )
             ),
-            "ready_for_current_local_pipeline": all(checks.values()),
+            "ready_for_current_local_pipeline": (
+                generation_scope(als) == "all_train_users" and all(checks.values())
+            ),
             "model_trained": False,
             "final_test_data_read": False,
             "consumer_acceptance": "pending",
@@ -160,7 +167,11 @@ def main(argv=None):
         report = assess(spark, args, inputs)
         report["inspection_code"] = [
             file_reference(str(path))
-            for path in (Path(__file__), Path(preparation.__file__))
+            for path in (
+                Path(__file__),
+                Path(preparation.__file__),
+                Path(als_module.__file__),
+            )
         ]
         report["runtime"] = {
             "spark": spark.version,

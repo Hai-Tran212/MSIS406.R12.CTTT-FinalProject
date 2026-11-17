@@ -29,6 +29,26 @@ from models.ranking import (
 )
 
 
+def generation_scope(config):
+    """Historical configs generate for all train users unless explicitly scoped."""
+    scope = config.get("generation_scope", "all_train_users")
+    if not isinstance(scope, str) or scope not in {
+        "all_train_users",
+        "evaluation_users",
+    }:
+        raise ValueError("unsupported ALS generation_scope")
+    return scope
+
+
+def generation_user_count(config, counts):
+    key = (
+        "evaluation_users"
+        if generation_scope(config) == "evaluation_users"
+        else "train_users"
+    )
+    return counts[key]
+
+
 def validate_als_config(config):
     """Require explicit parameters/limits so Spark defaults cannot change the run."""
     if (
@@ -42,6 +62,7 @@ def validate_als_config(config):
         )
     ):
         raise ValueError("unsupported ALS baseline config")
+    generation_scope(config)
     params = config["parameters"]
     integer_keys = ("rank", "maxIter", "numUserBlocks", "numItemBlocks")
     fixed = {

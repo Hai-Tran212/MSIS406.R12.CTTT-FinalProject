@@ -51,6 +51,9 @@ kaggle.json
 *.pem
 *.key
 # Local datasets and generated artifacts; keep small repository markers
+/h02-m1-to-m2-20261117/
+/m3-to-m1-m2-20261117/
+/KE_HOACH_MO_RONG_EVALUATION_H02.md
 /*.csv
 data/*
 !data/README.md

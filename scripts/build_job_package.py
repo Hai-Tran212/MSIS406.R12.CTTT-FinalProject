@@ -32,6 +32,7 @@ def main():
                 "configs/ml_pipeline.yaml",
                 "configs/evaluation_protocol.yaml",
                 "configs/als.yaml",
+                "configs/als_eval_only.yaml",
                 "configs/popularity.yaml",
                 "configs/serving_export.yaml",
             ],
