@@ -51,6 +51,7 @@ kaggle.json
 *.pem
 *.key
 # Local datasets and generated artifacts; keep small repository markers
+/h02-m1-to-m2-20261117/
 /*.csv
 data/*
 !data/README.md

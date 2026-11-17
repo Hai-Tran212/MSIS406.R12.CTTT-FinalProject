@@ -4,6 +4,8 @@ Chọn nhóm tài liệu theo việc đang làm:
 
 | Nhóm | Tài liệu |
 |---|---|
+| M2 → M1/M3 H02 review | [Kết quả kiểm chứng, đề xuất cohort trước comparison và hai tin nhắn bàn giao — 17/11/2026](ml/h02_review_handoff_20261117.md) |
+| M2 H02 EDA / preparation | [Real development cohort EDA, figures, verified preparation outputs and measured runtimes — 17/11/2026](ml/h02_eda_preparation_20261117.md) |
 | Tiến độ / việc tiếp theo M2 | [Audit toàn bộ branches, tiến độ M1/M2/M3 và dependency — 16/11/2026](progress_report_20261116.md) |
 | Đề xuất scope 7 ngày | [Recommendation local, experiment tối thiểu và lịch M1/M2/M3](seven_day_scope_proposal_20261116.md) |
 | Review bộ plan giảm scope mới | [Đối chiếu `new 3mems` với code, remote M1 và dependency của M2 — 16/11/2026](new_scope_plan_review_20261116.md) |
