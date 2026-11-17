@@ -1,0 +1,210 @@
+{
+  "status": "checked",
+  "kind": "ml_readiness_not_training_receipt",
+  "input_manifest": {
+    "uri": "/workspace/artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01/manifest.json",
+    "sha256": "066db106a0d3045a588ffa7959f8743b14d250587064a43997e56d8679b7dd9a",
+    "bytes": 4524
+  },
+  "input_sources": [
+    {
+      "uri": "/workspace/artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01/silver/event_date=2019-10-01/part-00000-e5f17465-b6f7-47f5-9899-a014237453df.c000.snappy.parquet",
+      "sha256": "b3350ade3b98aab1274891d9777d11efd0f4663873e3e5771d04662b916f54e0",
+      "bytes": 277461
+    },
+    {
+      "uri": "/workspace/artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01/silver/event_date=2019-10-01/part-00001-e5f17465-b6f7-47f5-9899-a014237453df.c000.snappy.parquet",
+      "sha256": "746b3c7bafc2b5d7257dc237ec82db9f1e60726ea8f275674ffd1dc235bef25f",
+      "bytes": 263652
+    },
+    {
+      "uri": "/workspace/artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01/silver/event_date=2019-10-01/part-00002-e5f17465-b6f7-47f5-9899-a014237453df.c000.snappy.parquet",
+      "sha256": "627c2ddea6d1edbe3c821db38282f5da234beb8e984b20b1b1c7889fe2d651db",
+      "bytes": 248153
+    },
+    {
+      "uri": "/workspace/artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01/silver/event_date=2019-10-01/part-00003-e5f17465-b6f7-47f5-9899-a014237453df.c000.snappy.parquet",
+      "sha256": "5593543d4d73ef5f015884e1b8f6f720684a8f9ddeb6edbc3278702dc1271a04",
+      "bytes": 241408
+    },
+    {
+      "uri": "/workspace/artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01/silver/event_date=2019-11-01/part-00000-e5f17465-b6f7-47f5-9899-a014237453df.c000.snappy.parquet",
+      "sha256": "e14dbc8676cefa0ffc08bbeb08e907b914e97dec2dc1af1390fcb770acd4901f",
+      "bytes": 263620
+    },
+    {
+      "uri": "/workspace/artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01/silver/event_date=2019-11-01/part-00001-e5f17465-b6f7-47f5-9899-a014237453df.c000.snappy.parquet",
+      "sha256": "255c0cc3e870c344aea6750b4debc1d9f2318a8a37baccac6ceff02e3fa06375",
+      "bytes": 243393
+    },
+    {
+      "uri": "/workspace/artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01/silver/event_date=2019-11-01/part-00002-e5f17465-b6f7-47f5-9899-a014237453df.c000.snappy.parquet",
+      "sha256": "80dda5d438ea812d746d4b1017562fa072f741d60d409f691768b9f64489029e",
+      "bytes": 251200
+    },
+    {
+      "uri": "/workspace/artifacts/run_id=phase2-real/stage=bronze_to_silver/attempt_id=01/silver/event_date=2019-11-01/part-00003-e5f17465-b6f7-47f5-9899-a014237453df.c000.snappy.parquet",
+      "sha256": "09ebad53b73ade72942ffe8769fd002839e08aa3e7b9d2ce7d6ed7b1a5ca5508",
+      "bytes": 246294
+    }
+  ],
+  "configurations": [
+    {
+      "uri": "/inspection-configs/evaluation_protocol.yaml",
+      "sha256": "411b42bd4ad695f7ac47049eafefae63ceb62b95f9fb7930f7833fae896ec5a0",
+      "bytes": 2190
+    },
+    {
+      "uri": "/inspection-configs/als.yaml",
+      "sha256": "180102fed3f02a897c3f446ccb6a39d7cf1f88bd167301698a7d367d5c5550da",
+      "bytes": 833
+    },
+    {
+      "uri": "/inspection-configs/serving.yaml",
+      "sha256": "cd5eaad9703a2548e7f143b9c5fe3f51cb4662dfe349908095f07958a25c9469",
+      "bytes": 606
+    },
+    {
+      "uri": "configs/data_contract.yaml",
+      "sha256": "2a5e02c5b1d9485b6a56b48f0baeccf2b24bd0d57ff8a42d483172a54d31bd86",
+      "bytes": 6563
+    },
+    {
+      "uri": "configs/project.yaml",
+      "sha256": "664db359ebe183e65023a7d3de4d0e31e0b97c51a40d9eed58fd723290ce854f",
+      "bytes": 899
+    }
+  ],
+  "declared_snapshot_counts": {
+    "etl_input_events": 20000,
+    "silver_events": 19996,
+    "duplicates_removed": 4,
+    "quarantine_events": 0
+  },
+  "counts": {
+    "distinct_purchase_pairs": 86,
+    "raw_label_users": 79,
+    "raw_label_items": 73,
+    "cold_users": 79,
+    "cold_items": 31,
+    "cold_user_pairs": 86,
+    "cold_item_pairs": 32,
+    "both_cold_pairs": 32,
+    "eligible_pairs": 0,
+    "input_silver_events": 19996,
+    "train_events": 9996,
+    "development_holdout_events": 10000,
+    "weighted_train_events": 9996,
+    "train_users": 2867,
+    "train_items": 4148,
+    "train_interactions": 7026,
+    "purchase_events": 102,
+    "evaluation_users": 0,
+    "excluded_label_users": 79
+  },
+  "silver_schema": {
+    "event_time": "timestamp",
+    "event_type": "string",
+    "product_id": "bigint",
+    "category_id": "bigint",
+    "category_code": "string",
+    "brand": "string",
+    "price": "double",
+    "user_id": "bigint",
+    "source_user_session": "string",
+    "source_user_session_valid": "boolean",
+    "event_fingerprint": "string",
+    "user_session": "string",
+    "event_date": "date"
+  },
+  "mappings": {
+    "user_mapping": {
+      "rows": 2867,
+      "schema": {
+        "user_id": "bigint",
+        "user_idx": "int"
+      }
+    },
+    "item_mapping": {
+      "rows": 4148,
+      "schema": {
+        "product_id": "bigint",
+        "item_idx": "int"
+      }
+    }
+  },
+  "development_coverage": [
+    {
+      "event_date": "2019-10-01",
+      "event_type": "cart",
+      "count": 97
+    },
+    {
+      "event_date": "2019-10-01",
+      "event_type": "purchase",
+      "count": 118
+    },
+    {
+      "event_date": "2019-10-01",
+      "event_type": "view",
+      "count": 9781
+    },
+    {
+      "event_date": "2019-11-01",
+      "event_type": "cart",
+      "count": 93
+    },
+    {
+      "event_date": "2019-11-01",
+      "event_type": "purchase",
+      "count": 102
+    },
+    {
+      "event_date": "2019-11-01",
+      "event_type": "view",
+      "count": 9805
+    }
+  ],
+  "requested_event_bound": 20000,
+  "scoring_pairs": 11892316,
+  "k_requested": 10,
+  "k_effective": 10,
+  "limits": {
+    "max_train_interactions": 100000,
+    "max_scoring_pairs": 1000000,
+    "max_served_users": 20
+  },
+  "checks": {
+    "eligible_evaluation_users": false,
+    "als_train_limit": true,
+    "als_scoring_limit": false,
+    "all_train_users_serving_limit": false
+  },
+  "blockers": [
+    "eligible_evaluation_users",
+    "als_scoring_limit",
+    "all_train_users_serving_limit"
+  ],
+  "ready_for_current_als": false,
+  "ready_for_current_local_pipeline": false,
+  "model_trained": false,
+  "final_test_data_read": false,
+  "consumer_acceptance": "pending",
+  "inspection_code": [
+    {
+      "uri": "/inspection-scripts/check_ml_readiness.py",
+      "sha256": "648f7ce7f4b37c5cbdd464c7868da684b915ff75980481fe8715c5076417b724",
+      "bytes": 7773
+    },
+    {
+      "uri": "/inspection-src/models/preparation.py",
+      "sha256": "c5d4270566984d5627e83196ba97e52474c8e35b2aa2fe983fdafdb8e6971eb3",
+      "bytes": 10348
+    }
+  ],
+  "runtime": {
+    "spark": "3.5.3",
+    "master": "local[2]",
+    "timezone": "UTC"
+  }
+}

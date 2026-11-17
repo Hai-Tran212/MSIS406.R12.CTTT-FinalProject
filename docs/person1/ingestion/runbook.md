@@ -367,6 +367,11 @@ Root nhận selection manifest có `output_checksums`, hoặc một Bronze uploa
 manifest có `source`. Snapshot nhiều source phải chốt danh sách URI/checksum
 trong selection manifest trước. Không dùng pointer `current`.
 
+Silver nhận cả hai dạng manifest trên, đối chiếu đủ URI/SHA-256/bytes với
+toàn bộ `--input` trước khi tạo attempt. Các metadata upload như `generation`
+và `upload_status` vẫn nằm trong Bronze manifest; chúng không làm sai phép
+đối chiếu file. Thiếu một source đã khai báo hoặc sai checksum/size thì fail.
+
 ### Ghép Silver thật và chuẩn bị module của owner
 
 Các command prefix/validator trong YAML là danh sách arguments, không phải
@@ -490,3 +495,124 @@ Input analytics là thư mục Silver và exact completed manifest trong root nh
 không phải CSV raw sample. Consumer checks/RFM/funnel vẫn do M3 thực hiện;
 ghi acknowledgement và output identity riêng. Chưa có analytics CLI tương thích
 runner hoặc Firestore thật thì không đánh dấu Phase 4 end-to-end completed.
+
+## Phase 4 — phần M1 cho sample local
+
+Scope hiện hành theo SCOPE-001: pipeline sample local trước, cloud chỉ dùng
+sample đủ minh chứng khi được triển khai; không tự scan/upload toàn source hoặc
+bắt buộc ~1M để đóng demo. Lệnh dưới đây dùng lại **hai CSV prefix nhỏ đã có**.
+Các output roots phải mới; thay run/attempt/output nếu đã tồn tại.
+
+### Tạo lại input và chạy Silver bằng code hiện tại
+
+```powershell
+docker compose run --rm -T dev python scripts/build_job_package.py --output artifacts/m1-sample-reproduce/package
+docker compose run --rm -T dev python -m ingestion.build_samples --mode etl --input data/samples/run_id=phase2-real/stage=etl_sample/attempt_id=01/source-00.csv data/samples/run_id=phase2-real/stage=etl_sample/attempt_id=01/source-01.csv --output artifacts/m1-sample-reproduce/input --config configs/sampling.yaml --run-id m1-local-input --attempt-id 01
+$inputManifest = 'artifacts/m1-sample-reproduce/input/run_id=m1-local-input/stage=etl_sample/attempt_id=01/manifest.json'
+$sampleRoot = 'artifacts/m1-sample-reproduce/input/run_id=m1-local-input/stage=etl_sample/attempt_id=01'
+$codeSha = git rev-parse HEAD
+docker compose run --rm -T dev python -m processing.bronze_to_silver --input "$sampleRoot/source-00.csv" "$sampleRoot/source-01.csv" --input-manifest $inputManifest --output artifacts/m1-sample-reproduce/runs --config configs/data_contract.yaml --run-id m1-local-silver --attempt-id 01 --code-sha $codeSha --python-package artifacts/m1-sample-reproduce/package/project.zip
+docker compose run --rm -T dev python -m common.manifest --manifest artifacts/m1-sample-reproduce/runs/run_id=m1-local-silver/stage=bronze_to_silver/attempt_id=01/manifest.json
+```
+
+Selection mới ghi config hiện dùng và hash hai CSV nhỏ; raw source gốc không
+được mở trong các lệnh trên. Silver nay cũng nhận Bronze upload manifest có
+`source` (URI/SHA-256/bytes), kể cả metadata generation/upload_status bổ sung.
+Thiếu/thừa source, checksum hoặc size sai đều fail trước tạo output attempt.
+Package checksum và runner/driver checksums cần lưu cùng evidence nếu code
+chưa commit: HEAD khi đó không tự đại diện thay đổi trong working tree.
+
+Để lặp kiểm tra Silver, chạy cùng command/input/config với attempt `02`, rồi
+đối chiếu counts và giá trị hai chiều, gồm fingerprints/session/date partitions.
+Tên part files/Parquet bytes giữa hai attempt không phải tiêu chí semantic
+repeatability. Kết quả đã kiểm chứng nằm trong [Phase 4 M1 results](phase4_results.md).
+
+### Nối serving và retry load riêng
+
+Runner mặc định vẫn có ba stage `bronze_to_silver` → `analytics` → `ml`.
+Khi nhận CLI/config/validator đúng contract từ M3, thêm `stages.serving` với
+cùng năm keys: `command`, `validator`, `config`, `files`, `contract_version`.
+Chỉ hỗ trợ serving trong `execution: local` ở scope hiện tại.
+
+- Analytics và ML cùng nhận Silver; serving chỉ nhận exact accepted **ML**
+  manifest/root. M3 resolve top-K/fallback từ receipt đó, không lấy mutable pointer.
+- Silver hoặc ML fail/validator fail thì serving blocked. Analytics fail vẫn
+  thử ML và serving nếu ML đạt; overall run vẫn fail do analytics là stage bắt buộc.
+- Serving fail hoặc validator fail làm overall run fail; các accepted manifests
+  trước đó được giữ lại. Sửa stage serving, dùng attempt mới và `--reuse-summary`
+  trỏ summary lỗi để chỉ chạy lại serving. Code/contract/config/files/package/
+  input identities và owner validators của stages reuse vẫn phải khớp.
+- Accepted ML hợp lệ không bị chạy lại khi retry serving. Spark stage subprocess
+  đã kết thúc trước khi gọi serving; không tạo cluster cho đường local.
+- Summary ba stage cũ vẫn đọc được; thêm serving vào lần chạy mới sẽ reuse
+  các stages hợp lệ và thực thi serving mới sau ML.
+
+Marker commands trong `tests/fixtures/pipeline_stage.py` chỉ dành cho acceptance
+tests/rehearsal của M1. Không dùng chúng làm validator analytics/ML/Firestore thật.
+Không publish config "end-to-end" với entry points chưa có hoặc manifests chưa
+đủ fields. Config tích hợp thật sẽ chốt khi M2/M3 bàn giao interfaces phù hợp.
+
+### Input consumer còn chờ
+
+M1 đã có data/runtime/runner và local retry. Để chạy toàn bộ đường nghiệp vụ:
+
+1. M2 đưa `models.run_ml`, validator và config graph vào checkout tích hợp.
+2. M3 cung cấp analytics CLI/shared manifest/validator, với attempt độc lập Silver.
+3. M3 cung cấp serving local/emulator CLI/client/validator tiêu thụ export M2.
+4. M2/M3 chốt K, same-version fallback và served-user scope; không cắt evaluation
+   users theo serving cap. Sau đó M1 nối config thật và chạy owner validators.
+
+Chưa có các input này thì chỉ đóng phần M1 đã kiểm chứng. Cloud project/IAM/
+billing/Dataproc không là blocker cho các bước local ở mục này.
+
+### Development cohort từ raw CSV — opt-in
+
+`--mode cohort` dùng [config riêng](../../../configs/cohort.yaml), giữ nguyên
+config/behavior của các mode `etl` và `ml`. Đây là đường tạo raw input nhỏ cho
+Silver, không phải ML preparation hoặc readiness/training của M2.
+
+```powershell
+docker compose run --rm -T dev python -m ingestion.build_samples --mode cohort --input data/raw/2019-Oct.csv data/raw/2019-Nov.csv --output data/samples --config configs/cohort.yaml --run-id dev-cohort --attempt-id 01
+```
+
+**Chỉ chạy command trên khi chủ động tạo cohort thật:** nó đọc hết các CSV được
+chỉ định, không lấy prefix và không dừng ở một số rows nhất định. Lượt CSV thật
+ngày 16/11/2026 đã hoàn tất; xem [kết quả](phase4_results.md#kiểm-chứng-cohort-trên-csv-thật--16112026)
+và [evidence](../evidence/cohort-real-validation.json). Quét nguồn mất khoảng
+33 phút trên local[2]; các bước Silver/ML sau đó chỉ đọc cohort nhỏ.
+
+Mode này lọc **[study_start, study_end_exclusive) UTC**, canonicalize positive
+BIGINT user ID để dùng cùng `xxhash64`/`pmod` như ML sampling hiện có, rồi giữ
+mọi event của users đã chọn trong window. Nó không xem event type/purchase label
+để chọn user và không cắt history theo row limit. Parser CSV chuẩn giữ quoted
+comma/newline; selection key không xác định được làm stage fail, không bị bỏ
+qua âm thầm. Các data rules còn lại tiếp tục do Silver xử lý.
+
+Output ở `run_id=dev-cohort/stage=development_cohort/attempt_id=01/`: `raw/*.csv`
+giữ đúng 9 raw fields, cùng completed selection `manifest.json`. Manifest ghi
+sampling policy, source size/mtime/checksum scope, sampler/config identity,
+selected counts/dates và SHA-256 các CSV output. Chỉ cache cohort đã chọn;
+source gốc không bị sửa và không hash lại toàn file. History chỉ được cam kết
+trong **các source đã cung cấp**, không tự suy ra đó là toàn dataset.
+
+Lấy exact CSV URIs từ `output_checksums` để truyền cho
+`processing.bronze_to_silver`, cùng selection manifest qua `--input-manifest`;
+không đưa raw cohort trực tiếp cho ML stage đang yêu cầu typed Silver.
+Bucket ratio trong config là điểm khởi đầu, chưa bảo đảm eligible users/scoring
+workload. Sau Silver vẫn cần kiểm tra bằng protocol/code M2. Lượt đã chạy đạt
+eligibility và train/scoring guards, nhưng chỉ có 1 evaluation user; đó là bằng
+chứng kỹ thuật, chưa đủ kết luận chất lượng dự đoán hoặc Phase 4 end-to-end.
+
+Với output thật đã có, lệnh Silver đã chạy là:
+
+```powershell
+$selectionPath = 'data/samples/run_id=dev-cohort-real-20261116/stage=development_cohort/attempt_id=01/manifest.json'
+$selection = Get-Content -LiteralPath $selectionPath -Raw | ConvertFrom-Json
+$csvInputs = @($selection.output_checksums | ForEach-Object { $_.uri })
+docker compose run --rm -T dev python -m processing.bronze_to_silver --input @csvInputs --input-manifest $selectionPath --output artifacts/cohort-real-20261116/runs --config configs/data_contract.yaml --run-id cohort-real-20261116 --attempt-id 01 --code-sha 37a08aef038756eca3503591d2e6717f496909e1 --python-package artifacts/cohort-real-20261116/package/project.zip
+```
+
+Đây là command lưu lại lượt đã chạy, không ghi đè attempt khi chạy lại. Package
+ở path trên được tạo bằng `scripts/build_job_package.py`; checksum trong evidence
+xác định working tree có sampler chưa commit. Dùng run/attempt/output mới cho
+lượt tiếp theo.

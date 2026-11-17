@@ -75,6 +75,13 @@ giữ CLI chi tiết và giới hạn rehearsal.
 
 ## 5. Ownership và acceptance
 
+Trong local mode, runner có optional stage `serving` sau ML. `--input` là ML
+output root, `--input-manifest` là exact accepted `ml` receipt; owner dùng receipt
+đó để resolve top-K/popularity cùng version. Stage dùng shared metadata/namespace
+và owner validator như các stage còn lại. Khi serving fail, run fail nhưng ML
+hợp lệ giữ nguyên; retry attempt mới với summary cũ chỉ chạy lại serving. Contract
+và validator nghiệp vụ serving vẫn do M3 cung cấp, M1 không thay bằng marker tests.
+
 | Ranh giới | Producer | Consumer / người xác nhận | Fixture chính |
 |---|---|---|---|
 | Bronze → Silver | M1 | M1; M2/M3 review field cần dùng | `bronze_fixture` |
@@ -83,3 +90,34 @@ giữ CLI chi tiết và giới hạn rehearsal.
 | Top-K/popularity → serving | M2 | M3 | M3 định nghĩa nhu cầu, M2 cung cấp export example |
 
 Mỗi contract cần field/type/nullability, ngữ nghĩa, timezone, grain/uniqueness, ordering, scope/version, error behavior, fixture/expected result/validator và reviewer. Checklist chi tiết ở [fixtures](../tests/fixtures/README.md). Handoff dùng [mẫu bàn giao](../docs/handoff_template.md).
+
+M2 đã có draft [evaluation protocol](../configs/evaluation_protocol.yaml) và
+[Silver ML fixture/expected/validator](../docs/ml/protocol.md) cho M02. Bản này
+chỉ kiểm chứng synthetic contract; M1 input compatibility và M3 semantic review
+còn chờ. [Spark development preparation](../docs/ml/preparation.md) có receipt
+`ml_preparation` riêng và hàm `models.prepare_training_data.validate_preparation_manifest`;
+không dùng validator manifest M1 để chấp nhận receipt ML.
+
+[Popularity development](../docs/ml/popularity.md) tiêu thụ completed preparation
+manifest; receipt `popularity_development` được kiểm tra bởi
+`models.run_popularity.validate_popularity_manifest`. Predictions dùng indexed
+IDs nội bộ, chưa phải raw-ID serving export.
+
+[ALS local comparison](../docs/ml/als.md) cũng tiêu thụ preparation và dùng cùng
+evaluator. Receipt `als_development` được kiểm tra bởi
+`models.run_als.validate_als_manifest`, gồm model metadata/factor checksums cùng
+predictions/metrics của ALS và popularity. Không mở final-test mode.
+
+[Raw-ID serving export](../docs/ml/serving_export.md) thêm receipt
+`serving_export`, bảng per-user `top_k_serving` và một global
+`popularity_fallback` row cho cùng `model_version`. Consumer metadata/byte checks
+dùng `models.export_serving.validate_serving_manifest`; raw-table checks dùng
+`models.serving_export.validate_serving_tables`, không cần indexed mappings hoặc
+training labels. Producer recheck đầy đủ provenance trước publish. Contract và
+fixture này còn chờ M3 review; chưa activation/consumer acceptance.
+
+[ML runner adapter](../docs/ml/runner_integration.md) xuất outer receipt
+`stage=ml` theo shared metadata/namespace, kèm đủ distributed config references
+và optional package identity. Owner validator CLI là
+`python -m models.run_ml --manifest <path>`. Ba child receipts giữ nguyên stage
+nghiệp vụ và nằm trong outer attempt; raw serving schema cho M3 không đổi.

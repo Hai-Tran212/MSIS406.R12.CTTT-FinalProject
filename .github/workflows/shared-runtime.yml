@@ -5,27 +5,16 @@ on:
     paths:
       - docker/**
       - compose.yaml
-      - requirements/common.*
+      - .dockerignore
+      - .env.example
+      - AGENTS.md
+      - requirements/**
       - requirements.txt
-      - configs/toolchain.lock.json
-      - configs/project.yaml
-      - configs/data_contract.yaml
-      - configs/sampling.yaml
-      - configs/pipeline.yaml
+      - configs/**
       - contracts/**
-      - src/common/**
-      - src/ingestion/**
-      - src/processing/**
-      - scripts/spark_smoke.py
-      - scripts/validate_fixture.py
-      - scripts/build_job_package.py
-      - scripts/run_pipeline.py
-      - tests/environment/**
-      - tests/ingestion/**
-      - tests/contracts/**
-      - tests/processing/**
-      - tests/infrastructure/**
-      - tests/fixtures/**
+      - src/**
+      - scripts/**
+      - tests/**
       - pyproject.toml
       - .flake8
       - .gitignore
@@ -59,7 +48,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ./.venv/Scripts/python.exe -m pip check
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          ./.venv/Scripts/python.exe -m pytest -q tests/ingestion tests/contracts tests/infrastructure
+          ./.venv/Scripts/python.exe -m pytest -q tests/ingestion tests/contracts tests/infrastructure tests/models/test_protocol_fixture.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Install and test with uv
         if: matrix.installer == 'uv'
@@ -73,20 +62,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           uv pip check --python .venv/Scripts/python.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          uv run python -m pytest -q tests/ingestion tests/contracts tests/infrastructure
+          uv run python -m pytest -q tests/ingestion tests/contracts tests/infrastructure tests/models/test_protocol_fixture.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   local-spark:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Build pinned runtime
-        run: docker compose build
-      - name: Formatting and lint
-        run: docker compose run --rm quality
-      - name: Spark and Parquet smoke
-        run: docker compose run --rm spark-test
-      - name: Shared environment contracts
-        run: docker compose run --rm test
-      - name: Ingestion, contracts, Silver and runner tests
-        run: docker compose run --rm -T dev pytest -q tests/ingestion tests/contracts tests/processing tests/infrastructure
+      - name: Verify all local modules with the shared harness
+        shell: pwsh
+        run: ./scripts/verify.ps1 -Scope all -Build

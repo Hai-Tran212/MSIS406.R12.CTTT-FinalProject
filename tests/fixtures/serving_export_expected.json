@@ -1,0 +1,34 @@
+{
+  "top_k_serving": [
+    {
+      "user_id": 9007199254740993, "model_version": "fixture-v1", "k_requested": 2, "k_effective": 2,
+      "recommendations": [
+        {"product_id": 9223372036854775703, "rank": 1, "score": 3.5},
+        {"product_id": 9223372036854775701, "rank": 2, "score": 1.5}
+      ]
+    },
+    {
+      "user_id": 9007199254740995, "model_version": "fixture-v1", "k_requested": 2, "k_effective": 2,
+      "recommendations": [
+        {"product_id": 9223372036854775701, "rank": 1, "score": -0.5},
+        {"product_id": 9223372036854775702, "rank": 2, "score": -1.0}
+      ]
+    },
+    {
+      "user_id": 9007199254740997, "model_version": "fixture-v1", "k_requested": 2, "k_effective": 2,
+      "recommendations": [
+        {"product_id": 9223372036854775702, "rank": 1, "score": 2.0},
+        {"product_id": 9223372036854775703, "rank": 2, "score": 2.0}
+      ]
+    }
+  ],
+  "popularity_fallback": [
+    {
+      "model_version": "fixture-v1", "k_requested": 2, "k_effective": 2,
+      "recommendations": [
+        {"product_id": 9223372036854775702, "rank": 1, "score": 9.0},
+        {"product_id": 9223372036854775701, "rank": 2, "score": 5.0}
+      ]
+    }
+  ]
+}

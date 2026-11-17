@@ -1,4 +1,4 @@
-"""Bundle one local Silver run and its ETL selection with exact recorded bytes."""
+"""Bundle one local Silver run and its ETL/cohort selection with recorded bytes."""
 
 import argparse
 from contextlib import chdir
@@ -37,11 +37,11 @@ def build_handoff(manifest_uri, output, project_config_snapshot=None):
     # never the unselected multi-GB raw files named in its input_sources.
     for upstream in manifest["input_manifests"]:
         selection = read_json(relative_path(upstream["uri"]).as_posix())
-        if (selection.get("status"), selection.get("stage")) != (
-            "completed",
+        if selection.get("status") != "completed" or selection.get("stage") not in {
             "etl_sample",
-        ):
-            raise ValueError("this handoff supports local ETL-selection inputs only")
+            "development_cohort",
+        }:
+            raise ValueError("handoff requires a completed local ETL/cohort selection")
         references.extend(
             [selection["config"], selection["shared_config"]]
             + selection["output_checksums"]

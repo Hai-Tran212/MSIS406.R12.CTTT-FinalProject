@@ -1,0 +1,274 @@
+{
+  "status": "m1_local_verified_consumers_pending",
+  "local_date": "2026-11-13",
+  "timezone": "Asia/Saigon",
+  "created_at": "2026-11-13T13:41:59.483218+00:00",
+  "base_code_sha": "53c84dc3f06a7e9a5d176ba32d983baf1daaa252",
+  "code_sha_scope": "base_HEAD_only; uncommitted_source_identified_by_package_and_runner_checksums",
+  "package": {
+    "uri": "artifacts/phase4-local/package/project.zip",
+    "sha256": "ef50714db7b5be2cd32c9c5d1798c7b8e8c7961fd54392b64ff84e74ca6c1416",
+    "bytes": 29881
+  },
+  "runner": {
+    "uri": "scripts/run_pipeline.py",
+    "sha256": "1e4806711156f8781f739e7c45773fa734d150b29e81377c551ef140f0b837cc",
+    "bytes": 26572
+  },
+  "silver_driver": {
+    "uri": "src/processing/bronze_to_silver.py",
+    "sha256": "5a0bbcdf6c9360a32679e7be63995ea84f16a26c72b3a4439343cf3b1ba26216",
+    "bytes": 16067
+  },
+  "selection_manifest": {
+    "uri": "artifacts/phase4-local/input/run_id=phase4-local-input/stage=etl_sample/attempt_id=01/manifest.json",
+    "sha256": "8bd1ec56524fdbc447cdf6266b4cb7b117028f99d51fa14a8ed488224705def4",
+    "bytes": 2188
+  },
+  "bounded_source_files": [
+    {
+      "uri": "data/samples/run_id=phase2-real/stage=etl_sample/attempt_id=01/source-00.csv",
+      "sha256": "f91bf50608d15463bbe1cce2e8f5d5f6936aeac722ba4baaa9a0f3accfec0f16",
+      "bytes": 1345787
+    },
+    {
+      "uri": "data/samples/run_id=phase2-real/stage=etl_sample/attempt_id=01/source-01.csv",
+      "sha256": "b86778a1cf1ed8dafbd5d3c3ff548d0d0cfb3b7520f81cfcba208284dfb0526a",
+      "bytes": 1331656
+    }
+  ],
+  "silver_manifest": {
+    "uri": "artifacts/phase4-local/runs/run_id=phase4-local-sample/stage=bronze_to_silver/attempt_id=01/manifest.json",
+    "sha256": "b51f0647d04ee89765e84a832cca86f711669218d0b0cec9569879dbbbeb7332",
+    "bytes": 4867
+  },
+  "comparison_manifest": {
+    "uri": "artifacts/phase4-local/comparison/run_id=phase4-local-reproduce/stage=bronze_to_silver/attempt_id=01/manifest.json",
+    "sha256": "e476febc95bdd1a1ebac89a6da4b667b30fed3c7cac684ee56f13ddfbc205655",
+    "bytes": 4960
+  },
+  "silver_counts": {
+    "etl_input_events": 20000,
+    "silver_events": 19996,
+    "duplicates_removed": 4,
+    "quarantine_events": 0
+  },
+  "schema": {
+    "type": "struct",
+    "fields": [
+      {
+        "name": "event_time",
+        "type": "timestamp",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "event_type",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "product_id",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "category_id",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "category_code",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "brand",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "price",
+        "type": "double",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "user_id",
+        "type": "long",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "source_user_session",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "source_user_session_valid",
+        "type": "boolean",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "event_fingerprint",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "user_session",
+        "type": "string",
+        "nullable": true,
+        "metadata": {}
+      },
+      {
+        "name": "event_date",
+        "type": "date",
+        "nullable": true,
+        "metadata": {}
+      }
+    ]
+  },
+  "silver_repeatability": "all_row_values_fingerprints_sessions_dates_equal_both_directions",
+  "ml_sample_manifests": [
+    {
+      "uri": "artifacts/phase4-local/samples/run_id=phase4-local-history/stage=ml_sample/attempt_id=01/manifest.json",
+      "sha256": "45cf50c758891a5ac95d1c2aae5d6d85b97ab143a5449396d8ad820e9696fe8a",
+      "bytes": 2754
+    },
+    {
+      "uri": "artifacts/phase4-local/samples/run_id=phase4-local-history/stage=ml_sample/attempt_id=02/manifest.json",
+      "sha256": "92246837521778afd15226bc2e5cded9ca3fcc9b8a0453cd5a74b035ab2cd2a8",
+      "bytes": 2754
+    }
+  ],
+  "ml_sample_counts": {
+    "input_silver_events": 19996,
+    "sample_events": 1828,
+    "sample_users": 509
+  },
+  "history_sample_repeatability": "all_selected_in_window_rows_equal_both_directions; no_history_truncation",
+  "study_window": {
+    "start": "2019-10-01",
+    "end_exclusive": "2019-12-01",
+    "timezone": "UTC"
+  },
+  "scope": "bounded_prefix_sample_from_2019-10-01_and_2019-11-01; history_only_within_declared_snapshot",
+  "rehearsal_scope": "real_silver_with_marker_analytics_ml_serving_not_end_to_end",
+  "rehearsal_summaries": [
+    {
+      "uri": "artifacts/phase4-local/runs/run_id=phase4-local-sample/stage=pipeline/attempt_id=01/pipeline_summary.json",
+      "sha256": "5e0dffd5f0316d01839f36b6be8e467932bb133aa8795deab1acaefc9387efdb",
+      "bytes": 5070
+    },
+    {
+      "uri": "artifacts/phase4-local/runs/run_id=phase4-local-sample/stage=pipeline/attempt_id=02/pipeline_summary.json",
+      "sha256": "d0efede4eb5d5befb979ce614c53c07deaa5d2ca5b771713e3f50d8e922759d0",
+      "bytes": 6452
+    },
+    {
+      "uri": "artifacts/phase4-local/runs/run_id=phase4-local-sample/stage=pipeline/attempt_id=03/pipeline_summary.json",
+      "sha256": "6c54290d7aeb0871a692d75ca800f90c66171b94b53637206c109ea5852cfef6",
+      "bytes": 6781
+    }
+  ],
+  "stage_statuses": [
+    {
+      "bronze_to_silver": "completed",
+      "analytics": "completed",
+      "ml": "failed",
+      "serving": "blocked"
+    },
+    {
+      "bronze_to_silver": "reused",
+      "analytics": "reused",
+      "ml": "completed",
+      "serving": "failed"
+    },
+    {
+      "bronze_to_silver": "reused",
+      "analytics": "reused",
+      "ml": "reused",
+      "serving": "completed"
+    }
+  ],
+  "accepted_manifests_preserved": true,
+  "owner_code_analytics_ml_serving_executed": false,
+  "cloud_resources_created": false,
+  "duration_seconds": 75.062985347,
+  "remaining_inputs": [
+    "M2 source/config/validator in integrated checkout",
+    "M3 compatible analytics CLI/manifest/validator",
+    "M3 serving local client/CLI/validator",
+    "M2-M3 K/version/fallback/served-user contract acceptance"
+  ],
+  "marker_command": {
+    "uri": "tests/fixtures/pipeline_stage.py",
+    "sha256": "8721e207ef2c328a6481e46f7cf145c32998222547700ed8a5613a388dec3c7f",
+    "bytes": 3500
+  },
+  "m2_input_validation": {
+    "status": "passed",
+    "scope": "M1 producer input compatibility only; no ML training/evaluation or consumer acknowledgement",
+    "validator": {
+      "uri": "artifacts/phase4-local/m2_validate_silver.py",
+      "sha256": "a4a3ad3871e2f3e0e1729415dd7d3683d96ddc6ea1851c212c92ef0c0099619b",
+      "bytes": 1688
+    },
+    "silver_manifest": {
+      "uri": "artifacts/phase4-local/runs/run_id=phase4-local-sample/stage=bronze_to_silver/attempt_id=01/manifest.json",
+      "sha256": "b51f0647d04ee89765e84a832cca86f711669218d0b0cec9569879dbbbeb7332",
+      "bytes": 4867
+    },
+    "checked_events": 19996,
+    "owner_commit": "6edb4b6d760707b96fc5dfd623f8458ffe0d7470",
+    "owner_source": "src/models/preparation.py",
+    "owner_source_sha256": "c52d3601c04fe974186d6a3ca82e7838b7c0d5d8aac9319f7876d3ac3d7f3fc3",
+    "extraction": "validate_silver function AST only; same logic, no preparation/model/evaluation stages"
+  },
+  "handoff": {
+    "status": "prepared_consumer_acceptance_pending",
+    "manifest": {
+      "uri": "artifacts/phase4-local/runs/run_id=phase4-local-sample/stage=bronze_to_silver/attempt_id=01/manifest.json",
+      "sha256": "b51f0647d04ee89765e84a832cca86f711669218d0b0cec9569879dbbbeb7332",
+      "bytes": 4867
+    },
+    "archive": {
+      "uri": "artifacts/handoffs/silver-m1-local-20261113/silver-handoff.zip",
+      "sha256": "a5abc9d5a8635bf2554823cbdf0b750720c308eba7a381f640f24eeeebbbe35b",
+      "bytes": 2089550
+    },
+    "counts": {
+      "etl_input_events": 20000,
+      "silver_events": 19996,
+      "duplicates_removed": 4,
+      "quarantine_events": 0
+    },
+    "files": 17,
+    "snapshot_validation": "passed",
+    "project_config_snapshot": null
+  },
+  "verification": {
+    "docker_pytest": {
+      "passed": 134,
+      "seconds": 191.8,
+      "report": {
+        "uri": "artifacts/phase4-local/tests-docker.xml",
+        "sha256": "f0d7a7d95df7e3ce07903d62ebbf4f6c77d10b3d2aef9667ef9bbeabf14a0cc1",
+        "bytes": 18890
+      }
+    },
+    "windows_serving_tests_passed": 6,
+    "windows_input_mismatch_tests_passed": 3,
+    "black_flake8_changed_python": "passed",
+    "saved_pipeline_configs_and_accepted_manifests_match_recorded_checksums": true
+  },
+  "ml_command_reexecuted_on_serving_retry": false
+}

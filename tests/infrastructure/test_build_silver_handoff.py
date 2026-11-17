@@ -11,8 +11,8 @@ from common.manifest import validate_local_files
 from common.storage import file_reference, read_json, write_json
 
 
-@pytest.fixture
-def handoff(tmp_path, monkeypatch):
+@pytest.fixture(params=["etl_sample", "development_cohort"])
+def handoff(tmp_path, monkeypatch, request):
     monkeypatch.chdir(tmp_path)
     for name in (
         "configs/project.yaml",
@@ -28,7 +28,7 @@ def handoff(tmp_path, monkeypatch):
         "data/samples/manifest.json",
         {
             "status": "completed",
-            "stage": "etl_sample",
+            "stage": request.param,
             "config": file_reference("configs/sampling.yaml"),
             "shared_config": file_reference("configs/project.yaml"),
             "output_checksums": [file_reference("data/samples/events.csv")],
@@ -105,5 +105,24 @@ def test_reference_cannot_escape_snapshot(handoff):
     Path(handoff).unlink()
     write_json(handoff, manifest)
     with pytest.raises(ValueError, match="repo-relative"):
+        build_handoff(handoff, "rejected")
+    assert not Path("rejected").exists()
+
+
+@pytest.mark.parametrize(
+    "status,stage",
+    [("failed", "development_cohort"), ("completed", "ml_sample")],
+)
+def test_incomplete_or_unsupported_selection_is_rejected(handoff, status, stage):
+    selection_path = Path("data/samples/manifest.json")
+    selection = read_json(selection_path.as_posix())
+    selection.update(status=status, stage=stage)
+    selection_path.unlink()
+    write_json(selection_path.as_posix(), selection)
+    manifest = read_json(handoff)
+    manifest["input_manifests"] = [file_reference(selection_path.as_posix())]
+    Path(handoff).unlink()
+    write_json(handoff, manifest)
+    with pytest.raises(ValueError, match="completed local ETL/cohort"):
         build_handoff(handoff, "rejected")
     assert not Path("rejected").exists()

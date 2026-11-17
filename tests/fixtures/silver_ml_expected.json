@@ -1,0 +1,356 @@
+{
+  "protocol_version": "1.0.0",
+  "development": {
+    "splits": {
+      "train": [
+        "train_cart_same_pair",
+        "train_known_no_warm_label",
+        "train_last_second",
+        "train_purchase_b",
+        "train_remove_only_item",
+        "train_remove_only_user",
+        "train_start",
+        "train_tied_cart_b",
+        "train_user2_b",
+        "train_user2_c"
+      ],
+      "holdout": [
+        "dev_cold_item",
+        "dev_cold_user",
+        "dev_cold_user_and_item",
+        "dev_last_second_cold_item",
+        "dev_last_second_view",
+        "dev_post_cutoff_cart",
+        "dev_post_cutoff_view",
+        "dev_repeat_purchase_again",
+        "dev_start_repeat_purchase",
+        "dev_user2_purchase"
+      ]
+    },
+    "counts": {
+      "train_events": 10,
+      "weighted_train_events": 8,
+      "train_users": 3,
+      "train_items": 3,
+      "train_interactions": 6,
+      "purchase_events": 7,
+      "distinct_purchase_pairs": 6,
+      "raw_label_users": 5,
+      "raw_label_items": 5,
+      "cold_users": 2,
+      "cold_items": 2,
+      "cold_user_pairs": 2,
+      "cold_item_pairs": 3,
+      "both_cold_pairs": 1,
+      "eligible_pairs": 2,
+      "evaluation_users": 2,
+      "excluded_label_users": 3
+    },
+    "user_map": [
+      {
+        "user_id": 3000000001,
+        "user_idx": 0
+      },
+      {
+        "user_id": 3000000002,
+        "user_idx": 1
+      },
+      {
+        "user_id": 3000000006,
+        "user_idx": 2
+      }
+    ],
+    "item_map": [
+      {
+        "product_id": 4000000001,
+        "item_idx": 0
+      },
+      {
+        "product_id": 4000000002,
+        "item_idx": 1
+      },
+      {
+        "product_id": 4000000003,
+        "item_idx": 2
+      }
+    ],
+    "train_interactions": [
+      {
+        "user_idx": 0,
+        "item_idx": 0,
+        "preference": 4.0
+      },
+      {
+        "user_idx": 0,
+        "item_idx": 1,
+        "preference": 8.0
+      },
+      {
+        "user_idx": 1,
+        "item_idx": 0,
+        "preference": 5.0
+      },
+      {
+        "user_idx": 1,
+        "item_idx": 1,
+        "preference": 1.0
+      },
+      {
+        "user_idx": 1,
+        "item_idx": 2,
+        "preference": 3.0
+      },
+      {
+        "user_idx": 2,
+        "item_idx": 2,
+        "preference": 1.0
+      }
+    ],
+    "candidate_item_indices": [
+      0,
+      1,
+      2
+    ],
+    "k_effective": 3,
+    "labels": [
+      {
+        "user_idx": 0,
+        "relevant": [
+          0
+        ]
+      },
+      {
+        "user_idx": 1,
+        "relevant": [
+          2
+        ]
+      }
+    ],
+    "evaluation_users": [
+      0,
+      1
+    ]
+  },
+  "final_synthetic": {
+    "splits": {
+      "train": [
+        "dev_cold_item",
+        "dev_cold_user",
+        "dev_cold_user_and_item",
+        "dev_last_second_cold_item",
+        "dev_last_second_view",
+        "dev_post_cutoff_cart",
+        "dev_post_cutoff_view",
+        "dev_repeat_purchase_again",
+        "dev_start_repeat_purchase",
+        "dev_user2_purchase",
+        "train_cart_same_pair",
+        "train_known_no_warm_label",
+        "train_last_second",
+        "train_purchase_b",
+        "train_remove_only_item",
+        "train_remove_only_user",
+        "train_start",
+        "train_tied_cart_b",
+        "train_user2_b",
+        "train_user2_c"
+      ],
+      "holdout": [
+        "final_cold_item",
+        "final_cold_user",
+        "final_cold_user_and_item",
+        "final_last_second",
+        "final_repeat_purchase",
+        "final_start",
+        "final_user2_purchase"
+      ]
+    },
+    "counts": {
+      "train_events": 20,
+      "weighted_train_events": 18,
+      "train_users": 5,
+      "train_items": 5,
+      "train_interactions": 12,
+      "purchase_events": 7,
+      "distinct_purchase_pairs": 6,
+      "raw_label_users": 4,
+      "raw_label_items": 4,
+      "cold_users": 1,
+      "cold_items": 1,
+      "cold_user_pairs": 2,
+      "cold_item_pairs": 2,
+      "both_cold_pairs": 1,
+      "eligible_pairs": 3,
+      "evaluation_users": 3,
+      "excluded_label_users": 1
+    },
+    "user_map": [
+      {
+        "user_id": 3000000001,
+        "user_idx": 0
+      },
+      {
+        "user_id": 3000000002,
+        "user_idx": 1
+      },
+      {
+        "user_id": 3000000003,
+        "user_idx": 2
+      },
+      {
+        "user_id": 3000000004,
+        "user_idx": 3
+      },
+      {
+        "user_id": 3000000006,
+        "user_idx": 4
+      }
+    ],
+    "item_map": [
+      {
+        "product_id": 4000000001,
+        "item_idx": 0
+      },
+      {
+        "product_id": 4000000002,
+        "item_idx": 1
+      },
+      {
+        "product_id": 4000000003,
+        "item_idx": 2
+      },
+      {
+        "product_id": 4000000004,
+        "item_idx": 3
+      },
+      {
+        "product_id": 4000000005,
+        "item_idx": 4
+      }
+    ],
+    "train_interactions": [
+      {
+        "user_idx": 0,
+        "item_idx": 0,
+        "preference": 14.0
+      },
+      {
+        "user_idx": 0,
+        "item_idx": 1,
+        "preference": 8.0
+      },
+      {
+        "user_idx": 0,
+        "item_idx": 2,
+        "preference": 1.0
+      },
+      {
+        "user_idx": 0,
+        "item_idx": 3,
+        "preference": 5.0
+      },
+      {
+        "user_idx": 0,
+        "item_idx": 4,
+        "preference": 1.0
+      },
+      {
+        "user_idx": 1,
+        "item_idx": 0,
+        "preference": 5.0
+      },
+      {
+        "user_idx": 1,
+        "item_idx": 1,
+        "preference": 4.0
+      },
+      {
+        "user_idx": 1,
+        "item_idx": 2,
+        "preference": 8.0
+      },
+      {
+        "user_idx": 2,
+        "item_idx": 1,
+        "preference": 5.0
+      },
+      {
+        "user_idx": 3,
+        "item_idx": 4,
+        "preference": 5.0
+      },
+      {
+        "user_idx": 4,
+        "item_idx": 2,
+        "preference": 1.0
+      },
+      {
+        "user_idx": 4,
+        "item_idx": 3,
+        "preference": 5.0
+      }
+    ],
+    "candidate_item_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "k_effective": 5,
+    "labels": [
+      {
+        "user_idx": 0,
+        "relevant": [
+          4
+        ]
+      },
+      {
+        "user_idx": 1,
+        "relevant": [
+          0
+        ]
+      },
+      {
+        "user_idx": 4,
+        "relevant": [
+          2
+        ]
+      }
+    ],
+    "evaluation_users": [
+      0,
+      1,
+      4
+    ]
+  },
+  "development_evaluation": {
+    "paired_predictions": [
+      {
+        "user_idx": 0,
+        "relevant": [
+          0
+        ],
+        "predicted": [
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "user_idx": 1,
+        "relevant": [
+          2
+        ],
+        "predicted": []
+      }
+    ],
+    "metrics": {
+      "evaluation_users": 2,
+      "missing_prediction_users": 1,
+      "map_at_k": 0.25,
+      "recall_at_k": 0.5,
+      "catalog_coverage_at_k": 1.0
+    }
+  }
+}

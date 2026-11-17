@@ -2,6 +2,7 @@
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $requiredFiles = @(
+    'AGENTS.md', '.dockerignore', 'scripts/verify.ps1', 'docs/agent_workflow.md',
     'README.md', '.gitignore', '.env.example', 'configs/project.yaml',
     'configs/data_contract.yaml', 'scripts/validate_fixture.py', 'src/common/manifest.py',
     'tests/fixtures/bronze_contract_cases.csv', 'tests/fixtures/bronze_expected.json',
@@ -26,14 +27,13 @@ foreach ($relativePath in $requiredFiles) {
     }
 }
 $missingLinks = @()
-$documents = @(Get-ChildItem -LiteralPath $projectRoot -File -Filter '*.md')
-$excludedDirectories = @('.personal', '.tools', '.git', '.venv', 'artifacts', 'data', 'node_modules')
-foreach ($directory in (Get-ChildItem -LiteralPath $projectRoot -Directory -Force)) {
-    if ($directory.Name -notin $excludedDirectories) {
-        $documents += @(Get-ChildItem -LiteralPath $directory.FullName -Recurse -File -Filter '*.md')
-    }
-}
-$documents += @(Get-ChildItem -LiteralPath (Join-Path $projectRoot 'data') -File -Filter '*.md')
+# Include new shared docs before staging, but honor Git ignores for personal plans.
+$documentPaths = & git -C $projectRoot -c core.quotepath=false ls-files --cached --others --exclude-standard -- '*.md'
+if ($LASTEXITCODE -ne 0) { throw 'Cannot enumerate repository Markdown files with Git.' }
+$documents = @($documentPaths | Sort-Object -Unique | ForEach-Object {
+    $fullPath = Join-Path $projectRoot $_
+    if (Test-Path -LiteralPath $fullPath -PathType Leaf) { Get-Item -LiteralPath $fullPath }
+})
 foreach ($document in $documents) {
     $content = Get-Content -Raw -Encoding UTF8 -LiteralPath $document.FullName
     foreach ($match in [regex]::Matches($content, '\[[^\]]*\]\(([^)\r\n]+)\)')) {

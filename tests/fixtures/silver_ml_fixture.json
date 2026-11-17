@@ -1,0 +1,509 @@
+{
+  "fixture_version": 1,
+  "scope": "synthetic_only",
+  "silver_contract_version": "1.0.0",
+  "records": [
+    {
+      "case": "train_start",
+      "event": {
+        "event_time": "2019-10-01T00:00:00Z",
+        "event_type": "view",
+        "product_id": 4000000001,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000001,
+        "source_user_session": "synthetic-3000000001",
+        "source_user_session_valid": true,
+        "event_fingerprint": "cb3c3d5031fc7875fa3267b11e9a8c82614038357ce730a666542dd3e27c8269",
+        "user_session": "3000000001-00000001",
+        "event_date": "2019-10-01"
+      }
+    },
+    {
+      "case": "train_cart_same_pair",
+      "event": {
+        "event_time": "2019-10-01T00:01:00Z",
+        "event_type": "cart",
+        "product_id": 4000000001,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000001,
+        "source_user_session": null,
+        "source_user_session_valid": false,
+        "event_fingerprint": "51c9e16c384f7e92d62dd45ff1b3674346e1af8e8528f81464712ecfabf6048b",
+        "user_session": "3000000001-00000001",
+        "event_date": "2019-10-01"
+      }
+    },
+    {
+      "case": "train_purchase_b",
+      "event": {
+        "event_time": "2019-10-02T12:00:00Z",
+        "event_type": "purchase",
+        "product_id": 4000000002,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000001,
+        "source_user_session": "synthetic-3000000001",
+        "source_user_session_valid": true,
+        "event_fingerprint": "c9fa346dfc90a99b8767989b9d9468f0a843efb5d6c6178475dec238405bc1ad",
+        "user_session": "3000000001-00000002",
+        "event_date": "2019-10-02"
+      }
+    },
+    {
+      "case": "train_tied_cart_b",
+      "event": {
+        "event_time": "2019-10-02T12:00:00Z",
+        "event_type": "cart",
+        "product_id": 4000000002,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000001,
+        "source_user_session": "synthetic-3000000001",
+        "source_user_session_valid": true,
+        "event_fingerprint": "af55823c73ab73edc4eafd9f7da24403de895a292a75b0a74d1c9ca1819620a3",
+        "user_session": "3000000001-00000002",
+        "event_date": "2019-10-02"
+      }
+    },
+    {
+      "case": "train_user2_b",
+      "event": {
+        "event_time": "2019-10-03T12:00:00Z",
+        "event_type": "view",
+        "product_id": 4000000002,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000002,
+        "source_user_session": "synthetic-3000000002",
+        "source_user_session_valid": true,
+        "event_fingerprint": "20faef48913fae1ac8fe43839902a0a3be6144b76155f9fcaad8709582ace323",
+        "user_session": "3000000002-00000001",
+        "event_date": "2019-10-03"
+      }
+    },
+    {
+      "case": "train_user2_c",
+      "event": {
+        "event_time": "2019-10-03T12:05:00Z",
+        "event_type": "cart",
+        "product_id": 4000000003,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000002,
+        "source_user_session": "synthetic-3000000002",
+        "source_user_session_valid": true,
+        "event_fingerprint": "2295e4340bfcc550999203b91bcc0b24aeab31ed87d174cf5488419361f65436",
+        "user_session": "3000000002-00000001",
+        "event_date": "2019-10-03"
+      }
+    },
+    {
+      "case": "train_remove_only_user",
+      "event": {
+        "event_time": "2019-10-04T12:00:00Z",
+        "event_type": "remove_from_cart",
+        "product_id": 4000000004,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000003,
+        "source_user_session": "synthetic-3000000003",
+        "source_user_session_valid": true,
+        "event_fingerprint": "ec190e3f98b72f825f107c8e5c615cb8a6d0dcd2f05ccc5a2627364d8b36cee7",
+        "user_session": "3000000003-00000001",
+        "event_date": "2019-10-04"
+      }
+    },
+    {
+      "case": "train_remove_only_item",
+      "event": {
+        "event_time": "2019-10-04T13:00:00Z",
+        "event_type": "remove_from_cart",
+        "product_id": 4000000004,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000001,
+        "source_user_session": "synthetic-3000000001",
+        "source_user_session_valid": true,
+        "event_fingerprint": "26b90762beb6b57ee903bedaeb7abeb6d26dc4ff5d59f9cb95e4e91ed276dc9a",
+        "user_session": "3000000001-00000003",
+        "event_date": "2019-10-04"
+      }
+    },
+    {
+      "case": "train_last_second",
+      "event": {
+        "event_time": "2019-10-31T23:59:59Z",
+        "event_type": "purchase",
+        "product_id": 4000000001,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000002,
+        "source_user_session": "synthetic-3000000002",
+        "source_user_session_valid": true,
+        "event_fingerprint": "0f2069c3281dbd5cfe4cf313b6a3f46b2a26b5e74fc0fe9aadfe60c3ff5fc0b8",
+        "user_session": "3000000002-00000002",
+        "event_date": "2019-10-31"
+      }
+    },
+    {
+      "case": "train_known_no_warm_label",
+      "event": {
+        "event_time": "2019-10-31T23:59:59Z",
+        "event_type": "view",
+        "product_id": 4000000003,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000006,
+        "source_user_session": "synthetic-3000000006",
+        "source_user_session_valid": true,
+        "event_fingerprint": "4054e23326eaa908e92bc284bc86db63fd4f3d82175c8ec33d2a38a0a844c242",
+        "user_session": "3000000006-00000001",
+        "event_date": "2019-10-31"
+      }
+    },
+    {
+      "case": "dev_start_repeat_purchase",
+      "event": {
+        "event_time": "2019-11-01T00:00:00Z",
+        "event_type": "purchase",
+        "product_id": 4000000001,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000001,
+        "source_user_session": "synthetic-3000000001",
+        "source_user_session_valid": true,
+        "event_fingerprint": "c14b4ecbe6428bb4dde47c795252b93b2c3b7a7c659010da31b075ce8a7256c1",
+        "user_session": "3000000001-00000004",
+        "event_date": "2019-11-01"
+      }
+    },
+    {
+      "case": "dev_repeat_purchase_again",
+      "event": {
+        "event_time": "2019-11-01T00:10:00Z",
+        "event_type": "purchase",
+        "product_id": 4000000001,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000001,
+        "source_user_session": "synthetic-3000000001",
+        "source_user_session_valid": true,
+        "event_fingerprint": "352c50fae8400af8c4da9c05d9419e42c10ea5b6da999fbcbbad8ff02eb44ddb",
+        "user_session": "3000000001-00000004",
+        "event_date": "2019-11-01"
+      }
+    },
+    {
+      "case": "dev_cold_item",
+      "event": {
+        "event_time": "2019-11-02T10:00:00Z",
+        "event_type": "purchase",
+        "product_id": 4000000004,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000001,
+        "source_user_session": "synthetic-3000000001",
+        "source_user_session_valid": true,
+        "event_fingerprint": "78e407ced097c7d687fa69f04ce8ffea8b9d9eac8e5535153ec10a432aaea57a",
+        "user_session": "3000000001-00000005",
+        "event_date": "2019-11-02"
+      }
+    },
+    {
+      "case": "dev_user2_purchase",
+      "event": {
+        "event_time": "2019-11-03T12:00:00Z",
+        "event_type": "purchase",
+        "product_id": 4000000003,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000002,
+        "source_user_session": "synthetic-3000000002",
+        "source_user_session_valid": true,
+        "event_fingerprint": "aa2756c78e75281717d97433427ff2f06af5a38052b19e2ff2bb45f53859b0b8",
+        "user_session": "3000000002-00000003",
+        "event_date": "2019-11-03"
+      }
+    },
+    {
+      "case": "dev_cold_user",
+      "event": {
+        "event_time": "2019-11-04T12:00:00Z",
+        "event_type": "purchase",
+        "product_id": 4000000002,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000003,
+        "source_user_session": "synthetic-3000000003",
+        "source_user_session_valid": true,
+        "event_fingerprint": "8aa8caae77a1b6c79ebd59115864e159ccafe0d93207f3962e45d7ea50798119",
+        "user_session": "3000000003-00000002",
+        "event_date": "2019-11-04"
+      }
+    },
+    {
+      "case": "dev_cold_user_and_item",
+      "event": {
+        "event_time": "2019-11-05T12:00:00Z",
+        "event_type": "purchase",
+        "product_id": 4000000005,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000004,
+        "source_user_session": "synthetic-3000000004",
+        "source_user_session_valid": true,
+        "event_fingerprint": "1fc4845faba916fdf81c4e3ed94894c467b116e8e2718a1a79c4c5a963c6ffc6",
+        "user_session": "3000000004-00000001",
+        "event_date": "2019-11-05"
+      }
+    },
+    {
+      "case": "dev_post_cutoff_view",
+      "event": {
+        "event_time": "2019-11-06T12:00:00Z",
+        "event_type": "view",
+        "product_id": 4000000005,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000001,
+        "source_user_session": "synthetic-3000000001",
+        "source_user_session_valid": true,
+        "event_fingerprint": "fefb39c76767bc7b38c955566262a599f9a00b75752f8dfd3ba315fe6a0c4be8",
+        "user_session": "3000000001-00000006",
+        "event_date": "2019-11-06"
+      }
+    },
+    {
+      "case": "dev_post_cutoff_cart",
+      "event": {
+        "event_time": "2019-11-10T12:00:00Z",
+        "event_type": "cart",
+        "product_id": 4000000002,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000002,
+        "source_user_session": "synthetic-3000000002",
+        "source_user_session_valid": true,
+        "event_fingerprint": "b7e425cbaa3769d9659ebfa0d0491f751ee3bb1782e2ea8a0c460305c1f89e86",
+        "user_session": "3000000002-00000004",
+        "event_date": "2019-11-10"
+      }
+    },
+    {
+      "case": "dev_last_second_cold_item",
+      "event": {
+        "event_time": "2019-11-14T23:59:59Z",
+        "event_type": "purchase",
+        "product_id": 4000000004,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000006,
+        "source_user_session": "synthetic-3000000006",
+        "source_user_session_valid": true,
+        "event_fingerprint": "2c2b199e20ee5e3353db54f68c3e32f290663c56e6bbf2896a1b44b63a5146a4",
+        "user_session": "3000000006-00000002",
+        "event_date": "2019-11-14"
+      }
+    },
+    {
+      "case": "dev_last_second_view",
+      "event": {
+        "event_time": "2019-11-14T23:59:59Z",
+        "event_type": "view",
+        "product_id": 4000000003,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000001,
+        "source_user_session": "synthetic-3000000001",
+        "source_user_session_valid": true,
+        "event_fingerprint": "2f0db2da144f68e6e409a8762aa7447bff25c20e272ab3f7ad3959ce0ad2535b",
+        "user_session": "3000000001-00000007",
+        "event_date": "2019-11-14"
+      }
+    },
+    {
+      "case": "final_start",
+      "event": {
+        "event_time": "2019-11-15T00:00:00Z",
+        "event_type": "purchase",
+        "product_id": 4000000005,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000001,
+        "source_user_session": "synthetic-3000000001",
+        "source_user_session_valid": true,
+        "event_fingerprint": "53607cc0b0e19228bde7ddab7dfe6b66d53afd15b01c40e4c62001a0ae789aa6",
+        "user_session": "3000000001-00000007",
+        "event_date": "2019-11-15"
+      }
+    },
+    {
+      "case": "final_user2_purchase",
+      "event": {
+        "event_time": "2019-11-16T12:00:00Z",
+        "event_type": "purchase",
+        "product_id": 4000000001,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000002,
+        "source_user_session": "synthetic-3000000002",
+        "source_user_session_valid": true,
+        "event_fingerprint": "874450bed0c44df4adce757eb643aa9c337c122f98a5625bf25304bb084c1cd0",
+        "user_session": "3000000002-00000005",
+        "event_date": "2019-11-16"
+      }
+    },
+    {
+      "case": "final_cold_user",
+      "event": {
+        "event_time": "2019-11-17T12:00:00Z",
+        "event_type": "purchase",
+        "product_id": 4000000001,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000005,
+        "source_user_session": "synthetic-3000000005",
+        "source_user_session_valid": true,
+        "event_fingerprint": "749a712501fe81ceccc4f70f3d36e44bd9cf20140d7b624eb468acb356bb64a5",
+        "user_session": "3000000005-00000001",
+        "event_date": "2019-11-17"
+      }
+    },
+    {
+      "case": "final_cold_item",
+      "event": {
+        "event_time": "2019-11-18T12:00:00Z",
+        "event_type": "purchase",
+        "product_id": 4000000006,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000001,
+        "source_user_session": "synthetic-3000000001",
+        "source_user_session_valid": true,
+        "event_fingerprint": "630869159af16e8e9a5b8d1976b7e78f6d7b9805bd1b1aae27646b49f94c31e3",
+        "user_session": "3000000001-00000008",
+        "event_date": "2019-11-18"
+      }
+    },
+    {
+      "case": "final_cold_user_and_item",
+      "event": {
+        "event_time": "2019-11-19T12:00:00Z",
+        "event_type": "purchase",
+        "product_id": 4000000006,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000005,
+        "source_user_session": "synthetic-3000000005",
+        "source_user_session_valid": true,
+        "event_fingerprint": "c256911e29fa6c1d0aa507f98f9c8ebe1d176689aca3dc0118a0be975c5dec81",
+        "user_session": "3000000005-00000002",
+        "event_date": "2019-11-19"
+      }
+    },
+    {
+      "case": "final_last_second",
+      "event": {
+        "event_time": "2019-11-30T23:59:59Z",
+        "event_type": "purchase",
+        "product_id": 4000000003,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000006,
+        "source_user_session": "synthetic-3000000006",
+        "source_user_session_valid": true,
+        "event_fingerprint": "9c76b42729b42583088bb96c86cf63bb7ba337e5200d0aa81926ad95908cb688",
+        "user_session": "3000000006-00000003",
+        "event_date": "2019-11-30"
+      }
+    },
+    {
+      "case": "final_repeat_purchase",
+      "event": {
+        "event_time": "2019-11-30T23:59:59Z",
+        "event_type": "purchase",
+        "product_id": 4000000005,
+        "category_id": 201,
+        "category_code": "synthetic.category",
+        "brand": "synthetic",
+        "price": 10.0,
+        "user_id": 3000000001,
+        "source_user_session": "synthetic-3000000001",
+        "source_user_session_valid": true,
+        "event_fingerprint": "8a5ee4a2dfec4adf0d41476203bbe21bbc1cee9ae3e4870770a84bc96dcc5ec7",
+        "user_session": "3000000001-00000009",
+        "event_date": "2019-11-30"
+      }
+    }
+  ],
+  "development_predictions": [
+    {
+      "user_idx": 0,
+      "predicted": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "user_idx": 2,
+      "predicted": [
+        2
+      ]
+    }
+  ]
+}

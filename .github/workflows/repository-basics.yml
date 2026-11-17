@@ -17,4 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check repository structure and local links
         shell: pwsh
-        run: ./scripts/check_repository.ps1
+        run: ./scripts/verify.ps1 -Scope repo
+      - name: Host tooling regression checks
+        shell: pwsh
+        run: ./tests/harness/test_repository_tools.ps1

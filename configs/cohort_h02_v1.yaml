@@ -1,0 +1,10 @@
+config_version: 1
+shared_config: configs/project.yaml
+cohort:
+  # H02 v1: fix the policy before eligibility/workload inspection or model fit.
+  # Ten times the historical smoke rate; retain full selected-user history.
+  # This is a workload planning choice, not a guarantee of evaluation counts.
+  study_start: '2019-10-01'
+  study_end_exclusive: '2019-11-15'
+  modulo: 10000
+  selected_buckets: [0]

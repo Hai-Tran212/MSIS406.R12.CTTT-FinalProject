@@ -29,11 +29,17 @@ def main():
                 "configs/project.yaml",
                 "configs/data_contract.yaml",
                 "configs/sampling.yaml",
+                "configs/ml_pipeline.yaml",
+                "configs/evaluation_protocol.yaml",
+                "configs/als.yaml",
+                "configs/popularity.yaml",
+                "configs/serving_export.yaml",
             ],
         ),
         Path("requirements/common.txt"),
         Path("src/ingestion/cloud_smoke.py"),
         Path("src/processing/bronze_to_silver.py"),
+        Path("src/models/run_ml.py"),
     ]:
         destination = args.output / path.name
         shutil.copyfile(path, destination)

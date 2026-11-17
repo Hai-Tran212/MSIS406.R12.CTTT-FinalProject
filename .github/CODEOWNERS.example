@@ -7,6 +7,14 @@
 /src/features/ @REPLACE_M3
 /src/serving/ @REPLACE_M3
 /docker/ @REPLACE_M1
+/.dockerignore @REPLACE_M1
+/AGENTS.md @REPLACE_M1 @REPLACE_M2 @REPLACE_M3
+/scripts/verify.ps1 @REPLACE_M1 @REPLACE_M2 @REPLACE_M3
+/docs/agent_workflow.md @REPLACE_M1 @REPLACE_M2 @REPLACE_M3
+/tests/harness/ @REPLACE_M1 @REPLACE_M2 @REPLACE_M3
+/tests/models/ @REPLACE_M2
+/tests/features/ @REPLACE_M3
+/tests/serving/ @REPLACE_M3
 /configs/ @REPLACE_M1 @REPLACE_M2 @REPLACE_M3
 /contracts/ @REPLACE_M1 @REPLACE_M2 @REPLACE_M3
 /requirements/ @REPLACE_M1 @REPLACE_M2 @REPLACE_M3

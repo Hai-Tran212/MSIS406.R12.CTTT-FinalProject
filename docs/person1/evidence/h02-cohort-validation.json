@@ -1,0 +1,651 @@
+{
+  "kind": "m1_h02_cohort_silver_producer_verification",
+  "created_at_utc": "2026-11-17T08:44:42.792129+00:00",
+  "task_ids": [
+    "M1-02",
+    "M1-03"
+  ],
+  "techniques": [
+    "T01",
+    "T02",
+    "T07"
+  ],
+  "status": "producer_technically_verified_consumer_review_pending",
+  "selected_candidate": "v3",
+  "source_identity": {
+    "m1_source_ref": "e88c767bd3a14990c6d91b0e22b513592e442320",
+    "integration_base": "22a17ff81c27b2e9835fb1224aea52a7058fcdd0",
+    "task_branch": "m1/h01-local-acceptance",
+    "core_source_and_old_configs_unchanged": true,
+    "protected_paths": [
+      "src",
+      "configs/cohort.yaml",
+      "configs/data_contract.yaml",
+      "configs/evaluation_protocol.yaml",
+      "configs/als.yaml",
+      "configs/popularity.yaml",
+      "compose.yaml"
+    ],
+    "source_archive": {
+      "uri": "artifacts/handoffs/m2-h01-local-20261116/attempt-01/project-source.zip",
+      "sha256": "c5f9c2e3a5f3c527f7c18834c6c4781537231491b71becbb4bd6cac4b81e8318",
+      "bytes": 459803
+    },
+    "executed_core_package": {
+      "uri": "artifacts/cohort-h02-20261117/package/project.zip",
+      "sha256": "f9317657fce93fa854d0db4907f9b9fb9c4826c9bfcf12d87c5cf23467e58ef8",
+      "bytes": 78473
+    },
+    "producer_bundler": {
+      "uri": "scripts/build_silver_handoff.py",
+      "sha256": "8390a3d823887d4fb6d2348b0d7b358384d24ad7b3aca2b4ca26d450459e711d",
+      "bytes": 4382
+    },
+    "preserved_local_edit": {
+      "uri": "docs/person1/ingestion/phase4_fix_priorities.md",
+      "sha256": "0fa261fa53fc894a76594fef25f4d84aaebeaa96513c845cdbc4d949d3f7b013",
+      "bytes": 9097
+    }
+  },
+  "effective_selection": {
+    "parent_policy": {
+      "study_start": "2019-10-01",
+      "study_end_exclusive": "2019-11-15",
+      "modulo": 20000,
+      "selected_buckets": [
+        0,
+        5000,
+        10000
+      ],
+      "hash": "pmod(xxhash64(canonical_BIGINT_user_as_string), modulo)"
+    },
+    "retention_policy": {
+      "study_start": "2019-10-01",
+      "study_end_exclusive": "2019-11-15",
+      "modulo": 101,
+      "selected_buckets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "hash": "pmod(xxhash64(canonical_BIGINT_user_as_string), modulo)"
+    },
+    "scope": "Full retained-user history inherited from completed v2 extraction in original supplied sources/window",
+    "original_raw_sources": [
+      {
+        "uri": "data/raw/2019-Oct.csv",
+        "bytes": 5668612855,
+        "mtime_ns": 1793611028454721200,
+        "checksum_scope": "source_not_hashed_size_mtime_checked"
+      },
+      {
+        "uri": "data/raw/2019-Nov.csv",
+        "bytes": 9006762395,
+        "mtime_ns": 1793610977971029700,
+        "checksum_scope": "source_not_hashed_size_mtime_checked"
+      }
+    ],
+    "original_raw_full_sha256_computed": false,
+    "original_raw_scan_in_v3": false,
+    "parent_selection": {
+      "uri": "data/samples/run_id=dev-cohort-h02-v2-20261117/stage=development_cohort/attempt_id=01/manifest.json",
+      "sha256": "42d130177cd5d82c726714261d512d810582616a8ce93f09edd45509a6ceb396",
+      "bytes": 3457
+    },
+    "parent_data_archive": {
+      "uri": "artifacts/handoffs/m1-h02-cohort-20261117/attempt-02/silver-handoff.zip",
+      "sha256": "3563553721cac7c61eba60682f384ed04420cf2eabf2d73be4b60c4d0a0aa978",
+      "bytes": 1302090
+    },
+    "preflight": {
+      "uri": "artifacts/cohort-h02-v3-20261117/preflight.json",
+      "sha256": "9d02f50e0b511701370bfc5b5ab441dcfc99063eea39759c59b76bb1d813c94c",
+      "bytes": 3525
+    },
+    "retained_history_audit": {
+      "uri": "artifacts/cohort-h02-v3-20261117/csv-readback.json",
+      "sha256": "6bb309f3e2aaebb6cb244a67f570730c9b3ef8d019885c351a842c97522bebf3",
+      "bytes": 1928
+    },
+    "development_holdout_diagnostics_influenced_sizing": true,
+    "individual_labels_or_model_metrics_used_for_selection": false
+  },
+  "primary_input": {
+    "selection": {
+      "uri": "data/samples/run_id=dev-cohort-h02-v3-20261117/stage=development_cohort/attempt_id=01/manifest.json",
+      "sha256": "bd75255277a25f70e45285cb2a705a21d8f59af057ce553a0b61c288b67a8196",
+      "bytes": 4614
+    },
+    "selected_counts": {
+      "sample_events": 8419,
+      "sample_users": 567
+    },
+    "silver_manifest": {
+      "uri": "artifacts/cohort-h02-v3-20261117/runs/run_id=cohort-h02-v3-20261117/stage=bronze_to_silver/attempt_id=01/manifest.json",
+      "sha256": "2b031731e13e1c4ed21c9b6855ced9bdede90084674d873c83d3aba9552ac0a6",
+      "bytes": 62756
+    },
+    "silver_counts": {
+      "etl_input_events": 8419,
+      "silver_events": 8412,
+      "duplicates_removed": 7,
+      "quarantine_events": 0
+    },
+    "data_archive": {
+      "uri": "artifacts/handoffs/m1-h02-cohort-20261117/attempt-03/silver-handoff.zip",
+      "sha256": "e21729f1ccd5ccca0ff8cf3868a4db453e8b8651b4918fe68281673be6fbe130",
+      "bytes": 1274573
+    },
+    "bundle_receipt": {
+      "uri": "artifacts/handoffs/m1-h02-cohort-20261117/attempt-03/bundle.json",
+      "sha256": "ff1aca5e7d5f9395e0940978d796c9d154f313239fcd2c69898dab5c941006de",
+      "bytes": 737
+    }
+  },
+  "ml_readiness": {
+    "report": {
+      "uri": "artifacts/cohort-h02-v3-20261117/readiness.json",
+      "sha256": "0f9527543a78c2a3c18d60cef0d8b93f38127262488a69205e88246a730fb688",
+      "bytes": 77423
+    },
+    "ready_for_current_als": true,
+    "counts": {
+      "distinct_purchase_pairs": 35,
+      "raw_label_users": 25,
+      "raw_label_items": 34,
+      "cold_users": 9,
+      "cold_items": 11,
+      "cold_user_pairs": 11,
+      "cold_item_pairs": 11,
+      "both_cold_pairs": 2,
+      "eligible_pairs": 15,
+      "input_silver_events": 8412,
+      "train_events": 5388,
+      "development_holdout_events": 3024,
+      "weighted_train_events": 5388,
+      "train_users": 410,
+      "train_items": 2380,
+      "train_interactions": 3017,
+      "purchase_events": 47,
+      "evaluation_users": 11,
+      "excluded_label_users": 14
+    },
+    "scoring_pairs": 975800,
+    "checks": {
+      "eligible_evaluation_users": true,
+      "als_train_limit": true,
+      "als_scoring_limit": true,
+      "all_train_users_serving_limit": false
+    },
+    "limits": {
+      "max_train_interactions": 100000,
+      "max_scoring_pairs": 1000000,
+      "max_served_users": 20
+    },
+    "configurations": [
+      {
+        "uri": "configs/evaluation_protocol.yaml",
+        "sha256": "411b42bd4ad695f7ac47049eafefae63ceb62b95f9fb7930f7833fae896ec5a0",
+        "bytes": 2190
+      },
+      {
+        "uri": "configs/als.yaml",
+        "sha256": "2ea04c1fb8aa01b22eb97b10d9b51dd0cedd704300eb7b0e5907549f783101dc",
+        "bytes": 994
+      },
+      {
+        "uri": "configs/serving.yaml",
+        "sha256": "cd5eaad9703a2548e7f143b9c5fe3f51cb4662dfe349908095f07958a25c9469",
+        "bytes": 606
+      },
+      {
+        "uri": "configs/data_contract.yaml",
+        "sha256": "2a5e02c5b1d9485b6a56b48f0baeccf2b24bd0d57ff8a42d483172a54d31bd86",
+        "bytes": 6563
+      },
+      {
+        "uri": "configs/project.yaml",
+        "sha256": "1fb4cc21f2c8af25292e1200f401d7f9e66dea701f166377428a567c41ee71db",
+        "bytes": 915
+      }
+    ],
+    "formula": "all train users x positive-train candidate items",
+    "serving_diagnostic": "False serving cap is reported, not a gate for reduced comparison",
+    "real_data_model_fitted": false,
+    "final_test_data_read_by_ml_readiness": false
+  },
+  "coverage": {
+    "report": {
+      "uri": "artifacts/cohort-h02-v3-20261117/coverage.json",
+      "sha256": "47fe8ce88bc278a3c92037340c4d309c7a7f4aae2f7351ae5a13e21e01e07aa3",
+      "bytes": 14621
+    },
+    "scope": "all_selected_development_silver_events_not_full_raw_source",
+    "silver_events": 8412,
+    "active_users": 567,
+    "active_dates": 45,
+    "event_types": {
+      "cart": 241,
+      "purchase": 214,
+      "view": 7957
+    },
+    "distinct_category_ids": 312,
+    "distinct_category_codes": 94,
+    "schema": {
+      "event_time": "timestamp",
+      "event_type": "string",
+      "product_id": "bigint",
+      "category_id": "bigint",
+      "category_code": "string",
+      "brand": "string",
+      "price": "double",
+      "user_id": "bigint",
+      "source_user_session": "string",
+      "source_user_session_valid": "boolean",
+      "event_fingerprint": "string",
+      "user_session": "string",
+      "event_date": "date"
+    },
+    "activity_distribution": "Exact histogram in coverage report",
+    "representativeness": "Not established by hash sampling or coverage counts"
+  },
+  "receiver_rehearsal": {
+    "location": "artifacts/h02-receiver-v2-20261117/source",
+    "mount": "Fresh M2 source and delivered parent/primary data only at /workspace",
+    "readiness": {
+      "uri": "artifacts/h02-receiver-v2-20261117/source/artifacts/h02-receiver-readiness-final.json",
+      "sha256": "0f9527543a78c2a3c18d60cef0d8b93f38127262488a69205e88246a730fb688",
+      "bytes": 77423
+    },
+    "lineage": {
+      "uri": "artifacts/h02-receiver-v2-20261117/source/artifacts/h02-receiver-lineage-check-final.json",
+      "sha256": "316440f5de83f2fc9c39f89afd99f77fd8beca0d5307675f24b5acd2b5329c64",
+      "bytes": 647
+    },
+    "counts_checks_scoring_match_producer": true,
+    "original_raw_csvs_absent": true,
+    "independent_member_m3_rerun": false
+  },
+  "attempts": [
+    {
+      "version": 1,
+      "role": "technical candidate below evaluation-count planning goal",
+      "selection": {
+        "uri": "data/samples/run_id=dev-cohort-h02-20261117/stage=development_cohort/attempt_id=01/manifest.json",
+        "sha256": "cdf4dfb7330191f4f4df04dad4e55d03242e8d186547648491cabd2f1c3dc237",
+        "bytes": 3407
+      },
+      "config": {
+        "uri": "configs/cohort_h02_v1.yaml",
+        "sha256": "a85f9aa1b14467f0deafc47f5184eb30adf4694ce387e41c894f37132f98c9e5",
+        "bytes": 400
+      },
+      "selected_counts": {
+        "sample_events": 5833,
+        "sample_users": 373
+      },
+      "silver_manifest": {
+        "uri": "artifacts/cohort-h02-20261117/runs/run_id=cohort-h02-20261117/stage=bronze_to_silver/attempt_id=01/manifest.json",
+        "sha256": "28cd7d7d10a09dec5edb4a90474bf6ded76b7a58d6964c6ad716164a5cc030aa",
+        "bytes": 60963
+      },
+      "silver_counts": {
+        "etl_input_events": 5833,
+        "silver_events": 5830,
+        "duplicates_removed": 3,
+        "quarantine_events": 0
+      },
+      "readiness": {
+        "uri": "artifacts/cohort-h02-20261117/readiness.json",
+        "sha256": "3e63f10f0fe0bcdc735a37d906b4034a083bd23ea7bfbdbe957f107ea3942a35",
+        "bytes": 73996
+      },
+      "counts": {
+        "distinct_purchase_pairs": 19,
+        "raw_label_users": 14,
+        "raw_label_items": 19,
+        "cold_users": 7,
+        "cold_items": 8,
+        "cold_user_pairs": 9,
+        "cold_item_pairs": 8,
+        "both_cold_pairs": 3,
+        "eligible_pairs": 5,
+        "input_silver_events": 5830,
+        "train_events": 3846,
+        "development_holdout_events": 1984,
+        "weighted_train_events": 3846,
+        "train_users": 268,
+        "train_items": 1817,
+        "train_interactions": 2190,
+        "purchase_events": 29,
+        "evaluation_users": 4,
+        "excluded_label_users": 10
+      },
+      "scoring_pairs": 486956,
+      "ready_for_current_als": true,
+      "profile": {
+        "uri": "artifacts/cohort-h02-20261117/coverage.json",
+        "sha256": "0c0549c3b67579d5a137eca3f437fa4285a57ada26945d2ce774948c8dd7666d",
+        "bytes": 12847
+      },
+      "cohort_stage_seconds": 2324.23117922,
+      "silver_stage_seconds": 207.75404437399993
+    },
+    {
+      "version": 2,
+      "role": "lineage parent, current all-train scoring over budget",
+      "selection": {
+        "uri": "data/samples/run_id=dev-cohort-h02-v2-20261117/stage=development_cohort/attempt_id=01/manifest.json",
+        "sha256": "42d130177cd5d82c726714261d512d810582616a8ce93f09edd45509a6ceb396",
+        "bytes": 3457
+      },
+      "config": {
+        "uri": "configs/cohort_h02_v2.yaml",
+        "sha256": "651d3fce08797428a0419ef6d0422d422ec22c89461f3e21ae92d10389835233",
+        "bytes": 387
+      },
+      "selected_counts": {
+        "sample_events": 8695,
+        "sample_users": 589
+      },
+      "silver_manifest": {
+        "uri": "artifacts/cohort-h02-v2-20261117/runs/run_id=cohort-h02-v2-20261117/stage=bronze_to_silver/attempt_id=01/manifest.json",
+        "sha256": "e1bd5ed0ed0236bd8f9f797c3a1cca67f7ca88237181e4bfd9e999cae67b4367",
+        "bytes": 62757
+      },
+      "silver_counts": {
+        "etl_input_events": 8695,
+        "silver_events": 8688,
+        "duplicates_removed": 7,
+        "quarantine_events": 0
+      },
+      "readiness": {
+        "uri": "artifacts/cohort-h02-v2-20261117/readiness.json",
+        "sha256": "76dcda2d26177c8aecb508f59cbec039274ab8dbc2dea71bad7e4551a82293ec",
+        "bytes": 77453
+      },
+      "counts": {
+        "distinct_purchase_pairs": 35,
+        "raw_label_users": 25,
+        "raw_label_items": 34,
+        "cold_users": 9,
+        "cold_items": 11,
+        "cold_user_pairs": 11,
+        "cold_item_pairs": 11,
+        "both_cold_pairs": 2,
+        "eligible_pairs": 15,
+        "input_silver_events": 8688,
+        "train_events": 5539,
+        "development_holdout_events": 3149,
+        "weighted_train_events": 5539,
+        "train_users": 427,
+        "train_items": 2448,
+        "train_interactions": 3120,
+        "purchase_events": 47,
+        "evaluation_users": 11,
+        "excluded_label_users": 14
+      },
+      "scoring_pairs": 1045296,
+      "ready_for_current_als": false,
+      "profile": {
+        "uri": "artifacts/cohort-h02-v2-20261117/coverage.json",
+        "sha256": "4e10285f205db66285dbbc2473f53f59f9183c62f13ed5f56bd7150c6e812d25",
+        "bytes": 14705
+      },
+      "cohort_stage_seconds": 2787.533117952001,
+      "silver_stage_seconds": 192.9569126589995
+    },
+    {
+      "version": 3,
+      "role": "selected producer handoff, current ALS gates passed",
+      "selection": {
+        "uri": "data/samples/run_id=dev-cohort-h02-v3-20261117/stage=development_cohort/attempt_id=01/manifest.json",
+        "sha256": "bd75255277a25f70e45285cb2a705a21d8f59af057ce553a0b61c288b67a8196",
+        "bytes": 4614
+      },
+      "config": {
+        "uri": "configs/cohort_h02_v3.yaml",
+        "sha256": "10f97bdd0139155169de9cbf151d91c036d98459c376b68a40d43e86692bc7a9",
+        "bytes": 791
+      },
+      "selected_counts": {
+        "sample_events": 8419,
+        "sample_users": 567
+      },
+      "silver_manifest": {
+        "uri": "artifacts/cohort-h02-v3-20261117/runs/run_id=cohort-h02-v3-20261117/stage=bronze_to_silver/attempt_id=01/manifest.json",
+        "sha256": "2b031731e13e1c4ed21c9b6855ced9bdede90084674d873c83d3aba9552ac0a6",
+        "bytes": 62756
+      },
+      "silver_counts": {
+        "etl_input_events": 8419,
+        "silver_events": 8412,
+        "duplicates_removed": 7,
+        "quarantine_events": 0
+      },
+      "readiness": {
+        "uri": "artifacts/cohort-h02-v3-20261117/readiness.json",
+        "sha256": "0f9527543a78c2a3c18d60cef0d8b93f38127262488a69205e88246a730fb688",
+        "bytes": 77423
+      },
+      "counts": {
+        "distinct_purchase_pairs": 35,
+        "raw_label_users": 25,
+        "raw_label_items": 34,
+        "cold_users": 9,
+        "cold_items": 11,
+        "cold_user_pairs": 11,
+        "cold_item_pairs": 11,
+        "both_cold_pairs": 2,
+        "eligible_pairs": 15,
+        "input_silver_events": 8412,
+        "train_events": 5388,
+        "development_holdout_events": 3024,
+        "weighted_train_events": 5388,
+        "train_users": 410,
+        "train_items": 2380,
+        "train_interactions": 3017,
+        "purchase_events": 47,
+        "evaluation_users": 11,
+        "excluded_label_users": 14
+      },
+      "scoring_pairs": 975800,
+      "ready_for_current_als": true,
+      "profile": {
+        "uri": "artifacts/cohort-h02-v3-20261117/coverage.json",
+        "sha256": "47fe8ce88bc278a3c92037340c4d309c7a7f4aae2f7351ae5a13e21e01e07aa3",
+        "bytes": 14621
+      },
+      "cohort_stage_seconds": 29.326401382999393,
+      "silver_stage_seconds": 107.28634229700037
+    }
+  ],
+  "validation": {
+    "handoff_regressions_passed": 12,
+    "handoff_regression_log": {
+      "uri": "artifacts/cohort-h02-20261117/logs/03-handoff-regression.log",
+      "sha256": "629435751808f4bc5f871c263a4c8d9df0baee2486c6a9db91bdc53d941290d1",
+      "bytes": 1090
+    },
+    "full_suite_passed": 344,
+    "full_suite_warnings": 2,
+    "full_suite_test_seconds": 1224.28,
+    "full_suite_log": {
+      "uri": "artifacts/cohort-h02-20261117/logs/04-full-verification.log",
+      "sha256": "ba4b78f80fcac206be302df018a05b04e818c1c8a2916ab2fde0312e5f627add",
+      "bytes": 4882
+    },
+    "scope_note": "Production code unchanged since full verification; later per-run policy snapshots have actual pipeline validations",
+    "primary_logs": [
+      {
+        "uri": "artifacts/cohort-h02-v3-20261117/logs/01-cohort.log",
+        "sha256": "61efb85627abb5931352b2d5658d328ff131ae4f0e4c51ec20b8c61fc2c8e397",
+        "bytes": 3234
+      },
+      {
+        "uri": "artifacts/cohort-h02-v3-20261117/logs/02-csv-history-audit.log",
+        "sha256": "6e000f5823ee7169800eb18304abd1e204224a37513aca28d2fd10ec9a629a2f",
+        "bytes": 168
+      },
+      {
+        "uri": "artifacts/cohort-h02-v3-20261117/logs/03-silver.log",
+        "sha256": "01ffc277e4bdc4bb89aa1042a7759f7f9446cb53e039d793cd2c4041bed65625",
+        "bytes": 8408
+      },
+      {
+        "uri": "artifacts/cohort-h02-v3-20261117/logs/04-silver-validation.log",
+        "sha256": "92c0ff607b706794890526bde7ebf6094383a43f5e34c652afb383947c56c3f3",
+        "bytes": 136
+      },
+      {
+        "uri": "artifacts/cohort-h02-v3-20261117/logs/05-readiness.log",
+        "sha256": "c66a46e9565cbd527905b9b27be9a44ea705708007a9a9a9594df0dabcc77072",
+        "bytes": 11134
+      },
+      {
+        "uri": "artifacts/cohort-h02-v3-20261117/logs/06-silver-profile.log",
+        "sha256": "5563d5d6f21423edda48943b55f8e8a870684ca3d9db944620b6418eed5245e6",
+        "bytes": 4388
+      },
+      {
+        "uri": "artifacts/cohort-h02-v3-20261117/logs/07-data-bundle.log",
+        "sha256": "7afe5253869502be6128ab7f2ad28b3ecc2ab1b5d8a06622427ec55a2c640793",
+        "bytes": 198
+      },
+      {
+        "uri": "artifacts/cohort-h02-v3-20261117/logs/08-receiver-lineage.log",
+        "sha256": "847a7ac3430a2216cef5a0c8b81d3be74dc591bd0b61812aaead232b5abe108a",
+        "bytes": 1100
+      },
+      {
+        "uri": "artifacts/cohort-h02-v3-20261117/logs/09-receiver-validation.log",
+        "sha256": "92c0ff607b706794890526bde7ebf6094383a43f5e34c652afb383947c56c3f3",
+        "bytes": 136
+      },
+      {
+        "uri": "artifacts/cohort-h02-v3-20261117/logs/10-receiver-readiness.log",
+        "sha256": "20380c4dfbd1579748920c6c293c4de1504e5dd12af86f6f142073a40021e2f3",
+        "bytes": 11304
+      }
+    ]
+  },
+  "runtime": {
+    "python": "3.11.14",
+    "java": "11.0.29",
+    "spark": "3.5.3",
+    "master": "local[2]",
+    "configured_driver_memory": "1g",
+    "shuffle_partitions": 4,
+    "docker_engine_cpus": 8,
+    "docker_engine_memory_bytes": 8218955776,
+    "memory_scope": "Configured driver memory is not a total RSS cap",
+    "timing_scope": "Complete cohort/Silver stage wall times; overlapping jobs, not a controlled benchmark"
+  },
+  "review": {
+    "m2_acknowledgement": "pending",
+    "m3_coverage_review": "pending",
+    "global_protocol_status": "pending_consumer_review, unchanged",
+    "H03_model_comparison_complete": false,
+    "F05_independent_m3_rerun_complete": false
+  },
+  "limitations": [
+    "Eleven users are at the low end of the planning goal; statistical adequacy/population quality is not claimed.",
+    "Development holdout diagnostics influenced sizing; not untouched final-test evidence.",
+    "V3 is derived-cohort retention, not independent original-source extraction.",
+    "Raw originals have size/mtime identities; derived files/packages have full SHA-256.",
+    "M2 must retain the complete frozen evaluation population and all missing/cold/excluded diagnostics."
+  ]
+}

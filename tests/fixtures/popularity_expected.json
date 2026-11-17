@@ -1,0 +1,24 @@
+{
+  "description": "Hand-calculated from M02 development pairs: item scores are 4+5, 8+1, and 3+1. The raw-ID tie puts item 0 before item 1.",
+  "item_scores": [
+    {"item_idx": 0, "product_id": 4000000001, "score": 9.0},
+    {"item_idx": 1, "product_id": 4000000002, "score": 9.0},
+    {"item_idx": 2, "product_id": 4000000003, "score": 4.0}
+  ],
+  "predicted_items": [0, 1, 2],
+  "per_user": [
+    {"user_idx": 0, "recommendation_count": 3, "relevant_count": 1, "hits": 1, "ap_at_k": 1.0, "recall_at_k": 1.0},
+    {"user_idx": 1, "recommendation_count": 3, "relevant_count": 1, "hits": 1, "ap_at_k": 0.3333333333333333, "recall_at_k": 1.0}
+  ],
+  "report": {
+    "k_requested": 10,
+    "k_effective": 3,
+    "candidate_items": 3,
+    "generated_users": 3,
+    "evaluation_users": 2,
+    "missing_prediction_users": 0,
+    "map_at_k": 0.6666666666666666,
+    "recall_at_k": 1.0,
+    "catalog_coverage_at_k": 1.0
+  }
+}

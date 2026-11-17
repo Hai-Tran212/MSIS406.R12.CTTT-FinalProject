@@ -22,7 +22,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--validate", action="store_true")
     parser.add_argument("--manifest")
-    parser.add_argument("--stage", choices=["bronze_to_silver", "analytics", "ml"])
+    parser.add_argument(
+        "--stage", choices=["bronze_to_silver", "analytics", "ml", "serving"]
+    )
     parser.add_argument("--input", nargs="+")
     parser.add_argument("--input-manifest")
     parser.add_argument("--output")

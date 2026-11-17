@@ -1,0 +1,30 @@
+# Intuition: positive preferences express confidence, not explicit star ratings.
+# One fixed local baseline, not a tuning search or permission for a full-data run.
+baseline_version: "1.0.0"
+status: pending_consumer_review
+algorithm: implicit_als
+evaluation_protocol: configs/evaluation_protocol.yaml
+popularity_config: configs/popularity.yaml
+parameters:
+  # Latent dimensions, not raw IDs or product categories.
+  rank: 8
+  maxIter: 10
+  # Regularize factors; alpha scales confidence in positive implicit activity.
+  regParam: 0.1
+  alpha: 40.0
+  # Reproducibility aid, not a promise of identical floating-point refits.
+  seed: 42
+  numUserBlocks: 2
+  numItemBlocks: 2
+  implicitPrefs: true
+  nonnegative: false
+  coldStartStrategy: nan
+  checkpointInterval: -1
+limits:
+  max_train_interactions: 100000
+  max_scoring_pairs: 1000000
+# Total work remains capped above; each score table is bounded independently.
+scoring:
+  strategy: blockwise_exact
+  user_block_size: 128
+  item_block_size: 256

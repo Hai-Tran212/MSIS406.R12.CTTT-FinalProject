@@ -1,0 +1,10 @@
+config_version: 2
+shared_config: configs/project.yaml
+cohort:
+  # H02 v2: fixed before this run's readiness/model results.
+  # Superset of v1: modulo-10000 bucket 0 equals buckets 0/10000 here.
+  # Add bucket 5000 for 1.5x v1; retain every selected user's full history.
+  study_start: '2019-10-01'
+  study_end_exclusive: '2019-11-15'
+  modulo: 20000
+  selected_buckets: [0, 5000, 10000]

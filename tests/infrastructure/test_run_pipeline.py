@@ -1,4 +1,4 @@
-"""Acceptance tests of the fixed three-stage runner; no credentials or cloud calls."""
+"""Runner acceptance tests; optional serving uses marker commands, not Firestore."""
 
 from copy import deepcopy
 import json
@@ -162,6 +162,97 @@ def test_retry_only_failed_ml_with_new_attempt_preserves_accepted_bytes(case):
         assert second["stages"][name]["accepted_manifest"] == ref
         assert Path(ref["uri"]).read_bytes() == original[name]
     assert "attempt_id=02" in second["stages"]["ml"]["accepted_manifest"]["uri"]
+
+
+def add_serving(args, *options):
+    settings = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
+    settings["stages"]["serving"] = {
+        **settings["stages"]["ml"],
+        "command": [
+            "python",
+            "tests/fixtures/pipeline_stage.py",
+            "--stage",
+            "serving",
+            *options,
+        ],
+    }
+    Path(args.config).write_text(yaml.safe_dump(settings), encoding="utf-8")
+
+
+def test_retry_serving_reuses_all_accepted_spark_stages(case):
+    add_serving(case, "--fail")
+    first = runner.run_pipeline(case)
+    assert first["status"] == "failed"
+    assert first["stages"]["serving"]["exit_code"] == 7
+    accepted = {
+        name: first["stages"][name]["accepted_manifest"] for name in runner.STAGES
+    }
+    original = {name: Path(ref["uri"]).read_bytes() for name, ref in accepted.items()}
+    case.reuse_summary = summary_path(case)
+    case.attempt_id = "02"
+    add_serving(case)
+    second = runner.run_pipeline(case)
+    assert second["status"] == "completed"
+    assert [stage["status"] for stage in second["stages"].values()] == [
+        "reused",
+        "reused",
+        "reused",
+        "completed",
+    ]
+    for name, ref in accepted.items():
+        assert second["stages"][name]["accepted_manifest"] == ref
+        assert Path(ref["uri"]).read_bytes() == original[name]
+        assert not (Path(second["logs"]) / f"{name}.log").exists()
+    serving = read_json(second["stages"]["serving"]["accepted_manifest"]["uri"])
+    assert serving["input_manifests"] == [accepted["ml"]]
+    assert serving["attempt_id"] == "02"
+
+
+@pytest.mark.parametrize("failed", ["bronze_to_silver", "ml", "analytics"])
+def test_serving_depends_on_accepted_ml_not_analytics(case, failed):
+    add_serving(case)
+    configure(
+        case,
+        failed,
+        "command",
+        ["python", "tests/fixtures/pipeline_stage.py", "--stage", failed, "--fail"],
+    )
+    result = runner.run_pipeline(case)
+    assert result["status"] == "failed"
+    expected = "completed" if failed == "analytics" else "blocked"
+    assert result["stages"]["serving"]["status"] == expected
+    if failed == "analytics":
+        serving = read_json(result["stages"]["serving"]["accepted_manifest"]["uri"])
+        assert serving["input_manifests"] == [
+            result["stages"]["ml"]["accepted_manifest"]
+        ]
+
+
+def test_serving_owner_validator_rejects_result(case):
+    add_serving(case)
+    configure(
+        case,
+        "serving",
+        "validator",
+        ["python", "tests/fixtures/pipeline_stage.py", "--validate", "--fail"],
+    )
+    result = runner.run_pipeline(case)
+    assert result["status"] == "failed"
+    assert result["stages"]["ml"]["status"] == "completed"
+    assert result["stages"]["serving"]["accepted_manifest"] is None
+    assert "owner validator failed" in result["stages"]["serving"]["error"]
+
+
+def test_optional_serving_cannot_silently_use_dataproc(case, monkeypatch):
+    add_serving(case)
+    settings = yaml.safe_load(Path(case.config).read_text(encoding="utf-8"))
+    settings["execution"] = "dataproc"
+    Path(case.config).write_text(yaml.safe_dump(settings), encoding="utf-8")
+    monkeypatch.setattr(runner, "read_json", lambda _: pytest.fail("unexpected I/O"))
+    with pytest.raises(
+        ValueError, match="serving integration currently requires local"
+    ):
+        runner.run_pipeline(case)
 
 
 @pytest.mark.parametrize(
@@ -362,7 +453,8 @@ def cloud_harness(case, monkeypatch):
         arguments[arguments.index("--config") + 1] = settings["stages"][name]["config"][
             "uri"
         ]
-        for flag in ("--config-uri", "--shared-config-uri"):
+        # The command boundary is remote; its marker stage still executes locally.
+        for flag in ("--config-uri", "--shared-config-uri", "--storage"):
             if flag in arguments:
                 index = arguments.index(flag)
                 del arguments[index : index + 2]
@@ -407,6 +499,12 @@ def test_one_cluster_cleanup_success_failure_and_interruption(cloud_harness, fai
         assert any(item.startswith("--files=") for item in command)
         arguments = command[command.index("--") + 1 :]
         assert arguments[arguments.index("--config") + 1] == "pipeline_stage.yaml"
+        if any("stage=ml" in part for part in command):
+            assert arguments[arguments.index("--storage") + 1] == "gcs"
+            assert (
+                arguments[arguments.index("--config-uri") + 1]
+                == settings["stages"]["ml"]["config"]["uri"]
+            )
 
 
 @pytest.mark.parametrize(

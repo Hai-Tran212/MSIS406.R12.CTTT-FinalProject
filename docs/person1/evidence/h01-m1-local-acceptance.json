@@ -1,0 +1,470 @@
+{
+  "kind": "m1_h01_local_technical_verification",
+  "created_at_utc": "2026-11-17T06:19:54.3211506Z",
+  "task_id": "M1-01",
+  "phase": "new_plan_phase_1_receive_and_verify_H01",
+  "status": "local_technical_work_complete",
+  "owner": "M1, AI-assisted",
+  "handoff": "H01",
+  "techniques": [
+    "T01: inventory existing sampler and smoke policy; no new selection",
+    "T07: source/config/runtime identity, immutable attempts and actual read-back"
+  ],
+  "source_identity": {
+    "m1_source_ref": "e88c767bd3a14990c6d91b0e22b513592e442320",
+    "m2_source_ref": "22a17ff81c27b2e9835fb1224aea52a7058fcdd0",
+    "integration_base": "22a17ff81c27b2e9835fb1224aea52a7058fcdd0",
+    "task_branch": "m1/h01-local-acceptance",
+    "source_archive": {
+      "uri": "artifacts/handoffs/m2-h01-local-20261116/attempt-01/project-source.zip",
+      "sha256": "c5f9c2e3a5f3c527f7c18834c6c4781537231491b71becbb4bd6cac4b81e8318",
+      "bytes": 459803
+    },
+    "handoff": {
+      "uri": "artifacts/handoffs/m2-h01-local-20261116/attempt-01/handoff.json",
+      "sha256": "959bb5d416e0f441786773d3a6e9048e04f9bbc529d0b6b6830aa96671b04dd4",
+      "bytes": 5127
+    },
+    "expanded_source_files_verified": 193,
+    "configurations": [
+      {
+        "uri": "configs/evaluation_protocol.yaml",
+        "sha256": "411b42bd4ad695f7ac47049eafefae63ceb62b95f9fb7930f7833fae896ec5a0",
+        "bytes": 2190,
+        "matches_handoff": true
+      },
+      {
+        "uri": "configs/als.yaml",
+        "sha256": "2ea04c1fb8aa01b22eb97b10d9b51dd0cedd704300eb7b0e5907549f783101dc",
+        "bytes": 994,
+        "matches_handoff": true
+      },
+      {
+        "uri": "configs/popularity.yaml",
+        "sha256": "805a1b5c3d45a2e2d025d8fd951629b610b8315c4267d14ff212b8e32c7843a5",
+        "bytes": 330,
+        "matches_handoff": true
+      },
+      {
+        "uri": "configs/project.yaml",
+        "sha256": "1fb4cc21f2c8af25292e1200f401d7f9e66dea701f166377428a567c41ee71db",
+        "bytes": 915,
+        "matches_handoff": true
+      },
+      {
+        "uri": "configs/data_contract.yaml",
+        "sha256": "2a5e02c5b1d9485b6a56b48f0baeccf2b24bd0d57ff8a42d483172a54d31bd86",
+        "bytes": 6563,
+        "matches_handoff": true
+      },
+      {
+        "uri": "configs/serving.yaml",
+        "sha256": "cd5eaad9703a2548e7f143b9c5fe3f51cb4662dfe349908095f07958a25c9469",
+        "bytes": 606,
+        "matches_handoff": true
+      },
+      {
+        "uri": "configs/toolchain.lock.json",
+        "sha256": "6fb7d37caf72850816768c979348c27215eff72ae4f2b7beda645ec041a0d1dc",
+        "bytes": 524,
+        "matches_handoff": true
+      },
+      {
+        "uri": "configs/cohort.yaml",
+        "sha256": "83360c382141f798b9858bfe314c72d20e68c34fb52c0c5c1674ed02988c6e5a",
+        "bytes": 242,
+        "matches_handoff": true
+      },
+      {
+        "uri": "compose.yaml",
+        "sha256": "3a6f86887b14c5c94211b51994ebca8edab1a320ffcc2ed3535a3d793d160c1a",
+        "bytes": 849,
+        "matches_handoff": true
+      },
+      {
+        "uri": "docker/Dockerfile",
+        "sha256": "74d0a839cd2be11d6c97329bc2515eda220dcdf8fb5305f2012d7d2538b07e7b",
+        "bytes": 1594,
+        "matches_handoff": true
+      },
+      {
+        "uri": "requirements.txt",
+        "sha256": "f9b5bb9c29385a587ffa28e32735254706d24ae7ffe2ef03a270fa401854c177",
+        "bytes": 251,
+        "matches_handoff": true
+      },
+      {
+        "uri": "requirements/common.txt",
+        "sha256": "2fb769e75da56d939c1671d865100eb78ca7ee3fa2ded5784fdee8c5187079c3",
+        "bytes": 50147,
+        "matches_handoff": true
+      }
+    ],
+    "checkout_toolchain_lock_note": "CRLF versus LF only; archive lock bytes used unchanged",
+    "preserved_local_change": {
+      "sha256": "0fa261fa53fc894a76594fef25f4d84aaebeaa96513c845cdbc4d949d3f7b013",
+      "uri": "docs/person1/ingestion/phase4_fix_priorities.md"
+    }
+  },
+  "execution": {
+    "host_repository_root": "D:\\tranh\\Documents\\Study\\BigData\\bigdata_project",
+    "host_working_directory": "D:\\tranh\\Documents\\Study\\BigData\\bigdata_project\\artifacts\\handoffs\\m2-h01-local-20261116\\attempt-01\\source",
+    "execution_source_root": "artifacts/handoffs/m2-h01-local-20261116/attempt-01/source",
+    "container_working_directory": "/workspace",
+    "mount": "only extracted source root mounted at /workspace",
+    "compose_project": "m1-h01-acceptance-20261117",
+    "runtime": {
+      "python": "3.11.14",
+      "java": "openjdk version \"11.0.29\" 2025-10-21",
+      "spark": "3.5.3",
+      "master": "local[2]",
+      "driver_memory": "1g",
+      "shuffle_partitions": "4"
+    },
+    "image": "bigdata-project-runtime:0.1.0",
+    "m1_image_id": "sha256:6f2061a3ba1887f2dfbdfbe19eb7c411f593084450822bcabb12a75b69fa1734",
+    "sender_image_id": "sha256:d23cb6b5cb0634991f2c076690e7dca0f264062180c1e75f0d1848d2e30cece4",
+    "docker_engine_cpus": 8,
+    "docker_engine_memory_bytes": 8218955776,
+    "memory_scope": "driver_memory is a configured Spark value, not total container/RSS",
+    "preflight": {
+      "uri": "artifacts/m1-h01-acceptance-20261117/attempt-02/preflight.json",
+      "sha256": "e95d925c724277382b3a4e7926ec896b835fbc39cb270c1b3821f987fb72b1d0",
+      "bytes": 9619
+    }
+  },
+  "protocol_review": {
+    "timezone": "UTC",
+    "train_window": [
+      "2019-10-01",
+      "2019-11-01"
+    ],
+    "holdout_window": [
+      "2019-11-01",
+      "2019-11-15"
+    ],
+    "window_convention": "start_inclusive_end_exclusive",
+    "weights": {
+      "purchase": 5,
+      "view": 1,
+      "cart": 3,
+      "remove_from_cart": 0
+    },
+    "k_requested": 10,
+    "metrics": [
+      "map_at_k",
+      "recall_at_k",
+      "catalog_coverage_at_k"
+    ],
+    "candidates": "positive_train_interaction_items",
+    "evaluation_users": "known_users_with_at_least_one_eligible_label",
+    "seen_items": "allow_repeat_purchases",
+    "missing_predictions": "empty_list_zero_contribution",
+    "ranking_ties": "score_desc_product_id_asc",
+    "generation_users": "all_train_users",
+    "scoring_formula": "train_users * train_items",
+    "limits": {
+      "max_scoring_pairs": 1000000,
+      "max_train_interactions": 100000
+    },
+    "block_sizes": {
+      "items": 256,
+      "users": 128
+    },
+    "serving_cap": "diagnostic only, not a reduced-comparison gate",
+    "global_protocol_status": "pending_consumer_review, unchanged"
+  },
+  "fixture_run": {
+    "run_id": "m1-h01-fixture-20261117",
+    "attempt_id": "02",
+    "output_root_relative_to_execution": "artifacts/m1-h01-rehearsal-20261117",
+    "input": {
+      "uri": "artifacts/handoffs/m2-h01-local-20261116/attempt-01/source/tests/fixtures/pipeline_ml_fixture.csv",
+      "sha256": "b56cfd4bfbc029d9ca46c2dc964c3ef2654689b81ea4980ff44480d704f0c94c",
+      "bytes": 2332
+    },
+    "input_manifest": {
+      "uri": "artifacts/handoffs/m2-h01-local-20261116/attempt-01/source/tests/fixtures/pipeline_ml_input_manifest.json",
+      "sha256": "3a76cdd4d8e73433156b1f2809dbea824de1b1603971d19e2d3dca992bd6043a",
+      "bytes": 470
+    },
+    "stages": {
+      "bronze_to_silver": {
+        "manifest": {
+          "uri": "artifacts/handoffs/m2-h01-local-20261116/attempt-01/source/artifacts/m1-h01-rehearsal-20261117/run_id=m1-h01-fixture-20261117/stage=bronze_to_silver/attempt_id=02/manifest.json",
+          "sha256": "f8e7b6b48607f657babbf49eb938d3064f9bca8c60c166debfc00fb1170c5398",
+          "bytes": 7128
+        },
+        "counts": {
+          "etl_input_events": 20,
+          "silver_events": 20,
+          "duplicates_removed": 0,
+          "quarantine_events": 0
+        },
+        "duration_seconds": 45.799374381999996
+      },
+      "ml_preparation": {
+        "manifest": {
+          "uri": "artifacts/handoffs/m2-h01-local-20261116/attempt-01/source/artifacts/m1-h01-rehearsal-20261117/run_id=m1-h01-fixture-20261117/stage=ml_preparation/attempt_id=02/manifest.json",
+          "sha256": "1ca3429f3a68eddf0df8a5c575550854a9faf71043166bb8bdd4b34d64979aa4",
+          "bytes": 12398
+        },
+        "counts": {
+          "distinct_purchase_pairs": 6,
+          "raw_label_users": 5,
+          "raw_label_items": 5,
+          "cold_users": 2,
+          "cold_items": 2,
+          "cold_user_pairs": 2,
+          "cold_item_pairs": 3,
+          "both_cold_pairs": 1,
+          "eligible_pairs": 2,
+          "input_silver_events": 20,
+          "train_events": 10,
+          "development_holdout_events": 10,
+          "weighted_train_events": 8,
+          "train_users": 3,
+          "train_items": 3,
+          "train_interactions": 6,
+          "purchase_events": 7,
+          "evaluation_users": 2,
+          "excluded_label_users": 3
+        },
+        "duration_seconds": 69.70014610499993
+      },
+      "als_development": {
+        "manifest": {
+          "uri": "artifacts/handoffs/m2-h01-local-20261116/attempt-01/source/artifacts/m1-h01-rehearsal-20261117/run_id=m1-h01-fixture-20261117/stage=als_development/attempt_id=02/manifest.json",
+          "sha256": "edc6e51dfca0251848c3010b1aa4fa3c77941a7237aa1522596b80e60d71ca3a",
+          "bytes": 8836
+        },
+        "counts": {
+          "requested_users": 3,
+          "cold_generation_users": 0,
+          "scored_pairs": 9,
+          "train_interactions": 6,
+          "train_users": 3,
+          "evaluation_users": 2,
+          "candidate_items": 3
+        },
+        "duration_seconds": 88.26952968399996
+      }
+    },
+    "readiness": {
+      "uri": "artifacts/handoffs/m2-h01-local-20261116/attempt-01/source/artifacts/m1-h01-rehearsal-20261117/readiness-m1-h01-fixture-20261117-02.json",
+      "sha256": "b732c9a55444b1fafaddf29ef7d9d4cc7d4ad9f3bf913c19d5b854973e8e5ed7",
+      "bytes": 10820
+    },
+    "ready_for_current_als": true,
+    "readiness_checks": {
+      "eligible_evaluation_users": true,
+      "als_train_limit": true,
+      "als_scoring_limit": true,
+      "all_train_users_serving_limit": true
+    },
+    "scoring_pairs": 9,
+    "owner_preparation_validator": "passed",
+    "owner_comparison_validator": "passed",
+    "fresh_parquet_readback": {
+      "uri": "artifacts/handoffs/m2-h01-local-20261116/attempt-01/source/artifacts/m1-h01-rehearsal-20261117/consumer-readback-m1-h01-fixture-20261117-02.json",
+      "sha256": "cceb8a9bacbd492b68c85234c78cfc0fe5dfd39526048045e37e9de5b514c8d1",
+      "bytes": 2536
+    },
+    "tables": {
+      "preparation/train_interactions": {
+        "rows": 6,
+        "schema": {
+          "user_idx": "int",
+          "item_idx": "int",
+          "preference": "double"
+        }
+      },
+      "preparation/user_mapping": {
+        "rows": 3,
+        "schema": {
+          "user_id": "bigint",
+          "user_idx": "int"
+        }
+      },
+      "preparation/item_mapping": {
+        "rows": 3,
+        "schema": {
+          "product_id": "bigint",
+          "item_idx": "int"
+        }
+      },
+      "preparation/development_labels": {
+        "rows": 2,
+        "schema": {
+          "user_idx": "int",
+          "relevant": "array<int>"
+        }
+      },
+      "preparation/evaluation_users": {
+        "rows": 2,
+        "schema": {
+          "user_idx": "int"
+        }
+      },
+      "comparison/als_predictions": {
+        "rows": 3,
+        "schema": {
+          "user_idx": "int",
+          "recommendations": "array<struct<item_idx:int,score:double>>"
+        }
+      },
+      "comparison/als_per_user_metrics": {
+        "rows": 2,
+        "schema": {
+          "user_idx": "int",
+          "recommendation_count": "int",
+          "relevant_count": "int",
+          "hits": "int",
+          "ap_at_k": "double",
+          "recall_at_k": "double"
+        }
+      },
+      "comparison/popularity_predictions": {
+        "rows": 3,
+        "schema": {
+          "user_idx": "int",
+          "recommendations": "array<struct<item_idx:int,score:double>>"
+        }
+      },
+      "comparison/popularity_per_user_metrics": {
+        "rows": 2,
+        "schema": {
+          "user_idx": "int",
+          "recommendation_count": "int",
+          "relevant_count": "int",
+          "hits": "int",
+          "ap_at_k": "double",
+          "recall_at_k": "double"
+        }
+      }
+    },
+    "metrics": {
+      "als": {
+        "missing_prediction_users": 0,
+        "map_at_k": 0.5,
+        "recall_at_k": 1.0,
+        "k_requested": 10,
+        "k_effective": 3,
+        "candidate_items": 3,
+        "generated_users": 3,
+        "evaluation_users": 2,
+        "catalog_coverage_at_k": 1.0
+      },
+      "popularity": {
+        "missing_prediction_users": 0,
+        "map_at_k": 0.6666666666666666,
+        "recall_at_k": 1.0,
+        "k_requested": 10,
+        "k_effective": 3,
+        "candidate_items": 3,
+        "generated_users": 3,
+        "evaluation_users": 2,
+        "catalog_coverage_at_k": 1.0
+      }
+    },
+    "matches_sender_fixture_metrics_within_1e_12": true,
+    "timing_scope": "als_development duration is the complete comparison stage, not a timer per model",
+    "readback_runtime": {
+      "spark": "3.5.3",
+      "master": "local[2]",
+      "timezone": "UTC",
+      "dynamic_allocation": "false"
+    },
+    "logs": [
+      {
+        "uri": "artifacts/m1-h01-acceptance-20261117/attempt-02/00-runtime.log",
+        "sha256": "23b9ac348664dc279509db7251187a3cb7291a55cdef3034e0aa988fe41edeb1",
+        "bytes": 370
+      },
+      {
+        "uri": "artifacts/m1-h01-acceptance-20261117/attempt-02/01-silver.log",
+        "sha256": "4f082972f61be96d4701523ffad05a9e475a7347cf1fbbed956bea2a6294baa9",
+        "bytes": 5206
+      },
+      {
+        "uri": "artifacts/m1-h01-acceptance-20261117/attempt-02/02-silver-validation.log",
+        "sha256": "92c0ff607b706794890526bde7ebf6094383a43f5e34c652afb383947c56c3f3",
+        "bytes": 136
+      },
+      {
+        "uri": "artifacts/m1-h01-acceptance-20261117/attempt-02/03-readiness.log",
+        "sha256": "1e1b481d03816e0c96c4fa70dfba6e99ebbc2d7560f0454723fcc80076c9b600",
+        "bytes": 8386
+      },
+      {
+        "uri": "artifacts/m1-h01-acceptance-20261117/attempt-02/04-preparation.log",
+        "sha256": "1ea92c6f0efd4ff41986774f676f7f2051e4861e549da019dbb8e0bbbe6b3517",
+        "bytes": 13198
+      },
+      {
+        "uri": "artifacts/m1-h01-acceptance-20261117/attempt-02/05-comparison.log",
+        "sha256": "bb141a6c6dde2ab21cb6337b9cd382876101defe0fa59a81d0df89fe2a3661a8",
+        "bytes": 4520
+      },
+      {
+        "uri": "artifacts/m1-h01-acceptance-20261117/attempt-02/06-preparation-validation.log",
+        "sha256": "9015f1b57943cd0b747f9a1235b13555758ca097724115f2e9ced902618ac3b4",
+        "bytes": 56
+      },
+      {
+        "uri": "artifacts/m1-h01-acceptance-20261117/attempt-02/07-comparison-validation.log",
+        "sha256": "e06aea0b6d749fd41396e7a7bf84319b97696a3667cd9a033779b9c51f758376",
+        "bytes": 54
+      },
+      {
+        "uri": "artifacts/m1-h01-acceptance-20261117/attempt-02/08-metrics-readback.log",
+        "sha256": "097752d2252fcd239ec26c481a748f8f150b5f102213c29228235919a2de7554",
+        "bytes": 1112
+      },
+      {
+        "uri": "artifacts/m1-h01-acceptance-20261117/attempt-02/09-parquet-readback.log",
+        "sha256": "613e93755cfb6abda94fa3ce1eab5afc5baa15955d99202d802220df99c0b923",
+        "bytes": 7676
+      }
+    ]
+  },
+  "previous_verification": {
+    "scope": "ml: environment, contracts and models",
+    "source_ref": "22a17ff81c27b2e9835fb1224aea52a7058fcdd0",
+    "passed": 216,
+    "warnings": 2,
+    "test_seconds": 940.92,
+    "log": {
+      "uri": "artifacts/m1-m2-branch-review-20261117/attempt-02/verification.log",
+      "sha256": "7a8e897a2b2dc30ec4b53a3bc007dbc52c2782a6ca3c1df64064a2ae6ce1224c",
+      "bytes": 41554
+    },
+    "note": "Earlier execution on the same unchanged business source; not rerun for documentation-only changes"
+  },
+  "retry_note": "Attempt 01 stopped in host PowerShell on Docker progress stderr before Silver invocation; logs retained, full replay used new attempt 02",
+  "review": {
+    "m1_runtime_input_technical_verification": "passed",
+    "m2_acknowledgement": "pending",
+    "m3_semantics": "pending",
+    "independent_human_review": "pending",
+    "protocol_status_not_changed": true
+  },
+  "scope": {
+    "synthetic_fixture_only": true,
+    "real_data_training": false,
+    "new_raw_source_scan": false,
+    "final_test_data_read": false,
+    "serving_stage_called": false,
+    "cloud_execution": false,
+    "H02_completed": false,
+    "F05_independent_m3_rerun_completed": false
+  },
+  "next_phase": "M1-02/M1-03: agree evaluation-count/coverage targets and resource budgets with M2, then version cohort selection and produce accessible H02 Silver/provenance",
+  "limitations": [
+    "Synthetic fixture results are not real-data quality evidence.",
+    "Recorded raw source scope is metadata only; no full raw checksum was computed.",
+    "Local owner verification does not imply M2/M3 human acceptance.",
+    "The existing 454-event cohort with one evaluation user remains technical smoke.",
+    "The ETL-only packaging helper needs development_cohort support or equivalent complete packaging in the later H02 task."
+  ]
+}

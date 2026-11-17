@@ -1,0 +1,211 @@
+{
+  "kind": "local_real_csv_cohort_validation_not_training_receipt",
+  "created_at": "2026-11-16T09:04:03.626083+00:00",
+  "execution": "Docker local[2], Spark 3.5.3, Python 3.11; no cloud",
+  "m1_base_commit": "37a08aef038756eca3503591d2e6717f496909e1",
+  "m1_working_tree_note": "Cohort source/config are uncommitted; sampler and source package checksums identify executed bytes. Base commit alone does not identify the new sampler.",
+  "m2_owner_commit": "6edb4b6d760707b96fc5dfd623f8458ffe0d7470",
+  "m2_execution_note": "Unmodified owner snapshot in ignored artifacts; actual models.prepare_training_data CLI, not the unavailable inspection script from M2's previous report. No merge or owner source edits.",
+  "input_sources": [
+    {
+      "uri": "data/raw/2019-Oct.csv",
+      "bytes": 5668612855,
+      "mtime_ns": 1793611028454721200,
+      "checksum_scope": "source_not_hashed_size_mtime_checked"
+    },
+    {
+      "uri": "data/raw/2019-Nov.csv",
+      "bytes": 9006762395,
+      "mtime_ns": 1793610977971029700,
+      "checksum_scope": "source_not_hashed_size_mtime_checked"
+    }
+  ],
+  "selection_policy": {
+    "study_start": "2019-10-01",
+    "study_end_exclusive": "2019-11-15",
+    "modulo": 100000,
+    "selected_buckets": [
+      0
+    ],
+    "hash": "pmod(xxhash64(canonical_BIGINT_user_as_string), modulo)"
+  },
+  "history_scope": "all_selected_user_events_in_window_within_supplied_sources",
+  "source_scan": "all_logical_records_of_supplied_files; no_prefix_limit",
+  "selection_counts": {
+    "sample_events": 454,
+    "sample_users": 46
+  },
+  "coverage_dates_utc": {
+    "2019-10-01": 1,
+    "2019-10-02": 1,
+    "2019-10-03": 21,
+    "2019-10-04": 8,
+    "2019-10-05": 21,
+    "2019-10-06": 2,
+    "2019-10-07": 6,
+    "2019-10-08": 5,
+    "2019-10-09": 24,
+    "2019-10-10": 19,
+    "2019-10-11": 15,
+    "2019-10-12": 11,
+    "2019-10-13": 20,
+    "2019-10-14": 4,
+    "2019-10-15": 7,
+    "2019-10-16": 19,
+    "2019-10-17": 11,
+    "2019-10-18": 3,
+    "2019-10-20": 1,
+    "2019-10-21": 34,
+    "2019-10-22": 20,
+    "2019-10-23": 6,
+    "2019-10-24": 9,
+    "2019-10-25": 25,
+    "2019-10-27": 5,
+    "2019-10-28": 8,
+    "2019-10-29": 42,
+    "2019-10-30": 19,
+    "2019-10-31": 5,
+    "2019-11-01": 7,
+    "2019-11-02": 2,
+    "2019-11-03": 6,
+    "2019-11-04": 21,
+    "2019-11-05": 18,
+    "2019-11-06": 2,
+    "2019-11-07": 1,
+    "2019-11-08": 1,
+    "2019-11-11": 18,
+    "2019-11-12": 2,
+    "2019-11-13": 2,
+    "2019-11-14": 2
+  },
+  "silver_counts": {
+    "etl_input_events": 454,
+    "silver_events": 454,
+    "duplicates_removed": 0,
+    "quarantine_events": 0
+  },
+  "preparation_counts": {
+    "distinct_purchase_pairs": 2,
+    "raw_label_users": 2,
+    "raw_label_items": 2,
+    "cold_users": 1,
+    "cold_items": 1,
+    "cold_user_pairs": 1,
+    "cold_item_pairs": 1,
+    "both_cold_pairs": 1,
+    "eligible_pairs": 1,
+    "input_silver_events": 454,
+    "train_events": 372,
+    "development_holdout_events": 82,
+    "weighted_train_events": 372,
+    "train_users": 32,
+    "train_items": 229,
+    "train_interactions": 236,
+    "purchase_events": 4,
+    "evaluation_users": 1,
+    "excluded_label_users": 1
+  },
+  "scoring_pairs_all_train": 7328,
+  "scoring_pairs_evaluation_only": 229,
+  "limits": {
+    "max_train_interactions": 100000,
+    "max_scoring_pairs": 1000000,
+    "max_served_users": 20
+  },
+  "checks": {
+    "silver_reconciliation": true,
+    "positive_evaluation_population": true,
+    "train_interaction_guard": true,
+    "all_train_scoring_guard": true,
+    "all_train_serving_guard": false
+  },
+  "ml_input_ready_under_checked_guards": true,
+  "consumer_protocol_status": "pending_consumer_review",
+  "model_trained": false,
+  "pipeline_end_to_end_completed": false,
+  "raw_source_full_files_scanned": true,
+  "raw_selector_parses_timestamps_outside_development_window": true,
+  "final_test_events_in_silver": 0,
+  "final_test_labels_used_for_selection": false,
+  "m2_final_test_data_read": false,
+  "manifests": {
+    "selection": {
+      "uri": "data/samples/run_id=dev-cohort-real-20261116/stage=development_cohort/attempt_id=01/manifest.json",
+      "sha256": "e39b39bb96e1a8414f43a02b527c901810c93438d596a0f19dbdb445280aa2e9",
+      "bytes": 3248
+    },
+    "silver": {
+      "uri": "artifacts/cohort-real-20261116/runs/run_id=cohort-real-20261116/stage=bronze_to_silver/attempt_id=01/manifest.json",
+      "sha256": "2164588df4ab2e6b508f8fb68491026e9dd74a9e6d35e4aaf8ccfa86fbdd59c1",
+      "bytes": 25876
+    },
+    "preparation": {
+      "uri": "artifacts/cohort-real-20261116/runs/run_id=cohort-real-20261116/stage=ml_preparation/attempt_id=01/manifest.json",
+      "sha256": "999a7c04a92f4250e72fb7ba891e40a22d761c51c20b55cd24389f2e620ae56c",
+      "bytes": 31166
+    }
+  },
+  "source_and_config_references": [
+    {
+      "uri": "/workspace/src/ingestion/build_samples.py",
+      "sha256": "4bbaec022582a46d6daf35073ca9743c5ea959851e888177dcf80d58423fb9f5",
+      "bytes": 14717
+    },
+    {
+      "uri": "configs/cohort.yaml",
+      "sha256": "83360c382141f798b9858bfe314c72d20e68c34fb52c0c5c1674ed02988c6e5a",
+      "bytes": 242
+    },
+    {
+      "uri": "configs/project.yaml",
+      "sha256": "1fb4cc21f2c8af25292e1200f401d7f9e66dea701f166377428a567c41ee71db",
+      "bytes": 915
+    },
+    {
+      "uri": "configs/data_contract.yaml",
+      "sha256": "2a5e02c5b1d9485b6a56b48f0baeccf2b24bd0d57ff8a42d483172a54d31bd86",
+      "bytes": 6563
+    },
+    {
+      "uri": "artifacts/cohort-real-20261116/package/project.zip",
+      "sha256": "d3cf101e01beb60c04ac96735e47399b8c0dde6f51e74ece368a04edee73b9ca",
+      "bytes": 31057
+    },
+    {
+      "uri": "/workspace/artifacts/cohort-real-20261116/m2-owner/configs/evaluation_protocol.yaml",
+      "sha256": "411b42bd4ad695f7ac47049eafefae63ceb62b95f9fb7930f7833fae896ec5a0",
+      "bytes": 2190
+    },
+    {
+      "uri": "artifacts/cohort-real-20261116/m2-owner/configs/als.yaml",
+      "sha256": "180102fed3f02a897c3f446ccb6a39d7cf1f88bd167301698a7d367d5c5550da",
+      "bytes": 833
+    },
+    {
+      "uri": "configs/serving.yaml",
+      "sha256": "cd5eaad9703a2548e7f143b9c5fe3f51cb4662dfe349908095f07958a25c9469",
+      "bytes": 606
+    },
+    {
+      "uri": "artifacts/cohort-real-20261116/m2-owner/src/models/prepare_training_data.py",
+      "sha256": "18e14ec85b6edd425840e618d03a5aac8cbcd4e8948c369d370fa98b34582899",
+      "bytes": 15899
+    },
+    {
+      "uri": "artifacts/cohort-real-20261116/m2-owner/src/models/preparation.py",
+      "sha256": "c52d3601c04fe974186d6a3ca82e7838b7c0d5d8aac9319f7876d3ac3d7f3fc3",
+      "bytes": 10128
+    }
+  ],
+  "duration_seconds": {
+    "cohort": 1957.10427467,
+    "silver": 82.01006121,
+    "preparation": 67.46059619500011
+  },
+  "limitations": [
+    "Small development cohort for a local technical demonstration; no statistical representativeness or predictive-quality claim.",
+    "Source size/mtime checked; full raw-source SHA-256 not computed. Derived CSV, Parquet and manifests have checksums.",
+    "M2/M3 protocol/export/served-user acceptance is separate; serving all train users is only a diagnostic against the current M3 cap.",
+    "No model fit, evaluation metrics, ML export, analytics, serving load/read-back or cloud deployment was performed in this validation."
+  ]
+}

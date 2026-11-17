@@ -1,0 +1,5 @@
+# Intuition: preserve M3's store settings while requesting K from M2's protocol.
+# This is a local integration proposal; neither consumer acceptance nor release.
+status: pending_consumer_review
+serving_config: configs/serving.yaml
+evaluation_protocol: configs/evaluation_protocol.yaml

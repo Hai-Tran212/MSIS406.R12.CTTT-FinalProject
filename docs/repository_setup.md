@@ -12,9 +12,9 @@ Status: **chưa cấu hình remote**. Khung repo local không tự bật branch 
 - [ ] Bật secret scanning theo khả năng repo/gói; kiểm tra `.env`, credential và dataset được ignore.
 - [ ] Khi module được triển khai, bổ sung formatting/lint/fixture tests cho module và downstream contract tests khi shared schema/config đổi.
 
-CI `Repository basics / scaffold` hiện chỉ kiểm tra file bắt buộc, link tương đối trong Markdown và JSON manifest mẫu. Nó không cài Python/Spark, không chứng minh runtime/fixture/IAM/cloud ready. Cloud smoke theo plan chỉ chạy có chủ đích/schedule, không trên mọi PR.
+CI `Repository basics / scaffold` chạy `verify.ps1 -Scope repo` và regression checks cho host tooling. Markdown local bị ignore không ảnh hưởng kết quả; tài liệu shared mới chưa stage vẫn được kiểm tra. Job không cài Python/Spark và không xác nhận runtime hoặc cloud ready.
 
-CI `Shared runtime / local-spark` đã được chuẩn bị cho thay đổi runtime/config chung: build container, quality, Spark smoke và environment tests. Workflow này chưa được chạy trên remote repo trong lần setup local hiện tại; fixture nghiệp vụ/cloud checks vẫn bổ sung theo module.
+CI `Shared runtime / local-spark` gọi `verify.ps1 -Scope all -Build`: build container, quality, Spark smoke và toàn bộ Python tests hiện có. Paths bao phủ mọi `src/**`, `tests/**`, `scripts/**`, `configs/**`, contracts, requirements và harness, bao gồm các module M2/M3 khi được thêm. Matrix Windows pip/uv tiếp tục kiểm tra ingestion/contract thuần Python. Việc cập nhật workflow không tự chứng minh job remote đã pass. Cloud smoke chỉ chạy có chủ đích/schedule, không trên mọi PR.
 
 Khi cấu hình branch protection, chỉ đặt required check cho workflow luôn chạy trên các PR cần merge, như `Repository basics / scaffold`. `Shared runtime` hiện dùng path filter nên không đặt required cho mọi PR: PR chỉ sửa docs có thể không chạy workflow này và bị chờ check. Đây là hành vi [GitHub mô tả cho skipped workflows](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs). Các check nghiệp vụ bắt buộc sẽ được cấu hình khi module được triển khai.
 
