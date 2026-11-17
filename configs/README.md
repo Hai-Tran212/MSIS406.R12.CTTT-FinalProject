@@ -53,6 +53,21 @@ history trong Silver snapshot được khai báo; prefix ETL không xác nhận 
 khi chạy ML sample. Cloud vẫn nhận bucket/object qua CLI tường minh; chưa có
 resource chung hoặc loader cloud/env được freeze.
 
+[cohort.yaml](cohort.yaml) là policy opt-in ban đầu cho raw user-hash cohort,
+giữ history trong declared window thay vì lấy prefix. Hai policy H02 riêng
+[cohort_h02_v1.yaml](cohort_h02_v1.yaml) và
+[cohort_h02_v2.yaml](cohort_h02_v2.yaml) dùng cùng sampler/window, giữ nguyên
+config cũ. V2 chứa toàn bộ hash cohort v1 và thêm một bucket cố định trước
+readiness v2. Tỷ lệ sampling không bảo đảm eligible users hoặc workload;
+kiểm exact Silver bằng readiness M2 và ghi actual coverage/limitations theo
+[H02 handoff](../docs/person1/ingestion/h02_cohort_handoff.md).
+
+[cohort_h02_v3.yaml](cohort_h02_v3.yaml) là bước retention resource-only trên
+CSV full-history v2: giữ residues 0–95 modulo 101, cố định trước readiness v3.
+Mỗi retained user vẫn giữ đầy đủ history; phải kèm lineage v2, không gọi đây
+là một lần quét original raw độc lập. Policy này xử lý v2 vượt scoring cap
+bằng cùng sampler hiện có, giữ nguyên ML/caps và các config/run cũ.
+
 [pipeline.yaml](pipeline.yaml) là config runner Phase 3. Mặc định chỉ chạy
 ba commands synthetic local, với validator/contract version rõ ràng. Runner
 không tự chạy cloud khi thiếu resource. Mode Dataproc đọc project/region/bucket
