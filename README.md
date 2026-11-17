@@ -8,6 +8,12 @@ Repo cung cấp runtime Python/Java/Spark chung, setup Google Cloud CLI, quy ư�
 
 Danh mục: [tài liệu chung](docs/README.md) · [tài liệu Person 1](docs/person1/README.md).
 
+**M2 update 18/11/2026:** đã có EDA/preparation trên H02 v3 thật; M3 cung cấp
+comparison provisional, chưa phải kết quả chính thức. Đường
+[eval-only generation](docs/ml/eval_only_generation.md) hỗ trợ cohort lớn hơn
+với cùng train/protocol; cohort mới và H03/F05 vẫn cần review riêng. Các mô tả
+phase/synthetic/cloud bên dưới là lịch sử implementation, không phải acceptance.
+
 Làm việc với agent: đọc [hướng dẫn chung](AGENTS.md) và
 [workflow M1/M2/M3](docs/agent_workflow.md). Bộ harness dùng chung;
 credentials, dữ liệu và môi trường cá nhân được giữ riêng trên mỗi máy.

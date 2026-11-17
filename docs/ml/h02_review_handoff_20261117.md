@@ -1,6 +1,9 @@
 # H02 — M2 bàn giao kiểm tra và đề xuất cohort trước comparison
 
 Ngày: **17/11/2026**, Asia/Bangkok. Người gửi: M2. Người nhận: M1 và M3.
+Update 18/11: đường generation mới được mô tả tại
+[eval-only generation](eval_only_generation.md). Các dòng "chưa implement"
+bên dưới ghi trạng thái tại lúc đóng gói 17/11; ZIP cũ được giữ nguyên.
 Đây là bàn giao kết quả kiểm tra dữ liệu/preparation và đề xuất quyết định
 thực nghiệm. **H03 model comparison và H04/F05 reproduction chưa hoàn tất.**
 

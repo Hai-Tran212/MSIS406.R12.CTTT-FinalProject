@@ -49,6 +49,10 @@ def load_components(path):
         raise ValueError("unsupported local ML pipeline config")
     protocol = load_protocol(artifact_path(settings["evaluation_protocol"]))
     als = load_als_config(artifact_path(settings["als_config"]))
+    if als.get("generation_scope", "all_train_users") != "all_train_users":
+        raise ValueError(
+            "serving pipeline requires all-train generation; use direct comparison"
+        )
     popularity = load_popularity_config(artifact_path(als["popularity_config"]))
     export = load_export_config(artifact_path(settings["export_config"]))
     expected = artifact_path(settings["evaluation_protocol"])

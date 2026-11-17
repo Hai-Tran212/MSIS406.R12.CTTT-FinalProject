@@ -103,6 +103,9 @@ trong pipeline development synthetic. [ALS local](als.md) cũng tiêu thụ cùn
 cloud execution, real-data scale benchmark và consumer acceptance vẫn chưa có.
 [Local readiness](local_readiness.md) ghi lần tái lập từ clone sạch và benchmark synthetic có giới hạn.
 
-[Readiness Silver thật 20k](silver_readiness.md) kiểm tra schema, populations,
+Readiness Silver thật 20k (`docs/ml/silver_readiness.md`, lịch sử trong Git)
+đã kiểm tra schema, populations,
 mappings và workload trước training. Sample nhận ngày 2026-11-16 có 0 eligible
 evaluation users; đây là diagnostics, không phải real-data baseline đã accepted.
+Preflight hiện tại và mode generation mới nằm ở
+[eval-only generation](eval_only_generation.md).
