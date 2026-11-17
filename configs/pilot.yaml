@@ -1,0 +1,5 @@
+config_version: 1
+shared_config: configs/project.yaml
+etl:
+  max_records_per_file: 500000
+  selection: first_logical_records_per_file
