@@ -223,8 +223,9 @@ This is the current M3 execution record after reviewing
 | Analytics and serving local foundation | Complete locally | Existing analytics/serving tests and prior M3 handoff; cloud and consumer acceptance remain separate. |
 | H02 v3 data/profile/read-back | Technical review complete; provisional only | Existing receiver packet, profile, and M3 review outputs. |
 | H02 v3 ALS/popularity result | Provisional complete; official decision pending | `official_comparison=false`, `consumer_acceptance=pending`. |
-| Eval-only implementation/reviewer support | Code integrated; local runtime verification pending | Commit `8362f81`; host logic check passed, Docker daemon unavailable. |
-| H02 v5 preflight/H03 comparison | Blocked by missing local input, not by code | Receive the expanded cohort package; then run bounded preflight before fit. |
+| Eval-only implementation/reviewer support | Integrated and verified | Commit `8362f81`; focused 47 tests and full 365 tests pass in pinned Docker runtime. |
+| H02 v3 eval-only preflight | Technical preflight complete; not H03 | `artifacts/m3-h02-v3-eval-only-preflight-20261118.json`: 11 users, 26,180 eval-only pairs, ALS-ready, serving blocked by design. |
+| H02 v5 preflight/H03 comparison | Blocked by missing local input, not by code | Receive the expanded cohort package; then run the same bounded preflight before fit. |
 | H04 independent rerun/F05 | Pending | Requires accepted H03 package, exact commands, identities, and tolerance. |
 | Report/slides/rehearsal | Pending | Start from provisional evidence; replace numbers only after H03/H04 acceptance. |
 
@@ -234,9 +235,15 @@ This is the current M3 execution record after reviewing
 - Reviewer scope logic with an isolated dependency stub: PASS, including legacy
   all-train default, explicit eval-only scope, and unequal missing counts.
 - `git diff --check`: PASS.
-- Docker preflight and Docker pytest were not run because the local Docker
-  daemon is unavailable (`docker_engine` pipe not found). Host pytest collection
-  is not evidence because the host lacks the pinned `pyspark` dependency.
+- Docker lint: Black and Flake8 PASS for the changed reviewer files.
+- Docker focused suite: **47 passed**.
+- Docker full suite: **365 passed, 2 warnings** in 483.79 seconds.
+- H02 v3 eval-only readiness preflight: PASS with `generation_scope=evaluation_users`,
+  11 generation users, 26,180 scoring pairs, 975,800 all-train comparison pairs,
+  `ready_for_current_als=true`, and `ready_for_current_local_pipeline=false`.
+- Spark emitted the expected native Hadoop and unpartitioned-window warnings;
+  they did not fail the preflight. This is technical readiness evidence only,
+  not model fit, H03 quality, serving acceptance, or final-test evidence.
 
 ### Next executable steps
 
