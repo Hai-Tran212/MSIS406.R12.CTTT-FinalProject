@@ -1,0 +1,206 @@
+{
+  "date_local": "2026-11-19",
+  "timezone": "Asia/Bangkok",
+  "status": "producer_completed_and_verified_consumer_acceptance_pending",
+  "owner": "M2",
+  "execution_source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+  "source_ref_available_on_remote": "origin/m1/h02-v4-eval-cohort",
+  "reviewer_source_sha": "63d7f7d7c9a7bc8652afb2f24a24e1ad9ac9fe2d",
+  "silver_manifest": {
+    "uri": "artifacts/cohort-h02-v5-20261118/runs/run_id=cohort-h02-v5-20261118/stage=bronze_to_silver/attempt_id=01/manifest.json",
+    "sha256": "db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1",
+    "bytes": 62888
+  },
+  "preparation_manifest": {
+    "uri": "artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01/manifest.json",
+    "sha256": "a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd",
+    "bytes": 70481
+  },
+  "comparison_manifest": {
+    "uri": "artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=als_development/attempt_id=01/manifest.json",
+    "sha256": "9a1e44b4f422aa7b8d20e3c156d33a79493ddfe1bb5530e9f802db3ad3cec32d",
+    "bytes": 9942
+  },
+  "configurations": [
+    {
+      "uri": "configs/als_eval_only.yaml",
+      "sha256": "e6a3216939513e5e144576efb25f2dc720cf15f97ec65eb140260e4916c07dfb",
+      "bytes": 736
+    },
+    {
+      "uri": "configs/popularity.yaml",
+      "sha256": "805a1b5c3d45a2e2d025d8fd951629b610b8315c4267d14ff212b8e32c7843a5",
+      "bytes": 330
+    },
+    {
+      "uri": "configs/evaluation_protocol.yaml",
+      "sha256": "411b42bd4ad695f7ac47049eafefae63ceb62b95f9fb7930f7833fae896ec5a0",
+      "bytes": 2190
+    },
+    {
+      "uri": "configs/data_contract.yaml",
+      "sha256": "2a5e02c5b1d9485b6a56b48f0baeccf2b24bd0d57ff8a42d483172a54d31bd86",
+      "bytes": 6563
+    },
+    {
+      "uri": "configs/project.yaml",
+      "sha256": "1fb4cc21f2c8af25292e1200f401d7f9e66dea701f166377428a567c41ee71db",
+      "bytes": 915
+    },
+    {
+      "uri": "compose.yaml",
+      "sha256": "3a6f86887b14c5c94211b51994ebca8edab1a320ffcc2ed3535a3d793d160c1a",
+      "bytes": 849
+    },
+    {
+      "uri": "configs/toolchain.lock.json",
+      "sha256": "6fb7d37caf72850816768c979348c27215eff72ae4f2b7beda645ec041a0d1dc",
+      "bytes": 524
+    }
+  ],
+  "generation_scope": "evaluation_users",
+  "k": 10,
+  "parameters": {
+    "rank": 8,
+    "maxIter": 10,
+    "regParam": 0.1,
+    "alpha": 40.0,
+    "seed": 42,
+    "numUserBlocks": 2,
+    "numItemBlocks": 2
+  },
+  "preparation_counts": {
+    "distinct_purchase_pairs": 212,
+    "raw_label_users": 159,
+    "raw_label_items": 174,
+    "cold_users": 65,
+    "cold_items": 40,
+    "cold_user_pairs": 83,
+    "cold_item_pairs": 41,
+    "both_cold_pairs": 12,
+    "eligible_pairs": 100,
+    "input_silver_events": 60925,
+    "train_events": 38140,
+    "development_holdout_events": 22785,
+    "weighted_train_events": 38140,
+    "train_users": 2697,
+    "train_items": 11188,
+    "train_interactions": 21331,
+    "purchase_events": 267,
+    "evaluation_users": 78,
+    "excluded_label_users": 81
+  },
+  "comparison_counts": {
+    "requested_users": 78,
+    "cold_generation_users": 0,
+    "scored_pairs": 872664,
+    "train_interactions": 21331,
+    "train_users": 2697,
+    "evaluation_users": 78,
+    "candidate_items": 11188
+  },
+  "metrics": {
+    "als": {
+      "missing_prediction_users": 0,
+      "map_at_k": 0.11244403744403744,
+      "recall_at_k": 0.24465811965811968,
+      "k_requested": 10,
+      "k_effective": 10,
+      "candidate_items": 11188,
+      "generated_users": 78,
+      "evaluation_users": 78,
+      "catalog_coverage_at_k": 0.01519485162674294
+    },
+    "popularity": {
+      "missing_prediction_users": 0,
+      "map_at_k": 0.10063085063085064,
+      "recall_at_k": 0.24786324786324784,
+      "k_requested": 10,
+      "k_effective": 10,
+      "candidate_items": 11188,
+      "generated_users": 78,
+      "evaluation_users": 78,
+      "catalog_coverage_at_k": 0.000893814801573114
+    }
+  },
+  "scoring": {
+    "strategy": "blockwise_exact",
+    "user_block_size": 128,
+    "item_block_size": 256,
+    "blocks_scored": 44,
+    "max_block_pairs": 19968,
+    "retained_topk_rows": 780,
+    "checkpoint_storage": "executor_local_disk"
+  },
+  "preparation_duration_seconds": 35.554075842,
+  "comparison_duration_seconds": 90.222033256,
+  "command_wall_seconds": {
+    "runtime-smoke": 16.389,
+    "silver-validation": 2.567,
+    "v5-readiness": 53.673,
+    "preparation": 50.128,
+    "comparison": 104.984
+  },
+  "runtime": {
+    "image": "bigdata-project-runtime:0.1.0",
+    "image_id": "sha256:d23cb6b5cb0634991f2c076690e7dca0f264062180c1e75f0d1848d2e30cece4",
+    "docker_capacity_cpus": 12,
+    "docker_capacity_memory_bytes": 8162910208,
+    "master": "local[2]",
+    "declared_driver_memory": "1g",
+    "shuffle_partitions": 4,
+    "peak_ram_measured": false,
+    "observed": {
+      "python": "3.11.14",
+      "spark": "3.5.3",
+      "master": "local[2]",
+      "timezone": "UTC",
+      "driver_memory": "1g",
+      "shuffle_partitions": "4"
+    }
+  },
+  "validation": {
+    "owner_receipts_and_model_factors": "passed",
+    "all_persisted_prediction_per_user_and_scalar_metrics": "passed",
+    "m3_reviewer_on_actual_outputs": "M2 rehearsal passed, not M3 acceptance",
+    "clean_receiver_source_files_verified": 239,
+    "clean_receiver_payload_files_verified": 483,
+    "clean_receiver_model_and_metric_readback": "passed without refitting",
+    "m3_reviewer_focused_tests": "6 passed in earlier isolated branch review",
+    "rerun_checker_metadata_controls": "5 assertions passed",
+    "powershell_script_parse_checks": "3 passed",
+    "full_pytest_repeated": false
+  },
+  "delivery": {
+    "relative_directory": "artifacts/m2-h03-v5-20261119/attempt-01",
+    "path": "m2-h03-v5-20261119.zip",
+    "sha256": "f69c6fa3cb5c3feadc10bc884ac1e70d8cfb7d2e66ccf5f528aff1a635e48745",
+    "bytes": 16661171,
+    "files": 484,
+    "sent_externally": true,
+    "delivery_confirmation": "User reported sending the H03 Markdown, ZIP and SHA-256 to M1/M3 on 2026-11-19; recipient acknowledgement and acceptance are not independently verified."
+  },
+  "independent_rerun_expectations": {
+    "counts_and_input_config_identities": "exact",
+    "metric_absolute_tolerance": 1e-06,
+    "metric_relative_tolerance": 0.0,
+    "ranking_ties": "score_desc_product_id_asc",
+    "popularity_ranked_items": "exact",
+    "als_ranked_items": "compare and investigate any differences; numerical tolerance is not permission to change users, candidates or labels",
+    "model_and_parquet_bytes": "not required to match after a new fit",
+    "status": "M2 proposed verification criteria; M3 review pending"
+  },
+  "dependencies": {
+    "M1": "implement separate weighted-history/popularity stage and return tested code/config/commands",
+    "M3": "review H03 and execute independent model refit/F05",
+    "user": "H03 Markdown, ZIP and checksum reported delivered to M1/M3; no further transfer required unless recipients report a missing or invalid file"
+  },
+  "consumer_acceptance": "pending",
+  "M3_independent_F05_completed": false,
+  "additional_models_implemented": false,
+  "real_v5_model_fitted": true,
+  "development_holdout_informed_sizing_and_eda": true,
+  "final_test_data_read": false,
+  "original_monthly_csvs_read_or_hashed": false,
+  "unrelated_local_edits_preserved": true
+}
