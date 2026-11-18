@@ -31,6 +31,11 @@ K/windows/weights. Công thức vẫn chờ consumer review. Xem
 workload limits; tham chiếu cùng evaluation protocol và popularity config để
 so sánh công bằng. Xem [ALS local và model persistence](../docs/ml/als.md).
 
+[als_eval_only.yaml](als_eval_only.yaml) giữ cùng parameters/protocol/caps nhưng
+chỉ generate cho toàn bộ frozen evaluation users; train vẫn dùng toàn bộ data.
+Dùng direct `models.run_als`, không dùng serving pipeline `models.run_ml`.
+Xem [preflight và bàn giao cohort mới](../docs/ml/eval_only_generation.md).
+
 [serving_export.yaml](serving_export.yaml) là draft contract export của M2 cho
 M3: all-train-user raw-ID top-K và global popularity fallback cùng version.
 Không thay config vận hành serving hoặc cấp quyền activation của M3. Xem

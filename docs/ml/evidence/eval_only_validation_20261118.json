@@ -1,0 +1,172 @@
+{
+  "status": "module_verified_new_cohort_and_h03_pending",
+  "merged_main_sha": "1724e77d87fb1cac0c2a2c7e3bf166ce08c68e95",
+  "implementation_base_sha": "c3fa928",
+  "source_identification": "Delivery checkpoint commit plus exact tested file hashes below; personal local edits excluded",
+  "generation_scope": "evaluation_users",
+  "default_scope": "all_train_users",
+  "limits_unchanged": {
+    "max_train_interactions": 100000,
+    "max_scoring_pairs": 1000000
+  },
+  "validation": {
+    "focused_passed": 38,
+    "focused_seconds": 102.11,
+    "full_passed": 365,
+    "full_seconds": 580.18,
+    "format_lint_spark_smoke": "passed in full verification",
+    "host_tooling_assertions": 25,
+    "package_includes_eval_config": true
+  },
+  "commands": [
+    {
+      "step": "full-verification",
+      "exit_code": 0,
+      "wall_seconds": 597.71
+    },
+    {
+      "step": "h02-eval-only-preflight",
+      "exit_code": 0,
+      "wall_seconds": 54.59
+    }
+  ],
+  "h02_preflight": {
+    "report": {
+      "path": "artifacts/eval-only-20261118/attempt-01/h02-eval-only-readiness.json",
+      "sha256": "e8433dc95a807373454ac60d1ecbd55743822d3508f878976d1b5e40e4ecfcc7",
+      "bytes": 77745
+    },
+    "runtime": {
+      "spark": "3.5.3",
+      "master": "local[2]",
+      "timezone": "UTC"
+    },
+    "counts": {
+      "distinct_purchase_pairs": 35,
+      "raw_label_users": 25,
+      "raw_label_items": 34,
+      "cold_users": 9,
+      "cold_items": 11,
+      "cold_user_pairs": 11,
+      "cold_item_pairs": 11,
+      "both_cold_pairs": 2,
+      "eligible_pairs": 15,
+      "input_silver_events": 8412,
+      "train_events": 5388,
+      "development_holdout_events": 3024,
+      "weighted_train_events": 5388,
+      "train_users": 410,
+      "train_items": 2380,
+      "train_interactions": 3017,
+      "purchase_events": 47,
+      "evaluation_users": 11,
+      "excluded_label_users": 14
+    },
+    "generation_users": 11,
+    "scoring_pairs": 26180,
+    "all_train_scoring_pairs": 975800,
+    "ready_for_current_als": true,
+    "ready_for_current_local_pipeline": false,
+    "input_manifest": {
+      "uri": "/workspace/artifacts/cohort-h02-v3-20261117/runs/run_id=cohort-h02-v3-20261117/stage=bronze_to_silver/attempt_id=01/manifest.json",
+      "sha256": "2b031731e13e1c4ed21c9b6855ced9bdede90084674d873c83d3aba9552ac0a6",
+      "bytes": 62756
+    },
+    "inspection_code": [
+      {
+        "uri": "/workspace/scripts/check_ml_readiness.py",
+        "sha256": "0be7595945d756295972590e3900acb38c49f1453bcbb7157ae66743dc55c548",
+        "bytes": 8284
+      },
+      {
+        "uri": "/workspace/src/models/preparation.py",
+        "sha256": "c5d4270566984d5627e83196ba97e52474c8e35b2aa2fe983fdafdb8e6971eb3",
+        "bytes": 10348
+      },
+      {
+        "uri": "/workspace/src/models/als.py",
+        "sha256": "14aae0a3fa9168f8c013f4161792e46d5d119876d97217950618a1fa1e481829",
+        "bytes": 10327
+      }
+    ],
+    "execution_layout": "Existing H02 receiver at /workspace with latest src/scripts/configs read-only overlays; original inputs/receipts unchanged"
+  },
+  "tested_files": [
+    {
+      "path": "configs/als.yaml",
+      "sha256": "2ea04c1fb8aa01b22eb97b10d9b51dd0cedd704300eb7b0e5907549f783101dc",
+      "bytes": 994
+    },
+    {
+      "path": "configs/als_eval_only.yaml",
+      "sha256": "e6a3216939513e5e144576efb25f2dc720cf15f97ec65eb140260e4916c07dfb",
+      "bytes": 736
+    },
+    {
+      "path": "configs/evaluation_protocol.yaml",
+      "sha256": "411b42bd4ad695f7ac47049eafefae63ceb62b95f9fb7930f7833fae896ec5a0",
+      "bytes": 2190
+    },
+    {
+      "path": "src/models/als.py",
+      "sha256": "14aae0a3fa9168f8c013f4161792e46d5d119876d97217950618a1fa1e481829",
+      "bytes": 10327
+    },
+    {
+      "path": "src/models/run_als.py",
+      "sha256": "4a937120cdb75ba98ff52e7eeef8883f90294e0dfa8dd490ced91cf5066c3f75",
+      "bytes": 17833
+    },
+    {
+      "path": "src/models/run_ml.py",
+      "sha256": "05dd508c3eb58a341d9fb7127ec43a354b0c0e122a31eba3f0f4db5c1412b742",
+      "bytes": 15418
+    },
+    {
+      "path": "src/models/export_serving.py",
+      "sha256": "36928db0e9924cf15f81d2b3bcf2886d43e3bfad20a88cd1202386fe10f284a9",
+      "bytes": 13167
+    },
+    {
+      "path": "scripts/check_ml_readiness.py",
+      "sha256": "0be7595945d756295972590e3900acb38c49f1453bcbb7157ae66743dc55c548",
+      "bytes": 8284
+    },
+    {
+      "path": "scripts/build_job_package.py",
+      "sha256": "7eb849150c5b7fa2ee6c50c8ce66941b63088a4c486082d82e2fee253e86f074",
+      "bytes": 1996
+    },
+    {
+      "path": "tests/models/test_generation_scope.py",
+      "sha256": "99a715bd8e1ae4ad12012428f9c0299a7fa9939e4524dacd5c8ecc62249cab15",
+      "bytes": 3467
+    },
+    {
+      "path": "tests/models/test_readiness.py",
+      "sha256": "4a98770f1aaf675e634eb91874b50c21bb704b7e202fff3c2e4a7f4bb76f6058",
+      "bytes": 5958
+    },
+    {
+      "path": "tests/models/test_als.py",
+      "sha256": "76cd302cdd6820c592237be99434afbfe06ed05814789bf5d1d688876442b770",
+      "bytes": 15112
+    }
+  ],
+  "regressions": [
+    "same fitted model retains full train factors in both scopes",
+    "both methods generate the complete frozen evaluation population",
+    "MAP/Recall/coverage agree with fixed-model reference",
+    "scope-specific receipt counts and tamper rejection",
+    "historical receipt missing scope still validates as all-train",
+    "train/scoring caps reject before upstream reads or fit",
+    "serving orchestration/export reject eval-only",
+    "invalid scope values rejected",
+    "default config parameters/protocol unchanged"
+  ],
+  "new_cohort_generated": false,
+  "real_data_model_fitted": false,
+  "real_final_test_read": false,
+  "official_h03_complete": false,
+  "m1_m3_acceptance": "pending"
+}

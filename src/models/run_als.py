@@ -29,7 +29,14 @@ from common.storage import (
     read_json,
     write_json,
 )
-from models.als import fit_als, load_als_config, recommend_als, validate_model_readback
+from models.als import (
+    fit_als,
+    generation_scope,
+    generation_user_count,
+    load_als_config,
+    recommend_als,
+    validate_model_readback,
+)
 from models.development_io import preparation_input, validate_outputs
 from models.popularity import fit_popularity, load_popularity_config
 from models.preparation import OUTPUT_SCHEMAS
@@ -113,6 +120,9 @@ def validate_als_manifest(manifest):
     upstream = manifest["input_manifests"][0]
     source = preparation_input(upstream["uri"], manifest["input_uri"], protocol_ref)
     counts = manifest["counts"]
+    requested = generation_user_count(config, source["counts"])
+    if manifest.get("generation_scope", "all_train_users") != generation_scope(config):
+        raise ValueError("ALS generation scope differs from the recorded config")
     if any(type(value) is not int or value < 0 for value in counts.values()):
         raise ValueError("ALS counts must be nonnegative integers")
     if (
@@ -121,9 +131,9 @@ def validate_als_manifest(manifest):
         or counts["train_users"] != source["counts"]["train_users"]
         or counts["candidate_items"] != source["counts"]["train_items"]
         or counts["evaluation_users"] != source["counts"]["evaluation_users"]
-        or counts["requested_users"] != counts["train_users"]
+        or counts["requested_users"] != requested
         or counts["cold_generation_users"] != 0
-        or counts["scored_pairs"] != counts["train_users"] * counts["candidate_items"]
+        or counts["scored_pairs"] != requested * counts["candidate_items"]
         or counts["scored_pairs"] > config["limits"]["max_scoring_pairs"]
         or counts["train_interactions"] > config["limits"]["max_train_interactions"]
     ):
@@ -161,7 +171,7 @@ def validate_als_manifest(manifest):
             or report["k_effective"] != min(protocol["k"], counts["candidate_items"])
             or report["candidate_items"] != counts["candidate_items"]
             or report["evaluation_users"] != counts["evaluation_users"]
-            or report["generated_users"] != counts["train_users"]
+            or report["generated_users"] != requested
             or report["missing_prediction_users"] != 0
         ):
             raise ValueError("comparison population/catalog/K counts do not reconcile")
@@ -179,7 +189,7 @@ def validate_als_manifest(manifest):
         expected_rows = (
             counts["evaluation_users"]
             if name.endswith("per_user_metrics")
-            else counts["train_users"]
+            else requested
         )
         if (
             artifact_path(output["uri"]) != root / name
@@ -233,7 +243,8 @@ def run_stage(spark, args):
     if (
         header["counts"]["train_interactions"]
         > config["limits"]["max_train_interactions"]
-        or header["counts"]["train_users"] * header["counts"]["train_items"]
+        or generation_user_count(config, header["counts"])
+        * header["counts"]["train_items"]
         > config["limits"]["max_scoring_pairs"]
     ):
         raise ValueError("preparation exceeds ALS local limits")
@@ -252,13 +263,27 @@ def run_stage(spark, args):
             for name in OUTPUT_SCHEMAS
         }
         train, catalog = inputs["train_interactions"], inputs["item_mapping"]
-        users = inputs["user_mapping"].select("user_idx")
+        train_users = inputs["user_mapping"].select("user_idx")
+        users = (
+            inputs["evaluation_users"]
+            if generation_scope(config) == "evaluation_users"
+            else train_users
+        )
+        if users.count() != generation_user_count(config, source["counts"]):
+            raise ValueError("generation population count differs from preparation")
+        if (
+            generation_scope(config) == "evaluation_users"
+            and users.join(train_users, "user_idx", "left_anti").limit(1).count()
+        ):
+            raise ValueError(
+                "evaluation generation users must belong to train mappings"
+            )
         model = fit_als(train, catalog, config)
         root.mkdir(parents=True, exist_ok=False)
         model_root = root / "model"
         model.write().save(model_root.as_posix())  # No overwrite, even on retries.
         restored = ALSModel.load(model_root.as_posix())
-        validate_model_readback(model, restored, users, catalog)
+        validate_model_readback(model, restored, train_users, catalog)
         scoring = None
         if "scoring" in config:
             als_predictions, diagnostics, scoring = resources.enter_context(
@@ -317,6 +342,7 @@ def run_stage(spark, args):
             "status": "completed",
             "stage": "als_development",
             "mode": "development",
+            "generation_scope": generation_scope(config),
             "run_id": args.run_id,
             "attempt_id": args.attempt_id,
             "code_sha": args.code_sha,

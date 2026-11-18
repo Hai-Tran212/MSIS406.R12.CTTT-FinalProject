@@ -50,6 +50,8 @@ def export_version(source_ref, config_ref, code_sha):
 def comparison_input(path, root, protocol_ref):
     source = read_json(artifact_path(path).as_posix())
     validate_als_manifest(source)
+    if source.get("generation_scope", "all_train_users") != "all_train_users":
+        raise ValueError("serving export requires all-train generation")
     if (
         artifact_path(source["output_uri"]) != artifact_path(root)
         or source["protocol"] != protocol_ref

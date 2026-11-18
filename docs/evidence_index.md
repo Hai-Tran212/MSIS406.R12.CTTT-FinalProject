@@ -10,6 +10,12 @@
 | H02 v3 EDA/profile review | M3 | complete provisional review; 11 evaluation users / 15 eligible pairs limits conclusion | `artifacts/handoffs/m2-h02-review-20261117-received-01/receiver/artifacts/m2-h02-development/eda/attempt-01/profile.json` |
 | H02 v3 ALS vs popularity development comparison | M2/M3 | completed provisional run; official comparison pending cohort decision | `artifacts/handoffs/m2-h02-review-20261117-received-01/receiver/artifacts/m3-h02-v3-comparison-20261117/run_id=m3-h02-v3-comparison-20261117/stage=als_development/attempt_id=01/manifest.json` |
 | M3 consumer comparison review | M3 | complete provisional review; consumer acceptance and H04 pending | `artifacts/m3-h02-v3-review-20261117/run_id=m3-h02-v3-review-20261117/stage=m3_comparison_review/attempt_id=02/manifest.json` |
+| M2 eval-only comparison delivery | M2/M3 | code and contract integrated; v5 direct comparison executed locally | `configs/als_eval_only.yaml`, `docs/ml/eval_only_generation.md`, commit `8362f81` |
+| M3 eval-only reviewer compatibility | M3 | implemented; focused 47-test suite and full 365-test suite pass | `scripts/review_m3_comparison.py`, `tests/analytics/test_comparison_review.py` |
+| H02 v3 eval-only readiness preflight | M3 | PASS technical preflight; not H03/model quality evidence | `artifacts/m3-h02-v3-eval-only-preflight-20261118.json` |
+| H02 v5 expanded cohort | M1/M3 | reproduced locally from raw CSVs using fetched M1 policy; Silver/readiness/EDA pass; external ZIP not local | `configs/cohort_h02_v4.yaml`, `configs/cohort_h02_v5.yaml`, `artifacts/cohort-h02-v5-20261119/` |
+| H03 v5 ALS vs popularity comparison | M2/M3 | completed provisional local run; official/consumer acceptance pending | `artifacts/m3-h02-v5-comparison-20261119/run_id=m3-h02-v5-comparison-20261119/stage=als_development/attempt_id=01/manifest.json` |
+| M3 v5 consumer review | M3 | completed provisional read-back; H04/F05 pending | `artifacts/m3-h02-v5-review-20261119/run_id=m3-h02-v5-review-20261119/stage=m3_comparison_review/attempt_id=02/manifest.json` |
 | Bounded raw source profile | M3 | complete bounded profile; representativeness/full-source scan pending | `artifacts/m3-source-profile-20261117/run_id=m3-source-profile-20261117/stage=source_profile/attempt_id=01/profile.json` |
 | Serving emulator/read-back | M3/M2 | technical fixture read-back complete; real-data/Firestore acceptance pending | `artifacts/handoffs/m2-m3-received-20261113/receiver-readback-attempt-02.json` |
 
