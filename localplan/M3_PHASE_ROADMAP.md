@@ -1,0 +1,251 @@
+# M3 Phase Roadmap — Evidence, Reproduction, Report
+
+**Snapshot:** 17/11/2026, Asia/Saigon
+**Owner:** M3
+**Authority:** `Final_Project_Combined_Plan_2026-11-29.md` và
+`MEMBER_3_EVIDENCE_REPORT_REPRODUCTION.md`.
+**Deadline:** 29/11/2026. Evidence kỹ thuật chốt 22/11; report/slides chốt
+26/11; rehearsal 27–28/11.
+
+## 1. Kết luận ngắn
+
+M3 đã có nền tảng analytics/serving local, đã kiểm kỹ thuật H02 v3, chạy được
+comparison development bằng code hiện có và tạo consumer review outputs. Trạng
+thái thực tế hiện tại là **M3-01 đang làm, M3-02 đã có review kỹ thuật,
+M3-03/M3-04 đã có kết quả provisional, còn decision chính thức và H04/F05 vẫn
+pending**.
+
+Không được gọi các fixture, marker rehearsal, producer verification hoặc code
+đã tồn tại là consumer acceptance, real-data baseline, independent rerun hay
+end-to-end completion.
+
+## 2. Trạng thái theo task M3
+
+| Task | Trạng thái thực tế | Bằng chứng / điều còn thiếu |
+|---|---|---|
+| **M3-01 — report/evidence skeleton** | **Đang làm** | Có `docs/evidence_index.md`, nhưng chưa có report tiếng Anh hoàn chỉnh và chưa có bộ claim/figure gắn với kết quả thật. Roadmap này bổ sung control plan; cần M1/M2 xác nhận phần của họ. |
+| **M3-02 — profile/subset review** | **Technical review complete; decision pending** | H02 packet đã được kiểm checksum, Silver/preparation manifest và independent read-back. V3 có 8.412 events, 567 users, 45 ngày, 11 evaluation users, 15 eligible pairs; có 9 cold users, 11 cold items, 14 raw label users bị loại. Đã ghi EDA/profile và limitations; chưa chốt v3 là cohort comparison chính. |
+| **M3-03 — baseline/fairness review** | **Provisional complete; official pending** | Đã chạy ALS + popularity trên H02 v3, cùng K=10, 2.380 candidates, 410 generated users, 11 evaluation users, missing=0; M3 consumer review kiểm population/metrics/read-back. Kết quả chưa phải H03 chính thức vì cohort chưa được chốt. |
+| **M3-04 — bảng/hình và analysis** | **Provisional output complete** | Đã tạo CSV metrics, Markdown report và 5 raw-ID top-K examples. Bảng dùng MAP@10/Recall@10 chính, coverage@10 phụ; report giữ rõ sample-size/runtime/final-test limitations. |
+| **M3-05 — independent rerun** | **Partial technical run; F05 pending** | M3 đã tự chạy direct CLI và consumer read-back trên packet đã nhận, nhưng đây chưa phải H04 independent rerun từ bundle chính thức. `consumer_acceptance=pending`; cần source/config/input bundle và decision cohort mới để đóng F05. |
+| **M3-06 — technical evidence freeze** | **In progress** | Đã có review manifest/checksums và cập nhật evidence index; chưa freeze vì cohort comparison chính thức, H04 và owner acceptance còn pending. |
+| **M3-07 — English report** | **Chưa bắt đầu** | Chưa thấy report final/draft trong checkout. Bắt đầu ngay khi có số liệu H03; không để placeholder đến 26/11. |
+| **M3-08 — slides/demo fallback** | **Chưa bắt đầu** | Chưa thấy slide deck. Demo chỉ cần command/output/top-K thật hoặc log dự phòng; không cần dựng backend/UI mới. |
+| **M3-09 — rehearsal/package/submit** | **Chưa bắt đầu** | Cần hai lượt 15 phút + 5 phút Q&A, gói cuối sẵn 28/11 và lưu xác nhận nộp theo kênh/giờ chính thức. |
+
+## 3. Những gì M3 đã có thật
+
+- Analytics contract/config, RFM/funnel và Silver-readiness validator trong
+  `src/analytics/`, `configs/analytics.yaml` và `scripts/run_analytics.py`.
+- Serving schema, same-version popularity fallback, MemoryStore, activation,
+  rollback và bounded M2-export rehearsal trong `src/serving/`.
+- Fixture/contract/read-back tests cho analytics và serving.
+- M1 producer evidence cho Silver và cohort development; đây là input để M3
+  review, chưa phải M3 consumer acceptance.
+
+Các kết quả kiểm tra local đã chạy trong snapshot này:
+
+- Docker M3 subset trước khi bổ sung consumer review: **19 passed**.
+- M3 consumer review lint/unit: **Black pass, Flake8 pass, 8 passed**.
+- Docker full suite sau thay đổi: **352 passed, 2 warnings** trong 506.61 giây.
+- Host Python không được dùng làm evidence vì thiếu dependency `google.cloud`;
+  runtime chuẩn của repo là Docker.
+- `verify.ps1 -Scope analytics` hiện **fail trước pytest** do các file plan mới
+  link tới `README.md` như thể chúng nằm ở repo root. Đây là lỗi link tài liệu
+  cần sửa trong plan/đợt docs riêng, không phải bằng chứng analytics pass.
+- `docs/decision_log.md` đang `UU` với conflict markers; không tự resolve trong
+  roadmap này.
+
+H02 packet mới (`artifacts/handoffs/m2-h02-review-20261117.zip`) đã được xác
+nhận độc lập trong attempt
+`artifacts/handoffs/m2-h02-review-20261117-received-01/receiver/`:
+
+- Outer SHA-256 khớp file `.sha256`:
+  `7c0250bb3c94455a6cff352fd28eee82cc4fcf0d7b6dbebe54680340a5a48cf1`.
+- Silver manifest validator: **PASS**.
+- Preparation manifest validator: **PASS**.
+- Fresh Spark read-back: **PASS** cho 5 bảng, mappings, labels, frozen
+  evaluation population và train weights.
+- Packet tự xác nhận `model_trained=false`, `h03_complete=false` và
+  `m3_f05_complete=false`; vì vậy chỉ được dùng cho M3-02, data/methods và
+  limitations, không dùng làm model-result evidence.
+
+Comparison và consumer-review outputs được tạo trong attempt mới:
+
+- Comparison receipt:
+  `artifacts/handoffs/m2-h02-review-20261117-received-01/receiver/artifacts/m3-h02-v3-comparison-20261117/run_id=m3-h02-v3-comparison-20261117/stage=als_development/attempt_id=01/manifest.json`.
+- M3 review receipt:
+  `artifacts/m3-h02-v3-review-20261117/run_id=m3-h02-v3-review-20261117/stage=m3_comparison_review/attempt_id=02/manifest.json`.
+- Report/table/examples: cùng thư mục review, lần lượt là `review.md`,
+  `comparison_summary.csv` và `top_k_examples.json`.
+- Kết quả provisional: ALS MAP@10 `0.293290`, Recall@10 `0.363636`,
+  Coverage@10 `0.036555`; Popularity MAP@10 `0.049784`, Recall@10
+  `0.212121`, Coverage@10 `0.004202`. Chênh lệch ALS − Popularity lần lượt
+  là `+0.243506`, `+0.151515`, `+0.032353`.
+- Mọi output review đã được đọc lại và checksum khớp manifest; kết quả vẫn có
+  `official_comparison=false`, `consumer_acceptance=pending`.
+
+Các lane có thể tự tiếp tục từ input/code hiện có:
+
+- Bounded source profile đã chạy trên 10.000 records đầu của mỗi raw CSV bằng
+  `src/ingestion/profile_input.py`; output có đủ hai tháng và event types,
+  nhưng giữ đúng cảnh báo sample prefix, missing category/brand và không claim
+  representativeness. Output: `artifacts/m3-source-profile-20261117/.../profile.json`.
+- Serving fixture handoff đã được kiểm inventory bằng đúng runtime snapshot:
+  50 files PASS; attempt read-back mới PASS cho 3 known users và unknown-user
+  same-version fallback. Đây vẫn là synthetic MemoryStore, chưa phải Firestore
+  hay real-data acceptance: `artifacts/handoffs/m2-m3-received-20261113/receiver-readback-attempt-02.json`.
+- Raw cohort mới vẫn có thể tạo bằng `src/ingestion/build_samples.py --mode cohort`,
+  sau đó nối `models.prepare_training_data` → `models.run_als`; chưa chạy full
+  source vì cohort policy/generation scope chưa được team chốt.
+
+## 4. Roadmap thực thi đến deadline
+
+### Giai đoạn A — 17–18/11: đóng input và review scope
+
+1. M3 lập danh sách claim cần chứng minh cho dataset, 5V, temporal split,
+   metrics, workload và limitations; mọi ô chưa có số liệu ghi `pending`.
+2. Nhận/kiểm H02 trên đúng archive hoặc manifest: input identity, study window,
+   cohort policy, Silver counts, duplicate/quarantine, train/holdout coverage và
+   giới hạn 1 evaluation user.
+3. Nhận H01/H03 từ M2: protocol version, K, metrics, populations, missing/cold
+   policy, exact outputs, timing và source/config identities.
+4. Gửi acknowledgement hoặc blocker cụ thể cho M1/M2; không tự sửa code owner.
+
+**Gate A:** M3 biết chính xác input nào được phép dùng và có thể truy ngược mọi
+claim về manifest/config/source. Nếu chưa đạt, chỉ viết methodology và
+limitations, chưa viết model conclusion.
+
+### Giai đoạn B — 19–20/11: kiểm baseline và đóng H04
+
+1. Đối chiếu ALS/popularity trên cùng labels, candidates, K, evaluation users
+   và denominator; missing predictions phải ở lại population và đóng góp zero.
+2. Kiểm prediction/mapping read-back, raw-ID top-K, distinct ordered ranks,
+   cold/excluded counts và model-version identity.
+3. Tạo bảng kết quả và bảng workload/runtime từ đúng run; không dùng
+   `run_als.duration_seconds` như timer riêng cho cả hai model.
+4. Chỉ nhận H04 khi có commands trực tiếp, working directory/mounts,
+   dependencies/runtime, code/config/package checksums, expected counts và
+   tolerance.
+
+**Gate B:** có baseline thật hoặc có blocker được ghi nhận rõ. E2 benchmark
+`local[1]`/`local[2]` bị bỏ nếu F01–F04, rerun command hoặc draft report chưa
+ổn định.
+
+### Giai đoạn C — 21–22/11: independent rerun và technical freeze
+
+1. M3 chạy từ thư mục/môi trường độc lập bằng direct CLIs được bàn giao;
+   không dùng fixture-only để đóng F05.
+2. Ghi exact command, code/config/input identity, counts, metrics, read-back,
+   logs và sai khác. Lỗi data trả M1; lỗi ML/evaluator/config trả M2.
+3. Chốt evidence index H05: source → config → input manifest → output/receipt →
+   claim; ghi rõ accepted, pending, limitation và owner.
+
+**Gate C:** F01–F05 có evidence thật, hoặc report ghi blocker/giới hạn trung
+thực và không trình bày như full-source, cloud, final-test hay scalability.
+
+### Giai đoạn D — 23–26/11: report và slides
+
+1. Ghép report tiếng Anh: problem, source/subset/5V, methods/environment,
+   experiment design, results, discussion, reproducibility, limitations,
+   conclusion và references.
+2. Mọi figure/table có source và run identity; M1 viết/duyệt data/environment,
+   M2 viết/duyệt method/protocol/results ML, M3 giữ tính nhất quán.
+3. Làm slides 15 phút, top-K/metrics từ output thật; chuẩn bị demo/log fallback.
+4. Review chéo và loại mọi placeholder trước 26/11.
+
+### Giai đoạn E — 27–29/11: rehearsal và đóng gói
+
+1. Rehearsal lần 1 ngày 27/11, lần 2 ngày 28/11; mỗi lần 15 phút trình bày +
+   5 phút Q&A, tất cả thành viên nói tiếng Anh.
+2. Kiểm code/config/artifact identities, không có secrets/raw data/model lớn
+   trong Git; đóng gói sẵn 28/11.
+3. Nộp theo giờ/kênh chính thức trước 29/11 và lưu xác nhận; không phát triển
+   tính năng mới trong ngày nộp.
+
+## 5. Blocker hiện tại và cách xử lý
+
+| Blocker | Ảnh hưởng | Hành động đúng |
+|---|---|---|
+| H03 baseline chính thức chưa có trong evidence | Chưa thể đóng kết luận model/frozen result | Output provisional đã có nhưng M2/M1/team chưa chốt v3 là cohort chính; cần decision và exact receipt mới nếu đổi cohort. |
+| H04 reproduction bundle/consumer acknowledgement pending | Chưa thể đóng F05 | M1/M2 giao package, commands, inputs và expected results; M3 chạy độc lập và ghi read-back. |
+| H02 v3 có 11 evaluation users / 15 eligible pairs | Có thể tính metric nhưng kết luận dễ bị chi phối; M2 đề nghị chưa chốt v3 cho comparison chính | M3 dùng v3 để review coverage/skew/limitations; M1/M2 phải chốt cohort criteria và generation scope trước fit. |
+| Cohort có 1 evaluation user | Không đủ cho kết luận chất lượng/đại diện | Báo là readiness smoke/limitation; không phóng đại thành evaluation mạnh. |
+| Plan links đang hỏng trong `localplan/` | `verify.ps1 -Scope analytics` dừng ở repo check | Sửa link docs trong một thay đổi docs riêng; không trộn với claim ML. |
+| `docs/decision_log.md` conflict cũ | Đã được resolve trong merge/cherry-pick; tiếp tục review các decision mới theo owner | Không còn là blocker của nhánh M3; các quyết định cohort/acceptance vẫn thuộc team owner. |
+
+## 6. Definition of done của M3
+
+- [ ] H02/H03/H04 có input/output/config/source identities được M3 kiểm.
+- [ ] M3-01–M3-06 có evidence thật hoặc blocker/limitation được ghi rõ.
+- [ ] Independent rerun do M3 thực hiện, không phải screenshot/fixture marker.
+- [ ] Report/slides tiếng Anh không placeholder; mỗi claim có nguồn.
+- [ ] Không claim cloud, full-source, final-test, production serving hoặc
+  scalability nếu chưa có bằng chứng tương ứng.
+- [ ] Hai rehearsal hoàn tất, gói cuối sẵn 28/11, xác nhận nộp được lưu trước
+  deadline 29/11.
+
+## 7. Việc cần làm ngay tiếp theo
+
+1. Gửi M1/M2 review H02 v3 cùng bảng provisional, yêu cầu chốt cohort,
+   generation scope và việc có dùng v3 làm comparison chính hay không.
+2. Giữ report/slides ở trạng thái provisional; không bỏ limitation 11 users /
+   15 pairs và không nâng `official_comparison` thành true.
+3. Nếu cohort mới được chốt, chạy lại preparation/comparison bằng attempt mới;
+   sau đó thực hiện H04 independent rerun và chốt technical evidence.
+
+## 8. Snapshot update — 18/11/2026
+
+This is the current M3 execution record after reviewing
+`artifacts/handoffs/handoff-2026118/` and integrating the M2 delivery commit.
+
+### Completed in this continuation
+
+- Resolved and completed the cherry-pick of M2 eval-only generation at commit
+  `8362f81`. The delivery adds `configs/als_eval_only.yaml`, bounded readiness
+  checks, generation-scope guards, serving rejection for eval-only output, and
+  regression tests.
+- Updated `scripts/review_m3_comparison.py` so historical manifests without a
+  scope retain `all_train_users` semantics, explicit eval-only manifests are
+  accepted, and model-specific missing prediction counts do not invalidate a
+  comparison scope. The reviewer keeps one frozen evaluation denominator and
+  reports generated/missing users separately for ALS and popularity.
+- Added a regression test for unequal model-specific missing counts in
+  `tests/analytics/test_comparison_review.py`.
+- Confirmed the new handoff contains M2 code/contract documents but no H02 v5
+  zip, Silver manifest, comparison outputs, or source checksum in this local
+  checkout. No H03 v5 quality result is claimed.
+
+### Current M3 status
+
+| Area | Status on 18/11 | Evidence / next gate |
+|---|---|---|
+| Analytics and serving local foundation | Complete locally | Existing analytics/serving tests and prior M3 handoff; cloud and consumer acceptance remain separate. |
+| H02 v3 data/profile/read-back | Technical review complete; provisional only | Existing receiver packet, profile, and M3 review outputs. |
+| H02 v3 ALS/popularity result | Provisional complete; official decision pending | `official_comparison=false`, `consumer_acceptance=pending`. |
+| Eval-only implementation/reviewer support | Code integrated; local runtime verification pending | Commit `8362f81`; host logic check passed, Docker daemon unavailable. |
+| H02 v5 preflight/H03 comparison | Blocked by missing local input, not by code | Receive the expanded cohort package; then run bounded preflight before fit. |
+| H04 independent rerun/F05 | Pending | Requires accepted H03 package, exact commands, identities, and tolerance. |
+| Report/slides/rehearsal | Pending | Start from provisional evidence; replace numbers only after H03/H04 acceptance. |
+
+### Verification record for this snapshot
+
+- `python -m py_compile scripts/review_m3_comparison.py tests/analytics/test_comparison_review.py`: PASS.
+- Reviewer scope logic with an isolated dependency stub: PASS, including legacy
+  all-train default, explicit eval-only scope, and unequal missing counts.
+- `git diff --check`: PASS.
+- Docker preflight and Docker pytest were not run because the local Docker
+  daemon is unavailable (`docker_engine` pipe not found). Host pytest collection
+  is not evidence because the host lacks the pinned `pyspark` dependency.
+
+### Next executable steps
+
+1. When H02 v5 input is available, run `scripts/check_ml_readiness.py` with
+   `configs/als_eval_only.yaml` and an explicit event bound; inspect the JSON
+   before any model fit.
+2. Run preparation and direct ALS/popularity comparison in a fresh attempt
+   namespace, then run the updated M3 reviewer and read back prediction,
+   per-user, mapping, and manifest outputs.
+3. Update this roadmap and `docs/evidence_index.md` with the actual H03/H04
+   identities; keep all provisional flags until M1/M2/team acceptance is
+   recorded.
