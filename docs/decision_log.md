@@ -24,6 +24,31 @@ Các mặc định trích từ plan không thay thế quyết định chốt phi
 
 ENV-001 chọn runtime theo dòng Python/Java/Spark của target Dataproc 2.2 để giảm lệch local/cloud; không cài runtime lên host. Thay baseline bằng PR cập nhật lock/Dockerfile, build và chạy lại checks; trước milestone có thể quay về phiên bản file/image đã kiểm tra. BigQuery load route và quyền cloud chưa được quyết định ở entry này.
 
+## M1 cohort v4 declaration — 18/11/2026 (DATA-008)
+
+Theo yêu cầu người dùng triển khai kế hoạch mở rộng sau delivery eval-only,
+M1 khai báo trước scan: `configs/cohort_h02_v4.yaml`, modulo 2000/buckets
+`[0,500,1000]`, 10x tỷ lệ v2, giữ đầy đủ history trong development window cũ.
+Planning target khoảng 100 evaluation users; event bound 200k; giữ caps 100k
+interactions/1M eval-user x item pairs, local[2]/driver setting 1g/shuffle 4,
+chạy Spark serial. Không thay protocol/ML/scorer/default config hoặc attempts cũ.
+Source base `6c77ea1`; namespace mới ngày 18/11. Đây là quyết định execution
+theo phạm vi người dùng giao, không ghi thay M2/M3 acknowledgement hoặc quality
+acceptance. [Policy, budget và commands](person1/ingestion/h02_v4_cohort_handoff.md).
+
+## M1 resource adjustment v5 — 18/11/2026 (DATA-009)
+
+V4 hoàn tất: 101.975 raw/6.236 users -> 101.889 Silver, 86 duplicates,
+0 quarantine; 134 evaluation users, 35.305 interactions, 16.058 candidates
+và 2.151.772 eval-only pairs vượt cap 1M. Trước model fit/metrics và v5
+readiness, M1 khai báo retention `configs/cohort_h02_v5.yaml`: giữ residues
+0–59 modulo 101 trên CSV full-history v4, tỷ lệ 60/101. Dùng sampler/Silver
+cũ, giữ mọi event của retained users và catalog theo protocol; không nâng
+caps hoặc lọc users theo labels/predictions. Giữ v4 cùng reports; không quét
+lại nguồn. Target khoảng 100 users là planning, ưu tiên cap đã chốt; công bố
+counts thực và holdout-informed sizing disclosure. Consumer quality review
+vẫn riêng. [Results/lineage](person1/ingestion/h02_v4_results.md).
+
 ## M2 implementation update — 18/11/2026
 
 ML-007: bổ sung config opt-in `configs/als_eval_only.yaml` cho direct comparison.

@@ -23,6 +23,9 @@ M1 cho Phase 4 được ghi riêng, không thay consumer acceptance M2/M3.
 | Phase 4 — phần M1 local | Bronze handoff, serving retry và sample repeatability | [Phase 4 M1 results](ingestion/phase4_results.md) |
 | New plan — M1-01/H01 | Source/config inventory, protocol/guards và direct CLI fixture replay | [H01 local verification](ingestion/h01_local_acceptance.md) |
 | New plan — M1-02/M1-03/H02 | Versioned cohort/Silver, readiness, coverage và portable data handoff | [H02 cohort/Silver handoff](ingestion/h02_cohort_handoff.md) |
+| New plan — H02 expanded cohort | Policy/budget v4 và kết quả thực với preflight eval-only | [Declaration](ingestion/h02_v4_cohort_handoff.md), [Results](ingestion/h02_v4_results.md) |
+| New plan — M1-05/06/08 | Inventory v5, khung H04 và report; v3 giữ làm lịch sử | [Preparation theo category](preparation/README.md) |
+| Lịch sử — M1-04 v3 | Chuỗi lệnh đã chuẩn bị trước mở rộng/eval-only | [V3 local path](ingestion/m104_local_path.md) |
 | Evidence | Kiểm tra output JSON hiện tại hoặc lịch sử | [Danh mục bên dưới](#evidence) |
 
 ```text
@@ -65,6 +68,7 @@ cách chạy pip/uv/Docker. Các công cụ này không tạo loại artifact ri
 | **Phase 4 — M1 local** | [phase4-m1-local.json](evidence/phase4-m1-local.json) | 134 tests; Silver/history repeatability; M2 input validator; ML/serving retry markers; business end-to-end pending |
 | **New plan — M1-01/H01** | [h01-m1-local-acceptance.json](evidence/h01-m1-local-acceptance.json) | Exact M2 archive/configs; M1 direct CLI fixture replay, owner validators và 9-table read-back; H02/M3 review riêng |
 | **New plan — M1-02/M1-03/H02** | [h02-cohort-validation.json](evidence/h02-cohort-validation.json) | Versioned full-history cohort/retention, Silver reconciliation, exact M2 readiness và portable data/lineage; consumer review riêng |
+| **New plan — H02 expanded v4/v5** | [h02-expanded-cohort-20261118.json](evidence/h02-expanded-cohort-20261118.json) | V4 đạt 134 eval users nhưng vượt cap; v5 giữ history, 78 users/872.664 pairs; 365 tests và clean receiver readiness pass |
 | Lịch sử — v2 | [phase0-data-health.json](evidence/archive/phase0-data-health.json) | Health check trước khi bổ sung descriptive statistics |
 | Lịch sử — v1 | [phase0-source-profile.json](evidence/archive/phase0-source-profile.json) | Profile ban đầu và source checksums đã tính trong lần chạy cũ |
 

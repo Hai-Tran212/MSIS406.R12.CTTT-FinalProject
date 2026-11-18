@@ -1,0 +1,10 @@
+config_version: 4
+shared_config: configs/project.yaml
+cohort:
+  # Fixed before v4 extraction/readiness/model metrics; 10x the v2 rate.
+  # v2 residues 0/5000/10000 modulo 20000 map to 0/1000 modulo 2000.
+  # Retain all selected-user history from the supplied original raw sources.
+  study_start: '2019-10-01'
+  study_end_exclusive: '2019-11-15'
+  modulo: 2000
+  selected_buckets: [0, 500, 1000]

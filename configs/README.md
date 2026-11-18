@@ -73,6 +73,16 @@ Mỗi retained user vẫn giữ đầy đủ history; phải kèm lineage v2, kh
 là một lần quét original raw độc lập. Policy này xử lý v2 vượt scoring cap
 bằng cùng sampler hiện có, giữ nguyên ML/caps và các config/run cũ.
 
+[cohort_h02_v4.yaml](cohort_h02_v4.yaml) khai báo expansion 10x v2, giữ history
+và dùng preflight eval-only M2. Policy/budget và output mới được ghi trong
+[H02 v4](../docs/person1/ingestion/h02_v4_cohort_handoff.md); không đổi các
+config/run v1/v2/v3 hoặc default ML path.
+
+[cohort_h02_v5.yaml](cohort_h02_v5.yaml) giữ 60/101 hash residues từ CSV v4
+sau khi v4 vượt cap scoring; giữ history của mỗi retained user và lineage v4.
+Không quét lại raw hoặc cắt catalog/evaluation users. Counts và tradeoff nằm
+trong [expanded-cohort results](../docs/person1/ingestion/h02_v4_results.md).
+
 [pipeline.yaml](pipeline.yaml) là config runner Phase 3. Mặc định chỉ chạy
 ba commands synthetic local, với validator/contract version rõ ràng. Runner
 không tự chạy cloud khi thiếu resource. Mode Dataproc đọc project/region/bucket
