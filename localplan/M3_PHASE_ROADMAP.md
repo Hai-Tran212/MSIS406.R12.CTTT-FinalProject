@@ -214,7 +214,15 @@ This is the current M3 execution record after reviewing
   `tests/analytics/test_comparison_review.py`.
 - Confirmed the new handoff contains M2 code/contract documents but no H02 v5
   zip, Silver manifest, comparison outputs, or source checksum in this local
-  checkout. No H03 v5 quality result is claimed.
+  checkout. The subsequent remote-branch audit found the exact M1 v4/v5
+  policies and the original raw CSVs locally, so the cohort was reproduced
+  without relying on the missing external ZIP.
+- Added the shared M1 policy files `configs/cohort_h02_v4.yaml` and
+  `configs/cohort_h02_v5.yaml`, plus the bounded Silver profile script that was
+  present on the M1 delivery branch but missing from this M3 checkout.
+- Reproduced v4/v5, validated Silver v5, ran eval-only readiness, prepared the
+  ML tables, executed ALS/popularity comparison, profiled Silver, and completed
+  the M3 consumer review in fresh 19/11 namespaces.
 
 ### Current M3 status
 
@@ -225,8 +233,9 @@ This is the current M3 execution record after reviewing
 | H02 v3 ALS/popularity result | Provisional complete; official decision pending | `official_comparison=false`, `consumer_acceptance=pending`. |
 | Eval-only implementation/reviewer support | Integrated and verified | Commit `8362f81`; focused 47 tests and full 365 tests pass in pinned Docker runtime. |
 | H02 v3 eval-only preflight | Technical preflight complete; not H03 | `artifacts/m3-h02-v3-eval-only-preflight-20261118.json`: 11 users, 26,180 eval-only pairs, ALS-ready, serving blocked by design. |
-| H02 v5 preflight/H03 comparison | Blocked by missing local input, not by code | Receive the expanded cohort package; then run the same bounded preflight before fit. |
-| H04 independent rerun/F05 | Pending | Requires accepted H03 package, exact commands, identities, and tolerance. |
+| H02 v5 data/preparation/readiness | Technical complete locally | V5 Silver/readiness/EDA pass with exact handoff counts; producer ZIP/source package identity is not locally received. |
+| H03 v5 ALS/popularity comparison | Provisional complete; official acceptance pending | `generation_scope=evaluation_users`, 78 users, 872,664 pairs; M3 review output exists. |
+| H04 independent rerun/F05 | Pending | Need M2 original H03 receipt/expected metrics/tolerance and team acknowledgement; current run is provisional local evidence. |
 | Report/slides/rehearsal | Pending | Start from provisional evidence; replace numbers only after H03/H04 acceptance. |
 
 ### Verification record for this snapshot
@@ -241,18 +250,30 @@ This is the current M3 execution record after reviewing
 - H02 v3 eval-only readiness preflight: PASS with `generation_scope=evaluation_users`,
   11 generation users, 26,180 scoring pairs, 975,800 all-train comparison pairs,
   `ready_for_current_als=true`, and `ready_for_current_local_pipeline=false`.
+- H02 v4 extraction: PASS with 101,975 selected events and 6,236 users.
+- H02 v5 retention: PASS with 60,983 selected events and 3,693 users.
+- H02 v5 Silver: PASS with 60,925 Silver events, 58 duplicates removed, and
+  zero quarantine events; manifest validator PASS.
+- H02 v5 readiness: PASS with 78 evaluation users, 100 eligible pairs,
+  872,664 eval-only scoring pairs, 2,697 train users, and 11,188 candidate
+  items; all-train 30,174,036 pairs is correctly blocked.
+- H02 v5 preparation: PASS with 21,331 train interactions and 38,140/22,785
+  train/holdout events.
+- H03 v5 direct ALS/popularity run: comparison receipt validation PASS; M3
+  consumer review PASS with 78/78 generated users, missing=0, and equal frozen
+  evaluation populations. ALS MAP@10 `0.112444`; popularity MAP@10 `0.100631`.
+- H02 v5 EDA profile: PASS in `eda/attempt-03`, using the formatted profile
+  script and current source identity.
 - Spark emitted the expected native Hadoop and unpartitioned-window warnings;
   they did not fail the preflight. This is technical readiness evidence only,
   not model fit, H03 quality, serving acceptance, or final-test evidence.
 
 ### Next executable steps
 
-1. When H02 v5 input is available, run `scripts/check_ml_readiness.py` with
-   `configs/als_eval_only.yaml` and an explicit event bound; inspect the JSON
-   before any model fit.
-2. Run preparation and direct ALS/popularity comparison in a fresh attempt
-   namespace, then run the updated M3 reviewer and read back prediction,
-   per-user, mapping, and manifest outputs.
-3. Update this roadmap and `docs/evidence_index.md` with the actual H03/H04
-   identities; keep all provisional flags until M1/M2/team acceptance is
-   recorded.
+1. Send the v5 input/preparation/comparison/review paths and metrics to M1/M2;
+   request acknowledgement against M1's original v5 package identities.
+2. Obtain M2's original H03 expected metrics/tolerance and exact runtime/input
+   receipt, then perform H04 independent rerun and record any differences.
+3. Keep `official_comparison=false` and `consumer_acceptance=pending` until
+   M1/M2/team acceptance is recorded; then update the English report/slides and
+   begin rehearsal packaging.
