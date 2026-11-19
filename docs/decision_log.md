@@ -106,3 +106,13 @@ nếu rollback thì bỏ dùng stage/config mới, giữ các output attempts l�
 Khi thêm một dòng, ghi cả lý do chọn, config/contract/version bị ảnh hưởng, cách kiểm tra và rollback nếu áp dụng. Chỉ đổi trạng thái sang accepted khi có review/evidence thực tế.
 
 Các quyết định cần chốt đầu tiên: lịch/availability/budget; project/region/resource names; runtime/image/locks; BigQuery load route; contract v1/fixtures; analytics definitions; ML protocol/final-test sealing; serving version/fallback/retention.
+## Acceptance update — 2026-11-19
+
+| ID | Decision | Owner/reviewer | Evidence | Status |
+|---|---|---|---|---|
+| DATA-008 | H02 v5 Silver is the intended official development comparison input for H04: 60,925 Silver events, 58 duplicates removed and zero quarantine events. Reviewed manifest SHA: `db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1`. | M1 accepted; M3 recorded | `artifacts/handoffs/M1_TO_M3_H04_20261119.md` | Data/cohort accepted; M2 ML/tolerance/ranking acceptance pending |
+
+M1 acceptance does not by itself close the ML comparison or F05. H04
+technical receipts remain unchanged; M2 must review the metrics, tolerance,
+ranking equality and development-cohort disclosure before the comparison is
+marked official.
