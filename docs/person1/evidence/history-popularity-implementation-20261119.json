@@ -1,0 +1,162 @@
+{
+  "date_local": "2026-11-19",
+  "timezone": "Asia/Saigon",
+  "owner": "M1",
+  "scope": "User-authorized priority 2: additive Weighted User History + Popularity implementation",
+  "status": "implementation_and_v5_smoke_passed_M2_experiment_and_M3_refit_pending",
+  "branch": "m1/history-popularity",
+  "git_base_sha": "629a84e98c40a5ddf7852e5ae791ff007f7c3f62",
+  "extension_committed_or_pushed": false,
+  "source_snapshot": {
+    "uri": "artifacts/handoffs/m1-history-popularity-20261119/attempt-01/project-source.zip",
+    "bytes": 781856,
+    "sha256": "02b3e1cc4f823dc24e9268c477d75337f2329a3ec747a0ad2d2f15ca9e2fefbb"
+  },
+  "source_files": 247,
+  "source_identity_scope": "Git base plus exact source ZIP/inventory and implementation hashes; not a clean extension commit",
+  "implementation_files": [
+    {
+      "uri": "src/models/history_popularity.py",
+      "bytes": 4849,
+      "sha256": "771d6d7d6673cc42da87559560a695f51756f9453d916585194394500033e745"
+    },
+    {
+      "uri": "src/models/run_history_popularity.py",
+      "bytes": 15464,
+      "sha256": "dc5e646fb28c74c9d9e7632b4234029e56289ebac00a8e7ad70498c3518984be"
+    }
+  ],
+  "configurations": [
+    {
+      "uri": "configs/history_popularity.yaml",
+      "bytes": 492,
+      "sha256": "28b5cfc59c051a804aae0998e295d09ca3798a5d7a75587da68dde60927f217a"
+    },
+    {
+      "uri": "configs/evaluation_protocol.yaml",
+      "bytes": 2190,
+      "sha256": "411b42bd4ad695f7ac47049eafefae63ceb62b95f9fb7930f7833fae896ec5a0"
+    },
+    {
+      "uri": "configs/popularity.yaml",
+      "bytes": 330,
+      "sha256": "805a1b5c3d45a2e2d025d8fd951629b610b8315c4267d14ff212b8e32c7843a5"
+    },
+    {
+      "uri": "configs/toolchain.lock.json",
+      "bytes": 524,
+      "sha256": "6fb7d37caf72850816768c979348c27215eff72ae4f2b7beda645ec041a0d1dc"
+    }
+  ],
+  "fixed_method_declaration": {
+    "uri": "artifacts/history-popularity-implementation-20261119/method-declaration.json",
+    "bytes": 1300,
+    "sha256": "e7d26dfc7cdd58e35479d94681566bb533f65883d3fd49a6453a7962d0f402f8"
+  },
+  "input_preparation_manifest": {
+    "uri": "artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01/manifest.json",
+    "sha256": "a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd",
+    "bytes": 70481
+  },
+  "input_Silver_manifest_sha256": "db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1",
+  "v5_smoke_manifest": {
+    "uri": "artifacts/m1-history-popularity-v5-20261119/run_id=m1-history-popularity-v5-20261119/stage=history_popularity_development/attempt_id=01/manifest.json",
+    "bytes": 7539,
+    "sha256": "652611d1d118a4b1b5ef95a20f7e9e1311e8390ca4abe58f1c17599b595dda77"
+  },
+  "v5_smoke_readback": {
+    "uri": "artifacts/history-popularity-implementation-20261119/v5-readback.json",
+    "bytes": 724,
+    "sha256": "17dca2caf7c59115507261263fc50ef9acc147eda4647381524691dd34bbd8f1"
+  },
+  "v5_smoke_counts": {
+    "train_users": 2697,
+    "train_interactions": 21331,
+    "candidate_items": 11188,
+    "evaluation_users": 78,
+    "generated_users": 78,
+    "missing_prediction_users": 0,
+    "candidate_pairs": 872664,
+    "fallback_pairs": 780
+  },
+  "v5_smoke_metrics": {
+    "missing_prediction_users": 0,
+    "map_at_k": 0.1863425925925926,
+    "recall_at_k": 0.34134615384615385,
+    "k_requested": 10,
+    "k_effective": 10,
+    "candidate_items": 11188,
+    "generated_users": 78,
+    "evaluation_users": 78,
+    "catalog_coverage_at_k": 0.03316052913836253
+  },
+  "v5_duration_seconds_scope": "Entire history stage: ranking, evaluation, disk read-back, provenance and I/O; not a fit-only measurement",
+  "v5_duration_seconds": 81.99018031300011,
+  "runtime": {
+    "spark": "3.5.3",
+    "master": "local[2]",
+    "timezone": "UTC",
+    "driver_memory": "1g",
+    "shuffle_partitions": "4"
+  },
+  "runtime_versions": {
+    "python": "3.11.14",
+    "java": "11.0.29",
+    "spark": "3.5.3"
+  },
+  "runtime_image_id": "sha256:6f2061a3ba1887f2dfbdfbe19eb7c411f593084450822bcabb12a75b69fa1734",
+  "peak_RAM_measured": false,
+  "verification": {
+    "focused_tests_passed": 16,
+    "focused_log": {
+      "uri": "artifacts/history-popularity-implementation-20261119/logs/focused-tests.log",
+      "bytes": 226,
+      "sha256": "e5c5af000ee2c58b6f35f36b5b9dbbd1cf8cfc474bd59b8364cfa79a32469dad"
+    },
+    "full_verify_command": "powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/verify.ps1 -Scope all",
+    "full_verify_status": "passed",
+    "full_tests_passed": 381,
+    "full_warnings": 2,
+    "full_pytest_seconds": 679.06,
+    "full_log": {
+      "uri": "artifacts/history-popularity-implementation-20261119/logs/full-verification.log",
+      "bytes": 4938,
+      "sha256": "d6a10850e42d081ef44662b80f041be04b1ee2c2ef38617d5be8bfc7a7568f38"
+    },
+    "M2_CLI_parse_and_argument_expansion": "passed with Docker stubbed; no model execution in this check",
+    "M2_CLI_expanded_argv": {
+      "uri": "artifacts/history-popularity-implementation-20261119/m2-command-dry-run.json",
+      "bytes": 2143,
+      "sha256": "6e5796a579d24aaa2777496708261a8916bbab68e89de2a6999464cf79b0e86d"
+    },
+    "source_receiver_transfer": {
+      "uri": "artifacts/history-popularity-implementation-20261119/receiver-transfer.json",
+      "bytes": 174,
+      "sha256": "c7e47802b2d6be78f539411f34e8a20d6cad944a3cb37850f27535c14c421368"
+    },
+    "existing_source_and_YAML_unchanged": true,
+    "H03_payload_files_preserved": 483
+  },
+  "workload_scope": {
+    "candidate_pairs": "U_eval * train_catalog: conservative admission guard, not actual scored pair count",
+    "fallback_pairs": "U_eval * effectiveK before deduplication",
+    "full_user_by_catalog_scoring": false
+  },
+  "acceptance": {
+    "M1_implementation_smoke": "passed",
+    "M2_official_experiment": "pending",
+    "M3_independent_refit_of_added_method": "pending",
+    "old_ALS_popularity_workflow_or_outputs_changed": false,
+    "hyperparameter_tuning": false,
+    "new_cohort_or_final_test_access": false,
+    "cloud_or_serving_work": false,
+    "external_message_sent": false
+  },
+  "limitations": [
+    "Ordinal history/fallback scores are not probabilities; preferences contain no recency/session transitions.",
+    "Use the original frozen 78 users/100 labels/full train catalog/repeat-purchase policy.",
+    "Small development cohort; holdout aggregates already informed sizing and were inspected during EDA.",
+    "M1 smoke does not replace M2 experiment or M3 independent rerun; update H03/H04 for the new method.",
+    "Single local timing/coverage result does not establish scalability, significance, discovery or business lift."
+  ]
+}

@@ -26,9 +26,16 @@ SCOPE_FIELDS = (
     "evaluation_users",
     "missing_prediction_users",
 )
+COMPARABLE_SCOPE_FIELDS = (
+    "k_requested",
+    "k_effective",
+    "candidate_items",
+    "evaluation_users",
+)
 METRIC_FIELDS = ("map_at_k", "recall_at_k", "catalog_coverage_at_k")
 PREDICTION_NAMES = ("als_predictions", "popularity_predictions")
 PER_USER_NAMES = ("als_per_user_metrics", "popularity_per_user_metrics")
+GENERATION_SCOPES = {"all_train_users", "evaluation_users"}
 
 
 def _workspace_path(uri: str | Path, workspace_root: Path | None = None) -> Path:
@@ -62,6 +69,11 @@ def validate_comparison_manifest(manifest: dict) -> None:
         raise ValueError("comparison manifest is not a completed development run")
     if not manifest.get("code_sha") or not manifest.get("protocol_version"):
         raise ValueError("comparison manifest is missing code/protocol identity")
+    generation_scope = manifest.get("generation_scope", "all_train_users")
+    if generation_scope not in GENERATION_SCOPES:
+        raise ValueError("comparison manifest has an unsupported generation scope")
+    if "generation_scope" in manifest and manifest["generation_scope"] is None:
+        raise ValueError("comparison manifest generation scope must not be null")
     if len(manifest.get("input_manifests", [])) != 1:
         raise ValueError("comparison must have one preparation input")
     expected_outputs = set(PREDICTION_NAMES + PER_USER_NAMES)
@@ -116,10 +128,20 @@ def compare_metric_scopes(metrics: dict[str, dict]) -> None:
     missing = [name for name in ("als", "popularity") if name not in metrics]
     if missing:
         raise ValueError(f"missing model metrics: {', '.join(missing)}")
-    for field in SCOPE_FIELDS:
+    for field in COMPARABLE_SCOPE_FIELDS:
         if metrics["als"].get(field) != metrics["popularity"].get(field):
             raise ValueError(f"model scope differs for {field}")
     for model_name in ("als", "popularity"):
+        for field in (
+            "generated_users",
+            "evaluation_users",
+            "missing_prediction_users",
+        ):
+            value = metrics[model_name].get(field)
+            if not isinstance(value, int) or value < 0:
+                raise ValueError(
+                    f"{model_name}: {field} must be a non-negative integer"
+                )
         for field in METRIC_FIELDS:
             if not _finite(metrics[model_name].get(field)):
                 raise ValueError(f"{model_name}: metric {field} is not finite")
@@ -170,8 +192,9 @@ def _write_report(path: Path, review: dict) -> None:
     popularity = review["metrics"]["popularity"]
     delta = review["metric_delta_als_minus_popularity"]
     counts = review["counts"]
+    generation_scope = review["generation_scope"]
     lines = [
-        "# M3 H02 v3 comparison review",
+        "# M3 comparison review",
         "",
         "Status: **provisional development review**; not an official frozen "
         "comparison.",
@@ -181,12 +204,15 @@ def _write_report(path: Path, review: dict) -> None:
         f"- Run: `{review['run_id']}`, attempt `{review['attempt_id']}`",
         f"- Protocol: `{review['protocol_version']}`, "
         f"K={als['k_requested']} (effective {als['k_effective']})",
+        f"- Generation scope: `{generation_scope}`",
         f"- Train interactions/users/items: {counts['train_interactions']} / "
         f"{counts['train_users']} / {counts['candidate_items']}",
         f"- Evaluation users/eligible pairs: {counts['evaluation_users']} / "
         f"{counts['eligible_pairs']}",
-        f"- Generated users: {als['generated_users']}; missing predictions: "
+        f"- ALS generated users / missing predictions: {als['generated_users']} / "
         f"{als['missing_prediction_users']}",
+        f"- Popularity generated users / missing predictions: "
+        f"{popularity['generated_users']} / {popularity['missing_prediction_users']}",
         "",
         "## Metrics",
         "",
@@ -214,9 +240,16 @@ def _write_report(path: Path, review: dict) -> None:
         "",
         "## Limitations",
         "",
-        "- The cohort has only 11 evaluation users and 15 eligible purchase pairs.",
-        "- Generation used the current all-train workflow; eval-only generation "
-        "was not implemented.",
+        f"- The cohort contains {counts['evaluation_users']} evaluation users and "
+        f"{counts['eligible_pairs']} eligible purchase pairs; interpret quality "
+        "metrics in light of this population.",
+        (
+            "- Generation used evaluation users only; the full serving pipeline "
+            "must not consume this eval-only output."
+            if generation_scope == "evaluation_users"
+            else "- Generation used all training users; eval-only generation is "
+            "available for direct model comparison."
+        ),
         "- This is a development chronological holdout, not a final-test or "
         "production result.",
         "- Runtime is one local Spark observation and does not establish scalability.",
@@ -246,6 +279,7 @@ def run_review(
     workspace_root = _receiver_root(comparison_manifest_path)
     comparison = read_json(comparison_manifest_path)
     validate_comparison_manifest(comparison)
+    generation_scope = comparison.get("generation_scope", "all_train_users")
     source_run_id = source_run_id or run_id
     source_attempt_id = source_attempt_id or attempt_id
     if (
@@ -350,12 +384,6 @@ def run_review(
         )
         for model in ("als", "popularity")
     }
-    if (
-        prediction_diagnostics["als"]["user_ids"]
-        != prediction_diagnostics["popularity"]["user_ids"]
-    ):
-        raise ValueError("ALS and popularity generated-user populations differ")
-
     per_user_sets = {
         name: {int(row["user_idx"]) for row in rows} for name, rows in per_user.items()
     }
@@ -365,6 +393,20 @@ def run_review(
         raise ValueError(
             "popularity per-user metrics do not match frozen evaluation users"
         )
+    for model in ("als", "popularity"):
+        generated_user_ids = set(prediction_diagnostics[model]["user_ids"])
+        if generation_scope == "evaluation_users":
+            if not generated_user_ids.issubset(evaluation_users):
+                raise ValueError(
+                    f"{model} eval-only predictions include non-evaluation users"
+                )
+            expected_missing = len(evaluation_users - generated_user_ids)
+            if metrics[model]["generated_users"] != len(generated_user_ids):
+                raise ValueError(
+                    f"{model}: generated-user count differs from read-back"
+                )
+            if metrics[model]["missing_prediction_users"] != expected_missing:
+                raise ValueError(f"{model}: missing-user count differs from read-back")
 
     coverage = {
         model: coverage_for_users(predictions[f"{model}_predictions"], evaluation_users)
@@ -441,6 +483,7 @@ def run_review(
         "run_id": run_id,
         "attempt_id": attempt_id,
         "protocol_version": comparison["protocol_version"],
+        "generation_scope": generation_scope,
         "comparison_manifest": file_reference(comparison_manifest_path),
         "comparison_run_id": source_run_id,
         "comparison_attempt_id": source_attempt_id,
@@ -457,10 +500,16 @@ def run_review(
         "raw_id_examples": examples,
         "final_test_data_read": False,
         "limitations": [
-            "11 evaluation users and 15 eligible purchase pairs make conclusions "
-            "unstable.",
-            "Current run uses all-train generation; eval-only generation was not "
-            "implemented.",
+            f"The cohort contains {counts['evaluation_users']} evaluation users and "
+            f"{counts['eligible_pairs']} eligible purchase pairs; quality claims "
+            "remain population-limited.",
+            (
+                "Eval-only generation is for direct comparison only; serving and "
+                "full-pipeline activation remain blocked."
+                if generation_scope == "evaluation_users"
+                else "The comparison used all-train generation; eval-only mode is "
+                "available for a direct comparison rerun."
+            ),
             "Development chronological holdout only; no final-test or production "
             "claim.",
             "One local Spark runtime observation; no scalability claim.",

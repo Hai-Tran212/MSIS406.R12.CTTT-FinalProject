@@ -127,7 +127,8 @@ def profile(events, protocol):
     )
     activity_stats["quantiles"] = dict(
         zip(
-            ("p50", "p90", "p99"), activity.approxQuantile("count", [0.5, 0.9, 0.99], 0)
+            ("p50", "p90", "p99"),
+            activity.approxQuantile("count", [0.5, 0.9, 0.99], 0),
         )
     )
     top_n = max(1, math.ceil(totals["users"] * 0.01))

@@ -21,6 +21,7 @@ Các mặc định trích từ plan không thay thế quyết định chốt phi
 | DATA-005 | 2026-11-17 | V1 có 4 evaluation users dù đạt caps (2.190 interactions, 486.956 pairs). Trước fit/quality metrics, khai báo v2 `modulo=20000`, buckets `[0,5000,10000]`: giữ toàn bộ v1, thêm một hash bucket cố định, tỷ lệ 1,5x. Kiểm lại caps M2, không nâng limits hoặc chọn từng user bằng labels; giữ v1 nguyên trạng. Development-holdout diagnostics đã ảnh hưởng quyết định sizing, cần disclosure | M1 theo mục tiêu coverage và baseline DATA-003 | M2 readiness/workload; M3 coverage | `configs/cohort_h02_v2.yaml`, `artifacts/cohort-h02-20261117/readiness.json` | V2 được khai báo trước readiness của v2; chưa tự coi là quality cohort hoặc independent final test |
 | DATA-006 | 2026-11-17 | V2 có 11 evaluation users nhưng all-train scoring 427 x 2448 = 1.045.296 vượt cap 1M. Trước fit/metrics, v3 giữ hash residues 0–95 modulo 101 trên CSV cohort v2 đã giữ history đầy đủ: giảm nhẹ workload bằng selector độc lập nhãn, giữ mọi event của retained users. Dùng lại sampler/Silver, không sửa ML/caps; ghi parent-v2 lineage và kiểm toàn history theo retained users | M1, resource-only cohort adjustment trước freeze | M2 readiness; M3 coverage/lineage review | `configs/cohort_h02_v3.yaml`, `artifacts/cohort-h02-v2-20261117/readiness.json` | Policy v3 khai báo trước v3 readiness; dữ liệu v1/v2 không đổi; không gọi derived-cohort replay là một lần source extraction độc lập |
 | DATA-007 | 2026-11-17 | Chọn H02 v3: 8.419 raw/567 users -> 8.412 Silver + 7 duplicates + 0 quarantine; 11 evaluation users, 3.017 interactions, 410 x 2380 = 975.800 pairs đạt caps M2. Full retained history và clean-source/data receiver replay đã kiểm; source/ML/caps cũ giữ nguyên; ZIP bàn giao có source, primary data, parent lineage và direct CLIs | M1 producer verification, AI-assisted | M2 acknowledgement và M3 coverage/quality review pending | [H02 handoff](person1/ingestion/h02_cohort_handoff.md), `docs/person1/evidence/h02-cohort-validation.json` | M1-02/M1-03 hoàn thành phần kỹ thuật; H03/F05 và human acceptance riêng; 11 users không là ngưỡng thống kê đã chứng minh |
+| BQ-001 | 2026-11-11 | Chọn GCS Parquet → BigQuery Load API thay vì Spark BigQuery connector vì repo chưa pin connector Dataproc-compatible | M3 | M1 pending | `configs/analytics.yaml`, `configs/project.yaml`, M3 roadmap | Selected; cloud validation/review pending |
 
 ENV-001 chọn runtime theo dòng Python/Java/Spark của target Dataproc 2.2 để giảm lệch local/cloud; không cài runtime lên host. Thay baseline bằng PR cập nhật lock/Dockerfile, build và chạy lại checks; trước milestone có thể quay về phiên bản file/image đã kiểm tra. BigQuery load route và quyền cloud chưa được quyết định ở entry này.
 
@@ -84,6 +85,23 @@ config/receipts cũ. [H04](person1/preparation/reproduction/h04_draft.md) ghi
 metric tolerance do M2 cung cấp và direct CLI path normalization tương thích
 Windows. Nếu phát hiện lỗi correctness, ghi changes_requested và dùng attempt/
 version mới; không overwrite artifacts. Phương pháp bổ sung cần evidence riêng.
+
+## Additive history baseline — 19/11/2026 (SCOPE-002)
+
+Người dùng giao M1 hoàn thành ưu tiên 2 sau baseline H03: Weighted User History +
+Popularity, stage/config riêng. Đây là mở rộng được người dùng chỉ định so
+với combined plan baseline-only, không sửa lại baseline đã freeze. M1 triển khai,
+M2 review ML/chạy experiment, M3 review/tái lập. Không thêm ItemKNN, tuning,
+cohort mới, serving hoặc final-test stage.
+
+Chốt trước v5 smoke: rank train preferences giảm/raw product ID tăng; history
+trước, global weighted-popularity fallback bỏ trùng; ordinal rank scores giữ
+priority. Dùng nguyên preparation, frozen evaluation users/labels/catalog/K
+và evaluator; giữ guards 100k interactions/1M conservative candidate pairs.
+Không sửa code/config ALS/popularity/protocol hoặc receipts cũ. [Method and
+handoff](ml/history_popularity.md) ghi công thức, workload scope, source bytes,
+tests, direct CLI và read-back. M1 smoke không tự đóng M2 comparison/M3 F05;
+nếu rollback thì bỏ dùng stage/config mới, giữ các output attempts làm lịch sử.
 
 Khi thêm một dòng, ghi cả lý do chọn, config/contract/version bị ảnh hưởng, cách kiểm tra và rollback nếu áp dụng. Chỉ đổi trạng thái sang accepted khi có review/evidence thực tế.
 
