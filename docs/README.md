@@ -4,6 +4,7 @@ Chọn nhóm tài liệu theo việc đang làm:
 
 | Nhóm | Tài liệu |
 |---|---|
+| M2 baseline report section | [Methods, Results and Limitations in English, with verified examples and M3 integration notes — 19/11/2026](ml/baseline_methods_results_limitations_20261119.md) |
 | M2 H03 v5 baseline | [ALS/popularity results, verified outputs, H03/H04 delivery and M1/M3 next gates — 19/11/2026](ml/h03_v5_baseline_20261119.md) |
 | M2 → M1/M3 H02 review | [Kết quả kiểm chứng, đề xuất cohort trước comparison và hai tin nhắn bàn giao — 17/11/2026](ml/h02_review_handoff_20261117.md) |
 | M2 H02 EDA / preparation | [Real development cohort EDA, figures, verified preparation outputs and measured runtimes — 17/11/2026](ml/h02_eda_preparation_20261117.md) |
