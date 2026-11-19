@@ -1,14 +1,15 @@
 # Inventory — H02 v5 đã giao M2
 
-Ngày ghi nhận: 18/11/2026. Phần data/runtime của M1-05/T07 đã có snapshot
-dùng được. Đây chưa phải freeze toàn experiment: source/output của comparison
-v5 và expected metrics còn chờ H03 từ M2.
+Snapshot data/runtime ngày 18/11/2026; trạng thái cập nhật 19/11/2026.
+H03 v5 đã nhận và M1 đã read-back model/predictions/metrics. M3 đã giao receipts
+independent H04 comparison PASS. M1 chấp nhận data/cohort v5 cho development
+comparison; phần xác nhận ML của M2 còn riêng. Identities lịch sử dưới đây giữ nguyên.
 
 ## 1. Source và config
 
 | Thành phần | Identity |
 |---|---|
-| Execution source base | `6c77ea1b70cf3d20fc4fd5e99369a4330820bc57` |
+| Data-production execution source base | `6c77ea1b70cf3d20fc4fd5e99369a4330820bc57` |
 | Delivered source archive | `project-source.zip`, 725.306 bytes |
 | Source archive SHA-256 | `18ec96284927aac102e3a84e7d84dbfb358bde46e521d333904b314a64aecafe` |
 | Generation config | `configs/als_eval_only.yaml`, `generation_scope=evaluation_users` |
@@ -65,7 +66,26 @@ Metadata/inner archives vẫn ở
 `artifacts/handoffs/m1-h02-expanded-20261118/attempt-01/` trên máy M1.
 Git push không chuyển dataset hoặc ZIP này.
 
-Người dùng xác nhận đã gửi ZIP cho M2. Chưa có H03 v5 trả về trong lần cập nhật
-này; không suy việc đã gửi thành consumer acknowledgement hoặc model completion.
-Giữ [inventory v3](current_v3.md) làm lịch sử. H04 hiện tại nằm ở
-[reproduction draft](../reproduction/h04_draft.md).
+Người dùng xác nhận đã gửi ZIP cho M2. Giữ [inventory v3](current_v3.md)
+làm lịch sử; không relabel source/receipts của gói H02 bằng SHA H03.
+
+## 5. H03/H04 bổ sung ngày 19/11/2026
+
+Execution source H03 và M3 H04: `9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e`.
+H03 data overlay `m2-h03-v5-20261119.zip`: 16.661.171 bytes, SHA-256
+`f69c6fa3cb5c3feadc10bc884ac1e70d8cfb7d2e66ccf5f528aff1a635e48745`.
+Silver input vẫn đúng manifest M1 đã giao. Có đủ năm preparation tables,
+saved ALS model, metrics, bốn prediction/per-user tables, commands và logs.
+
+M1 xác minh 239 source files/483 payload files và đọc lại model, full train
+factors, predictions/per-user/scalar metrics PASS trong
+`artifacts/m1-reviews/m2-h03-v5-20261119/attempt-01/`.
+M3 receipts của run `m3-h03-v5-rerun-20261119-02`, attempt `01` đã nhận tại
+`artifacts/handoffs/m3-h04-v5-20261119/attempt-01/`; manifest hashes,
+counts và metrics khớp H03, comparator PASS/differences rỗng.
+Gói M3 không chứa model/Parquet của rerun để M1 kiểm lại payload đó.
+
+[H04](../reproduction/h04_draft.md) ghi exact commands, metrics/tolerance và
+timing. [M1 acknowledgement](../reproduction/h04_m1_acknowledgement_20261119.md)
+và [review evidence](../../evidence/h04-v5-review-20261119.json) ghi rõ phần đã
+xác nhận và phần ML còn chờ M2; không thay immutable receipts cũ.
