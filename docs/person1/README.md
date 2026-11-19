@@ -24,7 +24,7 @@ M1 cho Phase 4 được ghi riêng, không thay consumer acceptance M2/M3.
 | New plan — M1-01/H01 | Source/config inventory, protocol/guards và direct CLI fixture replay | [H01 local verification](ingestion/h01_local_acceptance.md) |
 | New plan — M1-02/M1-03/H02 | Versioned cohort/Silver, readiness, coverage và portable data handoff | [H02 cohort/Silver handoff](ingestion/h02_cohort_handoff.md) |
 | New plan — H02 expanded cohort | Policy/budget v4 và kết quả thực với preflight eval-only | [Declaration](ingestion/h02_v4_cohort_handoff.md), [Results](ingestion/h02_v4_results.md) |
-| New plan — M1-05/06/08 | Inventory v5, khung H04 và report; v3 giữ làm lịch sử | [Preparation theo category](preparation/README.md) |
+| New plan — M1-05/06/07/08 | Inventory v5, H04/ack và phần report data/environment sẵn để M3 ghép; v3 giữ làm lịch sử | [Preparation theo category](preparation/README.md) |
 | Lịch sử — M1-04 v3 | Chuỗi lệnh đã chuẩn bị trước mở rộng/eval-only | [V3 local path](ingestion/m104_local_path.md) |
 | Evidence | Kiểm tra output JSON hiện tại hoặc lịch sử | [Danh mục bên dưới](#evidence) |
 

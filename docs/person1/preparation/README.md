@@ -10,8 +10,8 @@ khi M3 đóng acceptance chung. Folder phục vụ M1-05/M1-06/M1-07/M1-08.
 | Inventory — hiện tại | M1-05, T07 | Source/config/data/runtime và ZIP đã giao của v5 | [Snapshot v5](inventory/current_v5.md) |
 | Reproduction | M1-06/07, T07/T10 | Exact source/data, direct CLIs, counts/metrics/tolerance và M3 rerun references | [H04](reproduction/h04_draft.md) |
 | Acknowledgement | M1-02/03/07, T07/T10 | M1 xác nhận input/cohort development v5 và review receipts H04 | [M1 acceptance](reproduction/h04_m1_acknowledgement_20261119.md) |
-| Report — mô tả chung | M1-08, F06 | Bản tiếng Anh về data/environment | [Data/environment](report/data_environment_en.md) |
-| Report — số liệu hiện tại | M1-08, F06 | Counts, coverage, resource tradeoff và limitations của v5 | [V5 appendix](report/cohort_v5_en.md) |
+| Report — nội dung M1 sẵn ghép | M1-08, F06/H05 | Bản tiếng Anh hoàn chỉnh về data/environment, architecture và 5V | [Data/environment](report/data_environment_en.md) |
+| Report — phụ lục và hướng dẫn M3 | M1-08, F06/H05 | Counts, eligibility, runtime, provenance và các điểm cần chỉnh trong draft M3 | [V5 appendix](report/cohort_v5_en.md) |
 | Lịch sử v3 | Tham chiếu | Giữ snapshot/phụ lục cũ, không dùng counts v3 cho v5 | [Inventory v3](inventory/current_v3.md), [V3 appendix](report/cohort_v3_en.md) |
 
 Đọc theo thứ tự inventory → reproduction → report. M1 đã read-back H03
@@ -24,7 +24,9 @@ rỗng. Không sửa acceptance flags trong receipts đã hoàn thành.
 - M2 xác nhận metrics/tolerance/ranking của rerun theo handoff M3.
 - Người dùng xác nhận đã gửi message M1 cho M3 ngày 19/11/2026; M3 ghi nhận
   acknowledgement này và cập nhật acceptance chung khi đủ xác nhận.
-- Ghép report với đúng H03/H04; giữ disclosure cohort nhỏ/holdout-informed sizing.
+- Nội dung report data/environment của M1 đã sẵn để ghép, đối chiếu draft M3
+  và evidence v5 ngày 19/11/2026. M3 tiếp tục ghép/duyệt report chung; phần kết
+  quả phương pháp bổ sung vẫn cần M2 và rerun tương ứng.
 - Phương pháp bổ sung về sau cần outputs và rerun riêng; không tự áp dụng
   evidence baseline cho implementation mới.
 
