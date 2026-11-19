@@ -95,6 +95,10 @@ do not use that inventory to validate this extended source tree.
 
 ```powershell
 $codeSha = '629a84e98c40a5ddf7852e5ae791ff007f7c3f62' # Delivered working snapshot base; see source ZIP/inventory.
+if (Test-Path -LiteralPath '.git') {
+    $codeSha = (git rev-parse HEAD).Trim()
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot resolve the execution commit' }
+}
 $prep = 'artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01'
 $runId = 'm2-history-popularity-v5-20261119'
 $output = "artifacts/$runId"
