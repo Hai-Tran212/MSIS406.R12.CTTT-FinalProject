@@ -63,10 +63,33 @@ Owner implementation: M2; M1 kiểm preflight/input, M3 review semantics/outputs
 thích ngược, không thay quyết định cohort lịch sử DATA-003–DATA-007 hoặc tự đóng
 nghiệm thu cohort mới/F03/F05. Mục tiêu khoảng 100 users vẫn cần nhóm thống nhất.
 
+## M1 H02 v5 data acceptance / H04 — 19/11/2026 (DATA-010)
+
+Theo yêu cầu người dùng hoàn thành ưu tiên 1 sau H03 M2 và handoff M3, M1
+chấp nhận v5 là cohort chính thức cho development comparison trong phạm vi
+data: 60.983 raw = 60.925 Silver + 58 duplicates + 0 quarantine; Silver
+manifest SHA-256 `db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1`.
+Giữ policy v4/v5, windows/weights/caps và source lịch sử; không chọn lại cohort
+theo model metrics. 78 evaluation users/100 labels không là chứng minh
+representativeness hoặc statistical adequacy; giữ holdout-informed sizing disclosure.
+
+H03 execution và M3 H04 dùng source `9ed413c`, còn producer data giữ `6c77ea1`
+cùng exact policy snapshots. M1 đã read-back H03 payload/model/metrics; M3
+giao compact receipts independent refit `m3-h03-v5-rerun-20261119-02`/`01`,
+comparison PASS, differences rỗng. M1 kiểm identity/count/metric consistency
+của receipts, không nhận hoặc fit lại model/Parquet của chính lượt M3.
+[M1 acknowledgement](person1/preparation/reproduction/h04_m1_acknowledgement_20261119.md)
+và [review evidence](person1/evidence/h04-v5-review-20261119.json) là xác nhận
+data của M1, không thay M2 ML acknowledgement hoặc đổi acceptance flags trong
+config/receipts cũ. [H04](person1/preparation/reproduction/h04_draft.md) ghi
+metric tolerance do M2 cung cấp và direct CLI path normalization tương thích
+Windows. Nếu phát hiện lỗi correctness, ghi changes_requested và dùng attempt/
+version mới; không overwrite artifacts. Phương pháp bổ sung cần evidence riêng.
+
 ## Additive history baseline — 19/11/2026 (SCOPE-002)
 
-Người dùng giao M1 hoàn thành ưu tiên 2 sau baseline H03: Weighted User History
-+ Popularity, stage/config riêng. Đây là mở rộng được người dùng chỉ định so
+Người dùng giao M1 hoàn thành ưu tiên 2 sau baseline H03: Weighted User History +
+Popularity, stage/config riêng. Đây là mở rộng được người dùng chỉ định so
 với combined plan baseline-only, không sửa lại baseline đã freeze. M1 triển khai,
 M2 review ML/chạy experiment, M3 review/tái lập. Không thêm ItemKNN, tuning,
 cohort mới, serving hoặc final-test stage.

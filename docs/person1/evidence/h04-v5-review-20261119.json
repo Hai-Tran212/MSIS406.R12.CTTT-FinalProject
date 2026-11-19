@@ -1,0 +1,194 @@
+{
+  "date_local": "2026-11-19",
+  "timezone": "Asia/Saigon",
+  "owner": "M1",
+  "kind": "H04_data_cohort_acknowledgement_and_received_M3_receipt_review",
+  "m1_data_cohort_acceptance": "accepted",
+  "official_development_cohort": "H02_v5_for_data_scope",
+  "M2_ML_acknowledgement": "pending_not_recorded_by_M1",
+  "combined_baseline_acceptance": "pending_M2_acknowledgement",
+  "M1_acknowledgement_delivery": {
+    "message_filename": "M1_TO_M3_H04_20261119.md",
+    "recipient": "M3",
+    "status": "sent_by_user_confirmed",
+    "user_confirmation_date_local": "2026-11-19",
+    "recipient_reply_to_this_message": "not_recorded",
+    "assistant_sent_external_message": false
+  },
+  "reviewed_run": "m3-h03-v5-rerun-20261119-02",
+  "reviewed_attempt": "01",
+  "execution_source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+  "data_producer_source_sha": "6c77ea1b70cf3d20fc4fd5e99369a4330820bc57",
+  "H03_zip": {
+    "name": "m2-h03-v5-20261119.zip",
+    "bytes": 16661171,
+    "sha256": "f69c6fa3cb5c3feadc10bc884ac1e70d8cfb7d2e66ccf5f528aff1a635e48745"
+  },
+  "silver_manifest": {
+    "uri": "artifacts/m1-reviews/m2-h03-v5-20261119/attempt-01/artifacts/cohort-h02-v5-20261118/runs/run_id=cohort-h02-v5-20261118/stage=bronze_to_silver/attempt_id=01/manifest.json",
+    "sha256": "db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1",
+    "bytes": 62888
+  },
+  "received_M3_receipts": [
+    {
+      "uri": "artifacts/handoffs/m3-h04-v5-20261119/attempt-01/h04/als_development_manifest.json",
+      "sha256": "85005321805ed3d29086f2f1899d063137125d4104c557c567ae7c9560b71491",
+      "bytes": 10437
+    },
+    {
+      "uri": "artifacts/handoffs/m3-h04-v5-20261119/attempt-01/h04/commands.json",
+      "sha256": "be2c6d2512295d8f3cdd96f996833592d4dfd1b1ab65dfaccc292e2e132786ca",
+      "bytes": 6399
+    },
+    {
+      "uri": "artifacts/handoffs/m3-h04-v5-20261119/attempt-01/h04/delivery-verification.json",
+      "sha256": "697992c147a72f1d3c65b89be654547eba8426a6b484bcabf3f4e03a7e21ed66",
+      "bytes": 135
+    },
+    {
+      "uri": "artifacts/handoffs/m3-h04-v5-20261119/attempt-01/h04/ml_preparation_manifest.json",
+      "sha256": "73aadbe80dfc963b194d8a3a431e049ccc1d09ee93ce89e4dc5b43655ea23a9f",
+      "bytes": 70856
+    },
+    {
+      "uri": "artifacts/handoffs/m3-h04-v5-20261119/attempt-01/h04/owner-readback.json",
+      "sha256": "7a57f37d2c0dd1b36f3f34eff46454c89b2108a7deffda38f82e15cb5a73cea9",
+      "bytes": 3117
+    },
+    {
+      "uri": "artifacts/handoffs/m3-h04-v5-20261119/attempt-01/h04/rerun-comparison.json",
+      "sha256": "f9f94465b7ce36d9be4a4702ce46fc185eefa151bcd0428b540f65e834039083",
+      "bytes": 983
+    }
+  ],
+  "received_M3_message": {
+    "uri": "artifacts/handoffs/m3-h04-v5-20261119/attempt-01/HANDOFF.md",
+    "sha256": "20ec4f38aa7106e84ad43135d2b54d03af82e191ed77fa0c375f4daae33203a3",
+    "bytes": 3392
+  },
+  "received_M3_acknowledgement": {
+    "uri": "artifacts/handoffs/m3-h04-v5-20261119/attempt-01/m3_h04_acknowledgement.md",
+    "sha256": "6e45a179de31ee31c00e7c7fa4326da0b3b24c8b676c1fef7100324c247327c2",
+    "bytes": 2707
+  },
+  "earlier_M1_H03_transfer": {
+    "uri": "artifacts/m1-reviews/m2-h03-v5-20261119/attempt-01/artifacts/m1-h03-transfer.json",
+    "sha256": "697992c147a72f1d3c65b89be654547eba8426a6b484bcabf3f4e03a7e21ed66",
+    "bytes": 135
+  },
+  "earlier_M1_H03_readback": {
+    "uri": "artifacts/m1-reviews/m2-h03-v5-20261119/attempt-01/artifacts/m1-h03-readback.json",
+    "sha256": "0b24066717ad7895ab9953f0e0e660caf0ee0fa8c580e41237be5048c85b6341",
+    "bytes": 3080
+  },
+  "checks": {
+    "all_six_M3_command_exit_codes_zero": true,
+    "manifest_references_and_comparator_source_hashes_match": true,
+    "Silver_identity_matches_original_M1_delivery": true,
+    "H04_preparation_counts_match_H03": true,
+    "H04_comparison_counts_match_H03": true,
+    "H04_readback_metrics_match_H03": true,
+    "H04_receipts_source_run_attempt_match": true,
+    "M3_comparator_status": "passed",
+    "M3_comparator_differences": [],
+    "M3_preparation_semantic_equality_checked": true,
+    "M3_ranked_item_lists_checked": true,
+    "metric_absolute_tolerance": 1e-06
+  },
+  "counts": {
+    "distinct_purchase_pairs": 212,
+    "raw_label_users": 159,
+    "raw_label_items": 174,
+    "cold_users": 65,
+    "cold_items": 40,
+    "cold_user_pairs": 83,
+    "cold_item_pairs": 41,
+    "both_cold_pairs": 12,
+    "eligible_pairs": 100,
+    "input_silver_events": 60925,
+    "train_events": 38140,
+    "development_holdout_events": 22785,
+    "weighted_train_events": 38140,
+    "train_users": 2697,
+    "train_items": 11188,
+    "train_interactions": 21331,
+    "purchase_events": 267,
+    "evaluation_users": 78,
+    "excluded_label_users": 81,
+    "requested_users": 78,
+    "cold_generation_users": 0,
+    "scored_pairs": 872664,
+    "candidate_items": 11188,
+    "raw_events": 60983,
+    "duplicates_removed": 58,
+    "quarantine_events": 0
+  },
+  "metrics": {
+    "als": {
+      "missing_prediction_users": 0,
+      "map_at_k": 0.11244403744403744,
+      "recall_at_k": 0.24465811965811968,
+      "k_requested": 10,
+      "k_effective": 10,
+      "candidate_items": 11188,
+      "generated_users": 78,
+      "evaluation_users": 78,
+      "catalog_coverage_at_k": 0.01519485162674294
+    },
+    "popularity": {
+      "missing_prediction_users": 0,
+      "map_at_k": 0.10063085063085064,
+      "recall_at_k": 0.24786324786324784,
+      "k_requested": 10,
+      "k_effective": 10,
+      "candidate_items": 11188,
+      "generated_users": 78,
+      "evaluation_users": 78,
+      "catalog_coverage_at_k": 0.000893814801573114
+    }
+  },
+  "H03_timing_seconds": {
+    "preparation_receipt": 35.554075842,
+    "comparison_receipt": 90.222033256,
+    "preparation_command_wall": 50.128,
+    "comparison_command_wall": 104.984
+  },
+  "M3_command_wall_seconds": {
+    "verify-delivery": 4.3500113,
+    "silver": 2.4450901,
+    "preparation": 48.4880828,
+    "comparison": 90.94538349999999,
+    "owner-readback": 63.7447312,
+    "compare-with-H03": 38.2891052
+  },
+  "M1_review_scope": {
+    "earlier_H03_payload_readback": "performed_and_passed_model_all_train_factors_predictions_per_user_and_scalar_metrics",
+    "M3_rerun_review": "received_compact_receipts_and_cross_reference_identity_checks",
+    "M3_model_parquet_payloads_in_this_packet": false,
+    "M3_local_wrapper_and_logs_in_this_packet": false,
+    "new_model_refit_by_M1_in_this_review": false,
+    "immutable_receipts_modified": false,
+    "external_message_sent": false
+  },
+  "documentation_issue": {
+    "file": "m3_h04_acknowledgement.md",
+    "issue": "H03 ZIP SHA-256 in acknowledgement Markdown has 63 characters; missing c after bc884a.",
+    "correct_sha256": "f69c6fa3cb5c3feadc10bc884ac1e70d8cfb7d2e66ccf5f528aff1a635e48745",
+    "sidecar_matches_verified_H03_ZIP": true,
+    "action": "Ask M3 to correct Markdown only; preserve immutable receipts and do not rerun for this typo."
+  },
+  "limitations": [
+    "78 warm evaluation users and 100 eligible purchase pairs; not statistical adequacy or representativeness evidence.",
+    "Development-holdout aggregates informed cohort sizing and were inspected during EDA.",
+    "M3 rerun begins from accepted Silver, not an independent extraction of monthly raw CSVs.",
+    "Peak RAM was not measured; comparison receipt duration includes both models, validation and I/O.",
+    "Baseline rerun does not cover any additional method; new outputs need updated H03/H04 and rerun."
+  ],
+  "documentation_verification": {
+    "repository_scope": "passed: powershell -NoProfile -ExecutionPolicy RemoteSigned -File scripts/verify.ps1 -Scope repo",
+    "PowerShell_blocks": "both_parse_without_errors",
+    "direct_CLI_arguments": "six_expanded_argv_match_received_M3_commands_after_new_namespace_substitution",
+    "CLI_check_mode": "Docker_function_stubbed_for_argument_capture; no commands trained a model",
+    "full_runtime_suite_repeated": false
+  }
+}
