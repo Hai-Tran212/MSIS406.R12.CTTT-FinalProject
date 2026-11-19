@@ -320,3 +320,24 @@ verification passed for 239 source files and 483 payload files.
 F05 is therefore no longer blocked on missing code or missing input. The only
 remaining pending item is external acceptance/acknowledgement by the other
 owners; no further M3 computation is required for the H04 technical gate.
+
+## 10. Snapshot update — M1 acknowledgement received
+
+M1 has now accepted the H02 v5 data/cohort scope for the H04 run. The accepted
+Silver manifest SHA is
+`db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1`, with
+60,925 Silver events, 58 duplicates and zero quarantine events. The acceptance
+is recorded in `artifacts/handoffs/M1_TO_M3_H04_20261119.md`.
+
+### Updated gate status
+
+| Gate | Status | Next action |
+|---|---|---|
+| M1 data/cohort acceptance | Accepted | No rerun required; retain manifest identity |
+| M3 H04 technical evidence | Passed | No computation pending |
+| M2 ML/tolerance/ranking acceptance | Pending | M2 must review H04 receipts and acknowledge or request changes |
+| History baseline | Pending external input | M1 code/input and M2 run are not present in the new handoff; do not fabricate a result |
+| Official comparison / final F05 closure | Pending | Set acceptance flags only after M2/team acknowledgement |
+
+The checksum typo identified by M1 was corrected in the tracked acknowledgement
+and in the M3-to-M1/M2 handoff copy. No H04 receipts were modified.

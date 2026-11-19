@@ -21,7 +21,8 @@
 | H03 v5 handoff integrity and producer receipt | M2/M3 | PASS; source/payload hashes and declared metrics verified | `artifacts/handoffs/handoff-2026118/h03_v5_baseline_20261119.md`, `artifacts/handoffs/handoff-2026118/m2-h03-v5-20261119.zip` |
 | M3 H04 independent refit | M3 | PASS; source SHA `9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e`, run `m3-h03-v5-rerun-20261119-02`, attempt `01`, six commands and owner read-back completed | `artifacts/m3-h03-v5-rerun-20261119-02/commands.json`, `artifacts/m3-h03-v5-rerun-20261119-02/owner-readback.json` |
 | H04 rerun comparison | M3 | PASS; source SHA `9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e`, run `m3-h03-v5-rerun-20261119-02`, attempt `01`, tolerance `1e-6`, preparation semantics and ranked lists equal, no differences | `artifacts/m3-h03-v5-rerun-20261119-02/rerun-comparison.json` |
-| F05 M3 evidence/acknowledgement | M3 | Technical evidence complete; M1/M2/team acceptance still pending | `docs/ml/evidence/h04_m3_acknowledgement_20261119.md` |
+| F05 M3 evidence/acknowledgement | M3 | Technical evidence complete; M1 accepted data/cohort scope; M2 ML/tolerance/ranking acceptance pending | `docs/ml/evidence/h04_m3_acknowledgement_20261119.md`, `artifacts/handoffs/M1_TO_M3_H04_20261119.md` |
+| M1 H02 v5/H04 data acceptance | M1 | accepted for data/cohort scope; H02 v5 Silver is the intended official development comparison input | `artifacts/handoffs/M1_TO_M3_H04_20261119.md`, Silver manifest SHA `db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1` |
 
 Every real-data row must add the reviewed commit SHA, run ID, attempt ID,
 manifest URI, command and validator output. Fixture success is not real-data

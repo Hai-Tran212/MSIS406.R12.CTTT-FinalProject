@@ -10,7 +10,7 @@ M3 received and verified the H03 v5 handoff in
 `artifacts/handoffs/handoff-2026118/`. The ZIP SHA-256 matched the supplied
 sidecar:
 
-`f69c6fa3cb5c3feadc10bc884a1e70d8cfb7d2e66ccf5f528aff1a635e48745`
+`f69c6fa3cb5c3feadc10bc884ac1e70d8cfb7d2e66ccf5f528aff1a635e48745`
 
 The immutable handoff verification passed for 239 source files and 483 payload
 files. The independent run used a fresh Git archive at source SHA
@@ -54,6 +54,12 @@ The verified H03 metrics are:
 | Weighted popularity | 0.1006308506 | 0.2478632479 | 0.0008938148 | 0 |
 
 ## Acceptance boundary
+
+M1 accepted the H02 v5 data/cohort scope and identified the H02 v5 Silver
+manifest as the intended official development comparison input. The M1
+acknowledgement is recorded in
+`artifacts/handoffs/M1_TO_M3_H04_20261119.md`; M2 ML/tolerance/ranking
+acknowledgement remains pending.
 
 M3 acknowledges the H03 package and records H04 as technically passed. The
 machine-readable receipts still correctly retain
