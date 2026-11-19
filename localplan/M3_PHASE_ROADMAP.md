@@ -341,3 +341,22 @@ is recorded in `artifacts/handoffs/M1_TO_M3_H04_20261119.md`.
 
 The checksum typo identified by M1 was corrected in the tracked acknowledgement
 and in the M3-to-M1/M2 handoff copy. No H04 receipts were modified.
+
+## 11. Snapshot update — M3-09 preparation
+
+The remaining M3-owned preparation work is now complete:
+
+- Added the English rehearsal script with a 15-minute run of show, five-minute
+  Q&A bank and persisted-receipt demo fallback at
+  `docs/ml/m3_rehearsal_script_20261119.md`.
+- Added the submission checklist at
+  `docs/ml/m3_submission_checklist_20261119.md`.
+- Created the evidence-only package at
+  `artifacts/handoffs/m3-final-package-20261119/` with a hash manifest. It is
+  ready for owner review and team rehearsal and intentionally excludes raw
+  data, model factors, Parquet payloads and credentials.
+
+The only remaining M3-09 items require external coordination: M2 acceptance,
+two live team rehearsals, confirmation of the official submission channel/time
+and saving the submission confirmation. M3 has no further local implementation
+or evidence computation to perform for these gates.
