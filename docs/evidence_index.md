@@ -2,6 +2,7 @@
 
 | Evidence | Owner | Status | Location |
 |---|---|---|---|
+| M2 v5 additive History + Popularity | M2; M3 replay pending | fresh M2 producer and persisted metric read-back complete; independent M3 replay/ACK pending | [H03/H04 extension](ml/history_popularity_v5_20261120.md), [exact evidence](ml/evidence/history_popularity_v5_20261120.json), execution `959b812` |
 | Analytics fixture and boundary tests | M3 | complete | `tests/fixtures/test_silver_analytics_contract.py` |
 | Silver readiness validator | M3 | complete | `src/analytics/silver_readiness.py` |
 | Analytics contract/config validation | M3 | complete locally; pending M1 review | `src/analytics/contract.py`, `configs/analytics.yaml` |
