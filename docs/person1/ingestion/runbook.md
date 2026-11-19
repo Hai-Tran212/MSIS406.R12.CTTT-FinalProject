@@ -1,5 +1,9 @@
 # Ingestion — profiling, contract và runner local
 
+New plan: [H04 v5/eval-only](../preparation/reproduction/h04_draft.md) là
+đường dẫn reproduction hiện tại; [M1-04 v3](m104_local_path.md) giữ làm lịch sử.
+Commands dưới đây mô tả các lượt ingestion trước đó, không thay identities v5.
+
 Ngày: 2026-11-02 (Asia/Saigon). Health check mặc định chỉ đọc **10.000
 logical records đầu mỗi file**, không hash toàn bộ source. Bộ kiểm tra
 nằm trong `src/ingestion/profile_input.py`, dùng streaming CSV và runtime

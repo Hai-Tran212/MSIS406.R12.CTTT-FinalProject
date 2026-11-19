@@ -28,8 +28,8 @@ và sự phù hợp giữa cohort, generation scope và tài nguyên.
 
 | Thành phần | M1 dùng để | M3 dùng để |
 |---|---|---|
-| EDA report `h02_eda_preparation_20261117.md`, 5 PNG/SVG, aggregate JSON/CSV trong received packet | Đối chiếu cohort/quality trước mở rộng | Review coverage, activity, category/price, limitations |
-| Aggregate evidence `evidence/h02_eda_preparation_20261117.json` trong received packet | Kiểm input/protocol/counts/runtime | Trace số liệu và định nghĩa populations; chưa điền model-results table |
+| [EDA report](h02_eda_preparation_20261117.md), 5 PNG/SVG, aggregate JSON/CSV | Đối chiếu cohort/quality trước mở rộng | Review coverage, activity, category/price, limitations |
+| [Aggregate evidence](evidence/h02_eda_preparation_20261117.json) | Kiểm input/protocol/counts/runtime | Trace số liệu và định nghĩa populations; chưa điền model-results table |
 | Preparation completed manifest và 5 Parquet tables | Kiểm wiring/input của ML | Kiểm denominator, labels, mappings và số users bị loại |
 | Independent preparation read-back JSON | Đối chiếu checksum/counts/weight totals | Xác nhận evidence của M2; không thay cho independent rerun của M3 |
 | H02 consumer audit: payload, lineage, readiness, coverage | Xác nhận tiếp nhận kỹ thuật | Cơ sở review F01/F02; không tự gọi là M3 acceptance |

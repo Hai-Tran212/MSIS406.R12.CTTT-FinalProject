@@ -73,6 +73,16 @@ Mỗi retained user vẫn giữ đầy đủ history; phải kèm lineage v2, kh
 là một lần quét original raw độc lập. Policy này xử lý v2 vượt scoring cap
 bằng cùng sampler hiện có, giữ nguyên ML/caps và các config/run cũ.
 
+[cohort_h02_v4.yaml](cohort_h02_v4.yaml) khai báo expansion 10x v2, giữ history
+và dùng preflight eval-only M2. Policy/budget và output mới được ghi trong
+[H02 v4](../docs/person1/ingestion/h02_v4_cohort_handoff.md); không đổi các
+config/run v1/v2/v3 hoặc default ML path.
+
+[cohort_h02_v5.yaml](cohort_h02_v5.yaml) giữ 60/101 hash residues từ CSV v4
+sau khi v4 vượt cap scoring; giữ history của mỗi retained user và lineage v4.
+Không quét lại raw hoặc cắt catalog/evaluation users. Counts và tradeoff nằm
+trong [expanded-cohort results](../docs/person1/ingestion/h02_v4_results.md).
+
 [pipeline.yaml](pipeline.yaml) là config runner Phase 3. Mặc định chỉ chạy
 ba commands synthetic local, với validator/contract version rõ ràng. Runner
 không tự chạy cloud khi thiếu resource. Mode Dataproc đọc project/region/bucket
@@ -87,6 +97,11 @@ root; analytics/ML vẫn là hai consumer Silver độc lập. Validator serving
 owner phải pass để cả run đạt. Không cấu hình serving thì behavior cũ giữ nguyên.
 Config có serving trong Dataproc mode bị từ chối; cloud serving chưa triển khai.
 Xem [hướng dẫn tích hợp local](../docs/person1/ingestion/runbook.md#phase-4--phần-m1-cho-sample-local).
+
+[history_popularity.yaml](history_popularity.yaml) là experiment bổ sung do
+người dùng giao M1 ngày 19/11: weighted train history trước, popularity fallback
+không trùng, stage/config riêng và cùng preparation/evaluator v5. Không sửa
+ALS/popularity/protocol cũ. [Semantics, guards và commands cho M2](../docs/ml/history_popularity.md).
 
 - Chỉ commit cấu hình có thể chia sẻ trong team.
 - Giá trị cá nhân hoặc bí mật dùng `.env`/credential riêng và phải được bỏ qua bởi Git.

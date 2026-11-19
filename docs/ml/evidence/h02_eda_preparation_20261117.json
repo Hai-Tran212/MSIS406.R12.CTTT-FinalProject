@@ -1,0 +1,1712 @@
+{
+  "status": "completed_eda_and_preparation_not_model_comparison",
+  "source_base_sha": "eeb9e52fda2f54159ddbbb61318c3c6cb597f908",
+  "workspace": {
+    "path": "artifacts/m2-h02-development-20261117/attempt-01/workspace.json",
+    "sha256": "7a6199e4de764ac50954065bbd2665412c8bbc344ab9c897a27f0a33748fffde",
+    "bytes": 1463
+  },
+  "input_manifest": {
+    "uri": "/workspace/artifacts/cohort-h02-v3-20261117/runs/run_id=cohort-h02-v3-20261117/stage=bronze_to_silver/attempt_id=01/manifest.json",
+    "sha256": "2b031731e13e1c4ed21c9b6855ced9bdede90084674d873c83d3aba9552ac0a6",
+    "bytes": 62756
+  },
+  "protocol": {
+    "uri": "configs/evaluation_protocol.yaml",
+    "sha256": "411b42bd4ad695f7ac47049eafefae63ceb62b95f9fb7930f7833fae896ec5a0",
+    "bytes": 2190
+  },
+  "eda_profile": {
+    "path": "artifacts/m2-h02-development-20261117/attempt-01/receiver/artifacts/m2-h02-development/eda/attempt-01/profile.json",
+    "sha256": "8a7b7e79f072b746a5e4d389fb55de0b57867e63b8c6c6253167c98f8c38426c",
+    "bytes": 91532
+  },
+  "preparation_manifest": {
+    "path": "artifacts/m2-h02-development-20261117/attempt-01/receiver/artifacts/m2-h02-development/run_id=m2-h02-development-20261117/stage=ml_preparation/attempt_id=01/manifest.json",
+    "sha256": "354e8cb7f0101cfa074d3e3c694f72fc665bde5191328bc85084e2f7378ae875",
+    "bytes": 69870
+  },
+  "consumer_readback": {
+    "path": "artifacts/m2-h02-development-20261117/attempt-01/receiver/artifacts/m2-h02-development/preparation-readback.json",
+    "sha256": "c677310d8cb10e0fce7c681ef52c087f0869ff5b5802e2bb1fb743edfdbc403c",
+    "bytes": 1300
+  },
+  "counts": {
+    "distinct_purchase_pairs": 35,
+    "raw_label_users": 25,
+    "raw_label_items": 34,
+    "cold_users": 9,
+    "cold_items": 11,
+    "cold_user_pairs": 11,
+    "cold_item_pairs": 11,
+    "both_cold_pairs": 2,
+    "eligible_pairs": 15,
+    "input_silver_events": 8412,
+    "train_events": 5388,
+    "development_holdout_events": 3024,
+    "weighted_train_events": 5388,
+    "train_users": 410,
+    "train_items": 2380,
+    "train_interactions": 3017,
+    "purchase_events": 47,
+    "evaluation_users": 11,
+    "excluded_label_users": 14
+  },
+  "eda": {
+    "totals": {
+      "users": 567,
+      "products": 3421,
+      "category_ids": 312,
+      "category_codes_including_unknown": 94,
+      "first_date": "2019-10-01",
+      "last_date": "2019-11-14",
+      "zero_price_events": 9,
+      "events": 8412
+    },
+    "daily": [
+      {
+        "event_date": "2019-10-01",
+        "window": "train",
+        "events": 106,
+        "users": 16,
+        "products": 76,
+        "purchases": 4
+      },
+      {
+        "event_date": "2019-10-02",
+        "window": "train",
+        "events": 110,
+        "users": 21,
+        "products": 83,
+        "purchases": 3
+      },
+      {
+        "event_date": "2019-10-03",
+        "window": "train",
+        "events": 114,
+        "users": 26,
+        "products": 76,
+        "purchases": 2
+      },
+      {
+        "event_date": "2019-10-04",
+        "window": "train",
+        "events": 148,
+        "users": 24,
+        "products": 94,
+        "purchases": 5
+      },
+      {
+        "event_date": "2019-10-05",
+        "window": "train",
+        "events": 64,
+        "users": 16,
+        "products": 40,
+        "purchases": 1
+      },
+      {
+        "event_date": "2019-10-06",
+        "window": "train",
+        "events": 93,
+        "users": 21,
+        "products": 73,
+        "purchases": 0
+      },
+      {
+        "event_date": "2019-10-07",
+        "window": "train",
+        "events": 174,
+        "users": 19,
+        "products": 125,
+        "purchases": 3
+      },
+      {
+        "event_date": "2019-10-08",
+        "window": "train",
+        "events": 174,
+        "users": 25,
+        "products": 112,
+        "purchases": 1
+      },
+      {
+        "event_date": "2019-10-09",
+        "window": "train",
+        "events": 294,
+        "users": 31,
+        "products": 141,
+        "purchases": 28
+      },
+      {
+        "event_date": "2019-10-10",
+        "window": "train",
+        "events": 158,
+        "users": 24,
+        "products": 96,
+        "purchases": 5
+      },
+      {
+        "event_date": "2019-10-11",
+        "window": "train",
+        "events": 159,
+        "users": 28,
+        "products": 99,
+        "purchases": 0
+      },
+      {
+        "event_date": "2019-10-12",
+        "window": "train",
+        "events": 261,
+        "users": 33,
+        "products": 177,
+        "purchases": 4
+      },
+      {
+        "event_date": "2019-10-13",
+        "window": "train",
+        "events": 221,
+        "users": 34,
+        "products": 139,
+        "purchases": 3
+      },
+      {
+        "event_date": "2019-10-14",
+        "window": "train",
+        "events": 262,
+        "users": 34,
+        "products": 146,
+        "purchases": 7
+      },
+      {
+        "event_date": "2019-10-15",
+        "window": "train",
+        "events": 216,
+        "users": 27,
+        "products": 91,
+        "purchases": 3
+      },
+      {
+        "event_date": "2019-10-16",
+        "window": "train",
+        "events": 240,
+        "users": 27,
+        "products": 136,
+        "purchases": 5
+      },
+      {
+        "event_date": "2019-10-17",
+        "window": "train",
+        "events": 218,
+        "users": 39,
+        "products": 148,
+        "purchases": 2
+      },
+      {
+        "event_date": "2019-10-18",
+        "window": "train",
+        "events": 307,
+        "users": 31,
+        "products": 143,
+        "purchases": 34
+      },
+      {
+        "event_date": "2019-10-19",
+        "window": "train",
+        "events": 332,
+        "users": 23,
+        "products": 174,
+        "purchases": 7
+      },
+      {
+        "event_date": "2019-10-20",
+        "window": "train",
+        "events": 187,
+        "users": 28,
+        "products": 129,
+        "purchases": 6
+      },
+      {
+        "event_date": "2019-10-21",
+        "window": "train",
+        "events": 136,
+        "users": 24,
+        "products": 83,
+        "purchases": 1
+      },
+      {
+        "event_date": "2019-10-22",
+        "window": "train",
+        "events": 81,
+        "users": 24,
+        "products": 60,
+        "purchases": 2
+      },
+      {
+        "event_date": "2019-10-23",
+        "window": "train",
+        "events": 130,
+        "users": 22,
+        "products": 82,
+        "purchases": 2
+      },
+      {
+        "event_date": "2019-10-24",
+        "window": "train",
+        "events": 134,
+        "users": 23,
+        "products": 74,
+        "purchases": 7
+      },
+      {
+        "event_date": "2019-10-25",
+        "window": "train",
+        "events": 178,
+        "users": 30,
+        "products": 117,
+        "purchases": 2
+      },
+      {
+        "event_date": "2019-10-26",
+        "window": "train",
+        "events": 154,
+        "users": 32,
+        "products": 96,
+        "purchases": 8
+      },
+      {
+        "event_date": "2019-10-27",
+        "window": "train",
+        "events": 154,
+        "users": 22,
+        "products": 104,
+        "purchases": 9
+      },
+      {
+        "event_date": "2019-10-28",
+        "window": "train",
+        "events": 158,
+        "users": 25,
+        "products": 92,
+        "purchases": 4
+      },
+      {
+        "event_date": "2019-10-29",
+        "window": "train",
+        "events": 124,
+        "users": 25,
+        "products": 79,
+        "purchases": 5
+      },
+      {
+        "event_date": "2019-10-30",
+        "window": "train",
+        "events": 162,
+        "users": 26,
+        "products": 104,
+        "purchases": 3
+      },
+      {
+        "event_date": "2019-10-31",
+        "window": "train",
+        "events": 139,
+        "users": 27,
+        "products": 86,
+        "purchases": 1
+      },
+      {
+        "event_date": "2019-11-01",
+        "window": "holdout",
+        "events": 147,
+        "users": 28,
+        "products": 92,
+        "purchases": 4
+      },
+      {
+        "event_date": "2019-11-02",
+        "window": "holdout",
+        "events": 228,
+        "users": 31,
+        "products": 131,
+        "purchases": 2
+      },
+      {
+        "event_date": "2019-11-03",
+        "window": "holdout",
+        "events": 197,
+        "users": 29,
+        "products": 129,
+        "purchases": 4
+      },
+      {
+        "event_date": "2019-11-04",
+        "window": "holdout",
+        "events": 227,
+        "users": 40,
+        "products": 135,
+        "purchases": 2
+      },
+      {
+        "event_date": "2019-11-05",
+        "window": "holdout",
+        "events": 136,
+        "users": 39,
+        "products": 90,
+        "purchases": 4
+      },
+      {
+        "event_date": "2019-11-06",
+        "window": "holdout",
+        "events": 214,
+        "users": 32,
+        "products": 149,
+        "purchases": 1
+      },
+      {
+        "event_date": "2019-11-07",
+        "window": "holdout",
+        "events": 238,
+        "users": 39,
+        "products": 128,
+        "purchases": 6
+      },
+      {
+        "event_date": "2019-11-08",
+        "window": "holdout",
+        "events": 306,
+        "users": 34,
+        "products": 166,
+        "purchases": 5
+      },
+      {
+        "event_date": "2019-11-09",
+        "window": "holdout",
+        "events": 220,
+        "users": 36,
+        "products": 122,
+        "purchases": 0
+      },
+      {
+        "event_date": "2019-11-10",
+        "window": "holdout",
+        "events": 218,
+        "users": 30,
+        "products": 128,
+        "purchases": 1
+      },
+      {
+        "event_date": "2019-11-11",
+        "window": "holdout",
+        "events": 190,
+        "users": 28,
+        "products": 115,
+        "purchases": 5
+      },
+      {
+        "event_date": "2019-11-12",
+        "window": "holdout",
+        "events": 247,
+        "users": 40,
+        "products": 167,
+        "purchases": 1
+      },
+      {
+        "event_date": "2019-11-13",
+        "window": "holdout",
+        "events": 186,
+        "users": 33,
+        "products": 114,
+        "purchases": 1
+      },
+      {
+        "event_date": "2019-11-14",
+        "window": "holdout",
+        "events": 270,
+        "users": 31,
+        "products": 132,
+        "purchases": 11
+      }
+    ],
+    "window_event_types": [
+      {
+        "window": "holdout",
+        "event_type": "cart",
+        "count": 116
+      },
+      {
+        "window": "holdout",
+        "event_type": "purchase",
+        "count": 47
+      },
+      {
+        "window": "holdout",
+        "event_type": "view",
+        "count": 2861
+      },
+      {
+        "window": "train",
+        "event_type": "cart",
+        "count": 125
+      },
+      {
+        "window": "train",
+        "event_type": "purchase",
+        "count": 167
+      },
+      {
+        "window": "train",
+        "event_type": "view",
+        "count": 5096
+      }
+    ],
+    "windows": [
+      {
+        "window": "holdout",
+        "events": 3024,
+        "users": 288,
+        "products": 1415,
+        "active_dates": 14
+      },
+      {
+        "window": "train",
+        "events": 5388,
+        "users": 410,
+        "products": 2380,
+        "active_dates": 31
+      }
+    ],
+    "category_codes": [
+      {
+        "category_code": "unknown",
+        "events": 3126,
+        "users": 297,
+        "products": 1494
+      },
+      {
+        "category_code": "electronics.smartphone",
+        "events": 1948,
+        "users": 228,
+        "products": 305
+      },
+      {
+        "category_code": "electronics.video.tv",
+        "events": 322,
+        "users": 43,
+        "products": 95
+      },
+      {
+        "category_code": "appliances.kitchen.refrigerators",
+        "events": 261,
+        "users": 33,
+        "products": 106
+      },
+      {
+        "category_code": "computers.notebook",
+        "events": 229,
+        "users": 23,
+        "products": 97
+      },
+      {
+        "category_code": "apparel.shoes",
+        "events": 210,
+        "users": 34,
+        "products": 139
+      },
+      {
+        "category_code": "electronics.clocks",
+        "events": 177,
+        "users": 40,
+        "products": 75
+      },
+      {
+        "category_code": "appliances.kitchen.washer",
+        "events": 159,
+        "users": 28,
+        "products": 46
+      },
+      {
+        "category_code": "furniture.living_room.cabinet",
+        "events": 147,
+        "users": 13,
+        "products": 85
+      },
+      {
+        "category_code": "auto.accessories.player",
+        "events": 143,
+        "users": 17,
+        "products": 58
+      },
+      {
+        "category_code": "computers.desktop",
+        "events": 89,
+        "users": 14,
+        "products": 41
+      },
+      {
+        "category_code": "apparel.shoes.keds",
+        "events": 88,
+        "users": 21,
+        "products": 64
+      },
+      {
+        "category_code": "electronics.audio.headphone",
+        "events": 85,
+        "users": 41,
+        "products": 30
+      },
+      {
+        "category_code": "furniture.bedroom.bed",
+        "events": 84,
+        "users": 23,
+        "products": 46
+      },
+      {
+        "category_code": "electronics.audio.subwoofer",
+        "events": 79,
+        "users": 13,
+        "products": 37
+      },
+      {
+        "category_code": "appliances.kitchen.dishwasher",
+        "events": 73,
+        "users": 4,
+        "products": 25
+      },
+      {
+        "category_code": "electronics.tablet",
+        "events": 73,
+        "users": 12,
+        "products": 27
+      },
+      {
+        "category_code": "auto.accessories.videoregister",
+        "events": 68,
+        "users": 10,
+        "products": 30
+      },
+      {
+        "category_code": "construction.tools.generator",
+        "events": 66,
+        "users": 6,
+        "products": 18
+      },
+      {
+        "category_code": "electronics.telephone",
+        "events": 60,
+        "users": 14,
+        "products": 26
+      },
+      {
+        "category_code": "appliances.environment.vacuum",
+        "events": 55,
+        "users": 22,
+        "products": 29
+      },
+      {
+        "category_code": "appliances.kitchen.hob",
+        "events": 49,
+        "users": 7,
+        "products": 26
+      },
+      {
+        "category_code": "construction.tools.drill",
+        "events": 48,
+        "users": 10,
+        "products": 29
+      },
+      {
+        "category_code": "furniture.living_room.sofa",
+        "events": 47,
+        "users": 15,
+        "products": 27
+      },
+      {
+        "category_code": "appliances.kitchen.microwave",
+        "events": 36,
+        "users": 7,
+        "products": 10
+      },
+      {
+        "category_code": "appliances.kitchen.kettle",
+        "events": 31,
+        "users": 4,
+        "products": 11
+      },
+      {
+        "category_code": "apparel.costume",
+        "events": 27,
+        "users": 11,
+        "products": 20
+      },
+      {
+        "category_code": "kids.toys",
+        "events": 26,
+        "users": 11,
+        "products": 18
+      },
+      {
+        "category_code": "appliances.kitchen.coffee_machine",
+        "events": 24,
+        "users": 7,
+        "products": 16
+      },
+      {
+        "category_code": "appliances.sewing_machine",
+        "events": 23,
+        "users": 7,
+        "products": 13
+      },
+      {
+        "category_code": "auto.accessories.alarm",
+        "events": 23,
+        "users": 9,
+        "products": 12
+      },
+      {
+        "category_code": "kids.swing",
+        "events": 23,
+        "users": 4,
+        "products": 9
+      },
+      {
+        "category_code": "accessories.bag",
+        "events": 21,
+        "users": 11,
+        "products": 18
+      },
+      {
+        "category_code": "computers.components.videocards",
+        "events": 21,
+        "users": 4,
+        "products": 10
+      },
+      {
+        "category_code": "appliances.environment.water_heater",
+        "events": 20,
+        "users": 4,
+        "products": 17
+      },
+      {
+        "category_code": "appliances.kitchen.hood",
+        "events": 20,
+        "users": 4,
+        "products": 14
+      },
+      {
+        "category_code": "computers.peripherals.printer",
+        "events": 20,
+        "users": 4,
+        "products": 9
+      },
+      {
+        "category_code": "furniture.kitchen.chair",
+        "events": 20,
+        "users": 11,
+        "products": 17
+      },
+      {
+        "category_code": "appliances.kitchen.grill",
+        "events": 19,
+        "users": 5,
+        "products": 13
+      },
+      {
+        "category_code": "appliances.kitchen.oven",
+        "events": 19,
+        "users": 7,
+        "products": 14
+      },
+      {
+        "category_code": "computers.components.cooler",
+        "events": 18,
+        "users": 7,
+        "products": 9
+      },
+      {
+        "category_code": "electronics.audio.acoustic",
+        "events": 18,
+        "users": 5,
+        "products": 9
+      },
+      {
+        "category_code": "kids.carriage",
+        "events": 18,
+        "users": 7,
+        "products": 15
+      },
+      {
+        "category_code": "furniture.kitchen.table",
+        "events": 17,
+        "users": 9,
+        "products": 11
+      },
+      {
+        "category_code": "appliances.iron",
+        "events": 16,
+        "users": 7,
+        "products": 9
+      },
+      {
+        "category_code": "sport.bicycle",
+        "events": 15,
+        "users": 4,
+        "products": 10
+      },
+      {
+        "category_code": "apparel.jeans",
+        "events": 14,
+        "users": 7,
+        "products": 11
+      },
+      {
+        "category_code": "construction.tools.painting",
+        "events": 14,
+        "users": 3,
+        "products": 9
+      },
+      {
+        "category_code": "computers.components.cpu",
+        "events": 13,
+        "users": 4,
+        "products": 10
+      },
+      {
+        "category_code": "sport.tennis",
+        "events": 13,
+        "users": 1,
+        "products": 10
+      },
+      {
+        "category_code": "appliances.ironing_board",
+        "events": 12,
+        "users": 2,
+        "products": 5
+      },
+      {
+        "category_code": "appliances.personal.hair_cutter",
+        "events": 12,
+        "users": 1,
+        "products": 6
+      },
+      {
+        "category_code": "appliances.environment.air_heater",
+        "events": 11,
+        "users": 2,
+        "products": 6
+      },
+      {
+        "category_code": "construction.tools.welding",
+        "events": 10,
+        "users": 4,
+        "products": 6
+      },
+      {
+        "category_code": "kids.skates",
+        "events": 10,
+        "users": 3,
+        "products": 5
+      },
+      {
+        "category_code": "auto.accessories.radar",
+        "events": 9,
+        "users": 2,
+        "products": 8
+      },
+      {
+        "category_code": "apparel.dress",
+        "events": 8,
+        "users": 4,
+        "products": 8
+      },
+      {
+        "category_code": "apparel.underwear",
+        "events": 8,
+        "users": 5,
+        "products": 7
+      },
+      {
+        "category_code": "appliances.kitchen.juicer",
+        "events": 8,
+        "users": 2,
+        "products": 4
+      },
+      {
+        "category_code": "construction.tools.pump",
+        "events": 8,
+        "users": 2,
+        "products": 5
+      },
+      {
+        "category_code": "furniture.living_room.chair",
+        "events": 8,
+        "users": 2,
+        "products": 6
+      },
+      {
+        "category_code": "appliances.kitchen.blender",
+        "events": 7,
+        "users": 4,
+        "products": 4
+      },
+      {
+        "category_code": "appliances.kitchen.meat_grinder",
+        "events": 7,
+        "users": 4,
+        "products": 5
+      },
+      {
+        "category_code": "computers.components.hdd",
+        "events": 7,
+        "users": 2,
+        "products": 6
+      },
+      {
+        "category_code": "computers.components.motherboard",
+        "events": 6,
+        "users": 1,
+        "products": 5
+      },
+      {
+        "category_code": "apparel.trousers",
+        "events": 5,
+        "users": 4,
+        "products": 5
+      },
+      {
+        "category_code": "appliances.personal.scales",
+        "events": 5,
+        "users": 1,
+        "products": 4
+      },
+      {
+        "category_code": "apparel.tshirt",
+        "events": 4,
+        "users": 2,
+        "products": 4
+      },
+      {
+        "category_code": "auto.accessories.parktronic",
+        "events": 4,
+        "users": 1,
+        "products": 4
+      },
+      {
+        "category_code": "furniture.bedroom.pillow",
+        "events": 4,
+        "users": 1,
+        "products": 3
+      },
+      {
+        "category_code": "kids.dolls",
+        "events": 4,
+        "users": 3,
+        "products": 4
+      },
+      {
+        "category_code": "kids.fmcg.diapers",
+        "events": 4,
+        "users": 1,
+        "products": 1
+      },
+      {
+        "category_code": "appliances.kitchen.coffee_grinder",
+        "events": 3,
+        "users": 1,
+        "products": 1
+      },
+      {
+        "category_code": "auto.accessories.compressor",
+        "events": 3,
+        "users": 3,
+        "products": 3
+      },
+      {
+        "category_code": "construction.tools.saw",
+        "events": 3,
+        "users": 3,
+        "products": 3
+      },
+      {
+        "category_code": "country_yard.cultivator",
+        "events": 3,
+        "users": 1,
+        "products": 2
+      },
+      {
+        "category_code": "country_yard.furniture.hammok",
+        "events": 3,
+        "users": 1,
+        "products": 2
+      },
+      {
+        "category_code": "appliances.environment.air_conditioner",
+        "events": 2,
+        "users": 1,
+        "products": 1
+      },
+      {
+        "category_code": "appliances.kitchen.mixer",
+        "events": 2,
+        "users": 2,
+        "products": 2
+      },
+      {
+        "category_code": "electronics.audio.microphone",
+        "events": 2,
+        "users": 1,
+        "products": 2
+      },
+      {
+        "category_code": "electronics.camera.photo",
+        "events": 2,
+        "users": 2,
+        "products": 2
+      },
+      {
+        "category_code": "accessories.umbrella",
+        "events": 1,
+        "users": 1,
+        "products": 1
+      },
+      {
+        "category_code": "apparel.shoes.espadrilles",
+        "events": 1,
+        "users": 1,
+        "products": 1
+      },
+      {
+        "category_code": "apparel.shoes.slipons",
+        "events": 1,
+        "users": 1,
+        "products": 1
+      },
+      {
+        "category_code": "appliances.kitchen.toster",
+        "events": 1,
+        "users": 1,
+        "products": 1
+      },
+      {
+        "category_code": "appliances.personal.massager",
+        "events": 1,
+        "users": 1,
+        "products": 1
+      },
+      {
+        "category_code": "computers.components.power_supply",
+        "events": 1,
+        "users": 1,
+        "products": 1
+      },
+      {
+        "category_code": "computers.ebooks",
+        "events": 1,
+        "users": 1,
+        "products": 1
+      },
+      {
+        "category_code": "computers.peripherals.monitor",
+        "events": 1,
+        "users": 1,
+        "products": 1
+      },
+      {
+        "category_code": "computers.peripherals.mouse",
+        "events": 1,
+        "users": 1,
+        "products": 1
+      },
+      {
+        "category_code": "construction.components.faucet",
+        "events": 1,
+        "users": 1,
+        "products": 1
+      },
+      {
+        "category_code": "construction.tools.light",
+        "events": 1,
+        "users": 1,
+        "products": 1
+      },
+      {
+        "category_code": "electronics.video.projector",
+        "events": 1,
+        "users": 1,
+        "products": 1
+      },
+      {
+        "category_code": "furniture.bedroom.blanket",
+        "events": 1,
+        "users": 1,
+        "products": 1
+      }
+    ],
+    "user_activity_histogram": [
+      {
+        "events_per_user": 1,
+        "users": 132
+      },
+      {
+        "events_per_user": 2,
+        "users": 61
+      },
+      {
+        "events_per_user": 3,
+        "users": 51
+      },
+      {
+        "events_per_user": 4,
+        "users": 32
+      },
+      {
+        "events_per_user": 5,
+        "users": 32
+      },
+      {
+        "events_per_user": 6,
+        "users": 25
+      },
+      {
+        "events_per_user": 7,
+        "users": 18
+      },
+      {
+        "events_per_user": 8,
+        "users": 14
+      },
+      {
+        "events_per_user": 9,
+        "users": 21
+      },
+      {
+        "events_per_user": 10,
+        "users": 13
+      },
+      {
+        "events_per_user": 11,
+        "users": 8
+      },
+      {
+        "events_per_user": 12,
+        "users": 5
+      },
+      {
+        "events_per_user": 13,
+        "users": 11
+      },
+      {
+        "events_per_user": 14,
+        "users": 5
+      },
+      {
+        "events_per_user": 15,
+        "users": 9
+      },
+      {
+        "events_per_user": 16,
+        "users": 6
+      },
+      {
+        "events_per_user": 17,
+        "users": 6
+      },
+      {
+        "events_per_user": 18,
+        "users": 9
+      },
+      {
+        "events_per_user": 19,
+        "users": 4
+      },
+      {
+        "events_per_user": 20,
+        "users": 5
+      },
+      {
+        "events_per_user": 21,
+        "users": 6
+      },
+      {
+        "events_per_user": 22,
+        "users": 4
+      },
+      {
+        "events_per_user": 23,
+        "users": 1
+      },
+      {
+        "events_per_user": 24,
+        "users": 2
+      },
+      {
+        "events_per_user": 25,
+        "users": 6
+      },
+      {
+        "events_per_user": 26,
+        "users": 4
+      },
+      {
+        "events_per_user": 27,
+        "users": 5
+      },
+      {
+        "events_per_user": 28,
+        "users": 3
+      },
+      {
+        "events_per_user": 29,
+        "users": 6
+      },
+      {
+        "events_per_user": 30,
+        "users": 4
+      },
+      {
+        "events_per_user": 31,
+        "users": 1
+      },
+      {
+        "events_per_user": 32,
+        "users": 2
+      },
+      {
+        "events_per_user": 33,
+        "users": 3
+      },
+      {
+        "events_per_user": 34,
+        "users": 1
+      },
+      {
+        "events_per_user": 35,
+        "users": 2
+      },
+      {
+        "events_per_user": 36,
+        "users": 1
+      },
+      {
+        "events_per_user": 42,
+        "users": 3
+      },
+      {
+        "events_per_user": 43,
+        "users": 1
+      },
+      {
+        "events_per_user": 44,
+        "users": 1
+      },
+      {
+        "events_per_user": 45,
+        "users": 2
+      },
+      {
+        "events_per_user": 47,
+        "users": 2
+      },
+      {
+        "events_per_user": 48,
+        "users": 5
+      },
+      {
+        "events_per_user": 49,
+        "users": 1
+      },
+      {
+        "events_per_user": 50,
+        "users": 1
+      },
+      {
+        "events_per_user": 51,
+        "users": 2
+      },
+      {
+        "events_per_user": 55,
+        "users": 1
+      },
+      {
+        "events_per_user": 56,
+        "users": 1
+      },
+      {
+        "events_per_user": 57,
+        "users": 1
+      },
+      {
+        "events_per_user": 59,
+        "users": 1
+      },
+      {
+        "events_per_user": 60,
+        "users": 1
+      },
+      {
+        "events_per_user": 61,
+        "users": 1
+      },
+      {
+        "events_per_user": 62,
+        "users": 1
+      },
+      {
+        "events_per_user": 68,
+        "users": 1
+      },
+      {
+        "events_per_user": 72,
+        "users": 1
+      },
+      {
+        "events_per_user": 77,
+        "users": 1
+      },
+      {
+        "events_per_user": 80,
+        "users": 1
+      },
+      {
+        "events_per_user": 81,
+        "users": 1
+      },
+      {
+        "events_per_user": 82,
+        "users": 1
+      },
+      {
+        "events_per_user": 84,
+        "users": 1
+      },
+      {
+        "events_per_user": 92,
+        "users": 1
+      },
+      {
+        "events_per_user": 94,
+        "users": 1
+      },
+      {
+        "events_per_user": 108,
+        "users": 1
+      },
+      {
+        "events_per_user": 112,
+        "users": 1
+      },
+      {
+        "events_per_user": 115,
+        "users": 1
+      },
+      {
+        "events_per_user": 116,
+        "users": 1
+      },
+      {
+        "events_per_user": 119,
+        "users": 1
+      },
+      {
+        "events_per_user": 120,
+        "users": 1
+      },
+      {
+        "events_per_user": 141,
+        "users": 1
+      },
+      {
+        "events_per_user": 145,
+        "users": 1
+      },
+      {
+        "events_per_user": 146,
+        "users": 1
+      },
+      {
+        "events_per_user": 152,
+        "users": 1
+      },
+      {
+        "events_per_user": 165,
+        "users": 1
+      },
+      {
+        "events_per_user": 188,
+        "users": 1
+      },
+      {
+        "events_per_user": 237,
+        "users": 1
+      },
+      {
+        "events_per_user": 359,
+        "users": 1
+      },
+      {
+        "events_per_user": 391,
+        "users": 1
+      }
+    ],
+    "user_activity": {
+      "min": 1,
+      "max": 391,
+      "mean": 14.835978835978835,
+      "quantiles": {
+        "p50": 5.0,
+        "p90": 32.0,
+        "p99": 152.0
+      },
+      "top_one_percent_users_rounded_up": 6,
+      "top_one_percent_event_share": 0.1773656680932002
+    },
+    "user_window_overlap": {
+      "both_windows": 131,
+      "train_only": 279,
+      "holdout_only": 157
+    },
+    "null_events_by_column": {
+      "event_time": 0,
+      "event_type": 0,
+      "product_id": 0,
+      "category_id": 0,
+      "category_code": 0,
+      "brand": 0,
+      "price": 0,
+      "user_id": 0,
+      "source_user_session": 0,
+      "source_user_session_valid": 0,
+      "event_fingerprint": 0,
+      "user_session": 0,
+      "event_date": 0
+    },
+    "prices": {
+      "all": {
+        "observations": 8412,
+        "min": 0.0,
+        "max": 2573.79,
+        "mean": 292.36483832620064,
+        "sample_stddev": 352.05908084639134,
+        "quantiles": {
+          "p25": 69.11,
+          "p50": 169.92,
+          "p75": 362.43,
+          "p95": 1003.58,
+          "p99": 1747.73
+        }
+      },
+      "train": {
+        "observations": 5388,
+        "min": 0.0,
+        "max": 2572.68,
+        "mean": 301.07925204157397,
+        "sample_stddev": 362.57825271071806,
+        "quantiles": {
+          "p25": 64.87,
+          "p50": 170.89,
+          "p75": 374.72,
+          "p95": 1015.46,
+          "p99": 1773.28
+        }
+      },
+      "holdout": {
+        "observations": 3024,
+        "min": 0.0,
+        "max": 2573.79,
+        "mean": 276.8379662698416,
+        "sample_stddev": 331.9850183272016,
+        "quantiles": {
+          "p25": 76.28,
+          "p50": 169.63,
+          "p75": 344.02,
+          "p95": 946.6,
+          "p99": 1612.37
+        }
+      }
+    },
+    "price_bands": [
+      {
+        "lower_inclusive": 0,
+        "upper_exclusive": 1,
+        "events": 15
+      },
+      {
+        "lower_inclusive": 1,
+        "upper_exclusive": 10,
+        "events": 162
+      },
+      {
+        "lower_inclusive": 10,
+        "upper_exclusive": 50,
+        "events": 1257
+      },
+      {
+        "lower_inclusive": 50,
+        "upper_exclusive": 100,
+        "events": 1376
+      },
+      {
+        "lower_inclusive": 100,
+        "upper_exclusive": 250,
+        "events": 2434
+      },
+      {
+        "lower_inclusive": 250,
+        "upper_exclusive": 500,
+        "events": 1771
+      },
+      {
+        "lower_inclusive": 500,
+        "upper_exclusive": 1000,
+        "events": 967
+      },
+      {
+        "lower_inclusive": 1000,
+        "upper_exclusive": 2000,
+        "events": 378
+      },
+      {
+        "lower_inclusive": 2000,
+        "upper_exclusive": null,
+        "events": 52
+      }
+    ],
+    "limitations": [
+      "Descriptive statistics cover only the supplied development cohort.",
+      "Hash sampling and coverage do not prove representativeness.",
+      "Price statistics weight event rows, not unique products or revenue.",
+      "Price quantiles use Spark exact rank quantiles (relativeError=0).",
+      "Development holdout is inspected; no independent-test claim is made."
+    ]
+  },
+  "preparation_outputs": {
+    "train_interactions": {
+      "rows": 3017,
+      "schema": {
+        "user_idx": "int",
+        "item_idx": "int",
+        "preference": "double"
+      }
+    },
+    "user_mapping": {
+      "rows": 410,
+      "schema": {
+        "user_id": "bigint",
+        "user_idx": "int"
+      }
+    },
+    "item_mapping": {
+      "rows": 2380,
+      "schema": {
+        "product_id": "bigint",
+        "item_idx": "int"
+      }
+    },
+    "development_labels": {
+      "rows": 11,
+      "schema": {
+        "user_idx": "int",
+        "relevant": "array<int>"
+      }
+    },
+    "evaluation_users": {
+      "rows": 11,
+      "schema": {
+        "user_idx": "int"
+      }
+    }
+  },
+  "preparation_verification": {
+    "status": "passed",
+    "kind": "independent_preparation_consumer_readback",
+    "manifest": {
+      "uri": "artifacts/m2-h02-development/run_id=m2-h02-development-20261117/stage=ml_preparation/attempt_id=01/manifest.json",
+      "sha256": "354e8cb7f0101cfa074d3e3c694f72fc665bde5191328bc85084e2f7378ae875",
+      "bytes": 69870
+    },
+    "eda_profile": {
+      "uri": "artifacts/m2-h02-development/eda/attempt-01/profile.json",
+      "sha256": "8a7b7e79f072b746a5e4d389fb55de0b57867e63b8c6c6253167c98f8c38426c",
+      "bytes": 91532
+    },
+    "verification_script": {
+      "uri": "/workspace/scripts/verify_h02_preparation.py",
+      "sha256": "a10c16b1e6111828fd80d5fa6c59f5dd21dc6055fe51376bab44358064a56c30",
+      "bytes": 3797
+    },
+    "tables": {
+      "train_interactions": 3017,
+      "user_mapping": 410,
+      "item_mapping": 2380,
+      "development_labels": 11,
+      "evaluation_users": 11
+    },
+    "counts_match_previously_verified_readiness": true,
+    "mapping_references_valid": true,
+    "labels_match_frozen_evaluation_users": true,
+    "eligible_purchase_pairs": 15,
+    "frozen_user_indices_sha256": "937bda7f895cd00f952b458cb7507e69723027ff56dc1d8f59d39e463a1d8dff",
+    "train_preference_sum": 6306.0,
+    "expected_train_preference_sum_from_event_weights": 6306.0,
+    "model_fitted": false,
+    "final_test_data_read": false
+  },
+  "timing": {
+    "host_commands": [
+      {
+        "step": "format-check",
+        "exit_code": 0,
+        "wall_seconds": 1.53
+      },
+      {
+        "step": "lint",
+        "exit_code": 0,
+        "wall_seconds": 1.43
+      },
+      {
+        "step": "eda-test",
+        "exit_code": 0,
+        "wall_seconds": 18.29
+      },
+      {
+        "step": "eda",
+        "exit_code": 0,
+        "wall_seconds": 62.54
+      },
+      {
+        "step": "preparation",
+        "exit_code": 0,
+        "wall_seconds": 57.09
+      }
+    ],
+    "independent_readback": {
+      "step": "independent-preparation-readback",
+      "exit_code": 0,
+      "wall_seconds": 29.23
+    },
+    "eda_internal_seconds": 59.85175347500001,
+    "preparation_internal_seconds": 39.95449387499997
+  },
+  "eda_runtime": {
+    "spark": "3.5.3",
+    "master": "local[2]",
+    "timezone": "UTC"
+  },
+  "figures": [
+    {
+      "path": "docs/ml/figures/h02_20261117/daily_events.png",
+      "sha256": "ca737d7a3938f0e9bc285feb8f7b69b121b802c6a18ffb69b72b59933e34300c",
+      "bytes": 39116
+    },
+    {
+      "path": "docs/ml/figures/h02_20261117/event_types.png",
+      "sha256": "a195deae0c6d22d403d36a295ef4246ad5e606c462ab7ff4c59d080c168eca28",
+      "bytes": 31972
+    },
+    {
+      "path": "docs/ml/figures/h02_20261117/user_activity.png",
+      "sha256": "0a04112c1d10cf5b981120008177bce1c5b0148846d9a0b5a666b018acb018ec",
+      "bytes": 33211
+    },
+    {
+      "path": "docs/ml/figures/h02_20261117/category_codes.png",
+      "sha256": "da8f5f2fa7615a011a258f1c960e5e33fe8b45e9443d148623f135af20dc03cd",
+      "bytes": 64106
+    },
+    {
+      "path": "docs/ml/figures/h02_20261117/price_distribution.png",
+      "sha256": "0ba72959590364e3d7b6e93855110ea4dd96b08c46fe7a1360d9b5a5e3672b15",
+      "bytes": 58211
+    }
+  ],
+  "plot_runtime": {
+    "profile_sha256": "8a7b7e79f072b746a5e4d389fb55de0b57867e63b8c6c6253167c98f8c38426c",
+    "python": "3.13.7",
+    "matplotlib": "3.10.8",
+    "script_sha256": "30723fa998832a32d6aca92e07220fbd1a506f488f1566d97e1ae4453c74d6b4",
+    "files": [
+      {
+        "name": "daily_events.png",
+        "sha256": "ca737d7a3938f0e9bc285feb8f7b69b121b802c6a18ffb69b72b59933e34300c"
+      },
+      {
+        "name": "daily_events.svg",
+        "sha256": "ca48b899d3e4b4904b08818334c41b3ec1303d075dbb2f767a740531545cd4fd"
+      },
+      {
+        "name": "event_types.png",
+        "sha256": "a195deae0c6d22d403d36a295ef4246ad5e606c462ab7ff4c59d080c168eca28"
+      },
+      {
+        "name": "event_types.svg",
+        "sha256": "bf552a343411ef6733accf7297cfebe36137902bef1ad4be68d4c6ed2ca15155"
+      },
+      {
+        "name": "user_activity.png",
+        "sha256": "0a04112c1d10cf5b981120008177bce1c5b0148846d9a0b5a666b018acb018ec"
+      },
+      {
+        "name": "user_activity.svg",
+        "sha256": "3032072833c5aed7da68f708576fbbc58e7c9999f42edb7408ec8af238c3175c"
+      },
+      {
+        "name": "category_codes.png",
+        "sha256": "da8f5f2fa7615a011a258f1c960e5e33fe8b45e9443d148623f135af20dc03cd"
+      },
+      {
+        "name": "category_codes.svg",
+        "sha256": "5f6adc59610004203ebaa5cb4570baee5e011dace8af1bdb89378756c245d32d"
+      },
+      {
+        "name": "price_distribution.png",
+        "sha256": "0ba72959590364e3d7b6e93855110ea4dd96b08c46fe7a1360d9b5a5e3672b15"
+      },
+      {
+        "name": "price_distribution.svg",
+        "sha256": "9901d6b48f7aecd981e75eb2fb6c570ded77f3a06589e3af5cb56d8c1804d699"
+      }
+    ]
+  },
+  "implementation": [
+    {
+      "path": "scripts/profile_development_silver.py",
+      "sha256": "cce7ebef0b0f93b36513179db11516dc7e047f871b9eff9ec0863faaaa475d68",
+      "bytes": 10743
+    },
+    {
+      "path": "scripts/render_development_eda.py",
+      "sha256": "30723fa998832a32d6aca92e07220fbd1a506f488f1566d97e1ae4453c74d6b4",
+      "bytes": 5135
+    },
+    {
+      "path": "tests/models/test_development_eda.py",
+      "sha256": "60b5d0d08aa9ffd3f6199fa718492631999485ea033325ebf30ce6c9dca51412",
+      "bytes": 2020
+    }
+  ],
+  "preserved_local_files": [
+    {
+      "path": ".gitignore",
+      "before_sha256": "d69e596b064cd83649f9388d02e094d8862c4fadf7256dc27444c9b180fd190e",
+      "after_sha256": "d69e596b064cd83649f9388d02e094d8862c4fadf7256dc27444c9b180fd190e",
+      "only_managed_repwise_index_header_changed": false
+    },
+    {
+      "path": "AGENTS.md",
+      "before_sha256": "adfb2a8ace96a79730ba96119f7372a9cbfa10be73510a72337ed637d1d63f47",
+      "after_sha256": "c831b118058e05b538490415c7f4891bfc707c20124857f32a2fa615b726f5fe",
+      "only_managed_repwise_index_header_changed": true
+    }
+  ],
+  "checks": {
+    "manual_local_changes_preserved": true,
+    "incoming_metadata_unchanged": true,
+    "format_and_lint_passed": true,
+    "eda_boundary_test_passed": true,
+    "preparation_owner_validator_passed": true,
+    "independent_readback_passed": true,
+    "figures_visually_inspected": true
+  },
+  "model_trained": false,
+  "real_final_test_read": false,
+  "original_raw_source_scanned": false,
+  "m3_quality_acceptance": "pending",
+  "h03_model_comparison": "pending"
+}

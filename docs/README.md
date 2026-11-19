@@ -4,11 +4,10 @@ Chọn nhóm tài liệu theo việc đang làm:
 
 | Nhóm | Tài liệu |
 |---|---|
-| Tiến độ / việc tiếp theo M2 | [Audit toàn bộ branches, tiến độ M1/M2/M3 và dependency — 16/11/2026](progress_report_20261116.md) |
-| Đề xuất scope 7 ngày | [Recommendation local, experiment tối thiểu và lịch M1/M2/M3](seven_day_scope_proposal_20261116.md) |
-| Review bộ plan giảm scope mới | [Đối chiếu `new 3mems` với code, remote M1 và dependency của M2 — 16/11/2026](new_scope_plan_review_20261116.md) |
+| M2 H03 v5 baseline | [ALS/popularity results, verified outputs, H03/H04 delivery and M1/M3 next gates — 19/11/2026](ml/h03_v5_baseline_20261119.md) |
+| M1 → M2 phương pháp bổ sung | [Weighted User History + Popularity: semantics, guards, tests và direct CLIs](ml/history_popularity.md) |
 | M2 → M1/M3 H02 review | [Kết quả kiểm chứng, đề xuất cohort trước comparison và hai tin nhắn bàn giao — 17/11/2026](ml/h02_review_handoff_20261117.md) |
-| M2 H02 EDA / preparation | EDA report and aggregate evidence are in the received H02 packet referenced by `ml/h02_review_handoff_20261117.md`; local copy not committed |
+| M2 H02 EDA / preparation | [Real development cohort EDA, figures, verified preparation outputs and measured runtimes — 17/11/2026](ml/h02_eda_preparation_20261117.md) |
 | M2 eval-only comparison | [Generation scope, resource preflight và bàn giao cohort mới](ml/eval_only_generation.md) |
 | Bắt đầu và cài đặt | [Quick start](setup.md), [setup theo công cụ](team_setup.md), [setup theo role](role_setup.md) |
 | Runtime và cấu trúc | [Environment lock](environment.lock.md), [cấu trúc repo](project_structure.md) |

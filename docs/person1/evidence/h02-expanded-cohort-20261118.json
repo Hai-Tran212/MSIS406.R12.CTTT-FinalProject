@@ -1,0 +1,442 @@
+{
+  "kind": "M1_H02_expanded_development_cohort",
+  "created_at_utc": "2026-11-18T04:17:11.614063+00:00",
+  "status": "producer_verified_consumer_review_pending",
+  "tasks": [
+    "M1-02",
+    "M1-03",
+    "M1-04_input_wiring"
+  ],
+  "techniques": [
+    "T01",
+    "T02",
+    "T07"
+  ],
+  "source_base_sha": "6c77ea1b70cf3d20fc4fd5e99369a4330820bc57",
+  "source_archive": {
+    "uri": "artifacts/cohort-h02-v4-20261118/source/project-source.zip",
+    "sha256": "18ec96284927aac102e3a84e7d84dbfb358bde46e521d333904b314a64aecafe",
+    "bytes": 725306
+  },
+  "source_package": {
+    "uri": "artifacts/cohort-h02-v4-20261118/package/project.zip",
+    "sha256": "24fa5aa58e0876c741f731c86e31974bcf2595ade7ada71ca3c8c0c48a3b162a",
+    "bytes": 78901
+  },
+  "selected_candidate": "v5",
+  "selection_scope": "v4 original-source hash selection AND v5 fixed hash retention; complete retained-user histories inherited from v4",
+  "original_sources": [
+    {
+      "uri": "data/raw/2019-Oct.csv",
+      "bytes": 5668612855,
+      "mtime_ns": 1793611028454721200,
+      "checksum_scope": "source_not_hashed_size_mtime_only"
+    },
+    {
+      "uri": "data/raw/2019-Nov.csv",
+      "bytes": 9006762395,
+      "mtime_ns": 1793610977971029700,
+      "checksum_scope": "source_not_hashed_size_mtime_only"
+    }
+  ],
+  "configuration_references": [
+    {
+      "uri": "configs/cohort_h02_v4.yaml",
+      "sha256": "28dce0f151002bafe4f08c4e7baf6d477b82d4cc07b1e811ed88922a21ef1e97",
+      "bytes": 395
+    },
+    {
+      "uri": "configs/cohort_h02_v5.yaml",
+      "sha256": "34a9888ac53aa8045a5799995bf4f2aee90ab3c48dc7018317b567ef6ed4e8e8",
+      "bytes": 647
+    },
+    {
+      "uri": "configs/project.yaml",
+      "sha256": "1fb4cc21f2c8af25292e1200f401d7f9e66dea701f166377428a567c41ee71db",
+      "bytes": 915
+    },
+    {
+      "uri": "configs/data_contract.yaml",
+      "sha256": "2a5e02c5b1d9485b6a56b48f0baeccf2b24bd0d57ff8a42d483172a54d31bd86",
+      "bytes": 6563
+    },
+    {
+      "uri": "configs/evaluation_protocol.yaml",
+      "sha256": "411b42bd4ad695f7ac47049eafefae63ceb62b95f9fb7930f7833fae896ec5a0",
+      "bytes": 2190
+    },
+    {
+      "uri": "configs/als.yaml",
+      "sha256": "2ea04c1fb8aa01b22eb97b10d9b51dd0cedd704300eb7b0e5907549f783101dc",
+      "bytes": 994
+    },
+    {
+      "uri": "configs/als_eval_only.yaml",
+      "sha256": "e6a3216939513e5e144576efb25f2dc720cf15f97ec65eb140260e4916c07dfb",
+      "bytes": 736
+    },
+    {
+      "uri": "configs/popularity.yaml",
+      "sha256": "805a1b5c3d45a2e2d025d8fd951629b610b8315c4267d14ff212b8e32c7843a5",
+      "bytes": 330
+    },
+    {
+      "uri": "configs/serving.yaml",
+      "sha256": "cd5eaad9703a2548e7f143b9c5fe3f51cb4662dfe349908095f07958a25c9469",
+      "bytes": 606
+    },
+    {
+      "uri": "configs/toolchain.lock.json",
+      "sha256": "96c477d3b482953c0c65991d025119fda175fc2fb070cf8bf95d013410139d9a",
+      "bytes": 509
+    },
+    {
+      "uri": "compose.yaml",
+      "sha256": "3a6f86887b14c5c94211b51994ebca8edab1a320ffcc2ed3535a3d793d160c1a",
+      "bytes": 849
+    },
+    {
+      "uri": "docker/Dockerfile",
+      "sha256": "74d0a839cd2be11d6c97329bc2515eda220dcdf8fb5305f2012d7d2538b07e7b",
+      "bytes": 1594
+    }
+  ],
+  "attempts": [
+    {
+      "version": 4,
+      "selection_manifest": {
+        "uri": "data/samples/run_id=dev-cohort-h02-v4-20261118/stage=development_cohort/attempt_id=01/manifest.json",
+        "sha256": "2e9b95e3c0a72aa013685a6fb64c935f2e84ca74d674cde4b78825683914c64c",
+        "bytes": 3504
+      },
+      "silver_manifest": {
+        "uri": "artifacts/cohort-h02-v4-20261118/runs/run_id=cohort-h02-v4-20261118/stage=bronze_to_silver/attempt_id=01/manifest.json",
+        "sha256": "a63b775a29848db1204488a0bb1ffb24f59eeb90ea3abdaac7913595ab6f8bd8",
+        "bytes": 62889
+      },
+      "policy": {
+        "uri": "configs/cohort_h02_v4.yaml",
+        "sha256": "28dce0f151002bafe4f08c4e7baf6d477b82d4cc07b1e811ed88922a21ef1e97",
+        "bytes": 395
+      },
+      "preflight": {
+        "uri": "artifacts/cohort-h02-v4-20261118/preflight.json",
+        "sha256": "d1c591b5d6f33879a83373d1fa75590d56dbcfc533ab8ebb94a9f25f01b4a25c",
+        "bytes": 4182
+      },
+      "csv_history_audit": {
+        "uri": "artifacts/cohort-h02-v4-20261118/csv-readback.json",
+        "sha256": "722ec57e538905512a786863a56a7138f57f81289e442f71c64d8b8148aa145f",
+        "bytes": 375
+      },
+      "readiness": {
+        "uri": "artifacts/cohort-h02-v4-20261118/readiness.json",
+        "sha256": "02d79d73163fea22655209f82bdcfe7d22967497460a2cccfcf9524779ba5c1d",
+        "bytes": 79362
+      },
+      "eda_profile": {
+        "uri": "artifacts/cohort-h02-v4-20261118/eda/attempt-01/profile.json",
+        "sha256": "a72328d8f39f15d3f53427c71302d0f9927950a3a7f5aee7922c29fa062b15b5",
+        "bytes": 103456
+      },
+      "counts": {
+        "etl_input_events": 101975,
+        "silver_events": 101889,
+        "duplicates_removed": 86,
+        "quarantine_events": 0
+      },
+      "ml_counts": {
+        "distinct_purchase_pairs": 361,
+        "raw_label_users": 265,
+        "raw_label_items": 283,
+        "cold_users": 112,
+        "cold_items": 52,
+        "cold_user_pairs": 142,
+        "cold_item_pairs": 53,
+        "both_cold_pairs": 20,
+        "eligible_pairs": 186,
+        "input_silver_events": 101889,
+        "train_events": 63604,
+        "development_holdout_events": 38285,
+        "weighted_train_events": 63604,
+        "train_users": 4532,
+        "train_items": 16058,
+        "train_interactions": 35305,
+        "purchase_events": 454,
+        "evaluation_users": 134,
+        "excluded_label_users": 131
+      },
+      "eval_only_pairs": 2151772,
+      "ready_for_current_als": false,
+      "timings": {
+        "cohort_seconds": 1111.544680989,
+        "silver_seconds": 82.751188598,
+        "eda_seconds": 56.03875307699991
+      }
+    },
+    {
+      "version": 5,
+      "selection_manifest": {
+        "uri": "data/samples/run_id=dev-cohort-h02-v5-20261118/stage=development_cohort/attempt_id=01/manifest.json",
+        "sha256": "412b4034a0ec2d0a5fa65eeb678d42ce235b0d59b0c7f28b1d7c7cea980956c0",
+        "bytes": 4305
+      },
+      "silver_manifest": {
+        "uri": "artifacts/cohort-h02-v5-20261118/runs/run_id=cohort-h02-v5-20261118/stage=bronze_to_silver/attempt_id=01/manifest.json",
+        "sha256": "db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1",
+        "bytes": 62888
+      },
+      "policy": {
+        "uri": "configs/cohort_h02_v5.yaml",
+        "sha256": "34a9888ac53aa8045a5799995bf4f2aee90ab3c48dc7018317b567ef6ed4e8e8",
+        "bytes": 647
+      },
+      "preflight": {
+        "uri": "artifacts/cohort-h02-v5-20261118/preflight.json",
+        "sha256": "e6eb589a56ebf7633d963308dd63593fc0885e089b8900fc2a8f6fee754ed718",
+        "bytes": 2762
+      },
+      "csv_history_audit": {
+        "uri": "artifacts/cohort-h02-v5-20261118/csv-readback.json",
+        "sha256": "f2868387783a4736a7006b1288f19d817c14a0e776e6c405aa634eedeb8175ba",
+        "bytes": 275
+      },
+      "readiness": {
+        "uri": "artifacts/cohort-h02-v5-20261118/readiness.json",
+        "sha256": "9f416b894a5bf34476ad1403402740e131b1be3e15db065adaa6bc3f18fcd350",
+        "bytes": 79309
+      },
+      "eda_profile": {
+        "uri": "artifacts/cohort-h02-v5-20261118/eda/attempt-01/profile.json",
+        "sha256": "8fd9c10b5effa28f79ff815ae897700c6d0336afc36e3c1529c1292a3ddcf4f0",
+        "bytes": 100749
+      },
+      "counts": {
+        "etl_input_events": 60983,
+        "silver_events": 60925,
+        "duplicates_removed": 58,
+        "quarantine_events": 0
+      },
+      "ml_counts": {
+        "distinct_purchase_pairs": 212,
+        "raw_label_users": 159,
+        "raw_label_items": 174,
+        "cold_users": 65,
+        "cold_items": 40,
+        "cold_user_pairs": 83,
+        "cold_item_pairs": 41,
+        "both_cold_pairs": 12,
+        "eligible_pairs": 100,
+        "input_silver_events": 60925,
+        "train_events": 38140,
+        "development_holdout_events": 22785,
+        "weighted_train_events": 38140,
+        "train_users": 2697,
+        "train_items": 11188,
+        "train_interactions": 21331,
+        "purchase_events": 267,
+        "evaluation_users": 78,
+        "excluded_label_users": 81
+      },
+      "eval_only_pairs": 872664,
+      "ready_for_current_als": true,
+      "timings": {
+        "cohort_seconds": 14.729240303999859,
+        "silver_seconds": 82.22901580200005,
+        "eda_seconds": 55.03160165200006
+      }
+    }
+  ],
+  "primary_input": {
+    "silver_manifest": {
+      "uri": "artifacts/cohort-h02-v5-20261118/runs/run_id=cohort-h02-v5-20261118/stage=bronze_to_silver/attempt_id=01/manifest.json",
+      "sha256": "db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1",
+      "bytes": 62888
+    },
+    "data_archive": {
+      "uri": "artifacts/handoffs/m1-h02-expanded-20261118/attempt-01/silver-handoff.zip",
+      "sha256": "10d179775c4b76c959327680c6dd93921112f732d743abcf5c672d67bd3cffeb",
+      "bytes": 6184775
+    },
+    "parent_v4_archive": {
+      "uri": "artifacts/handoffs/m1-h02-expanded-20261118/parent-v4/silver-handoff.zip",
+      "sha256": "3f1a8af5e7d20d8d72a42ea9f9cf0e714d26572fc5267e8fbd9e973e1c4b51e5",
+      "bytes": 9901950
+    }
+  },
+  "readiness": {
+    "generation_scope": "evaluation_users",
+    "generation_users": 78,
+    "scoring_pairs": 872664,
+    "all_train_scoring_pairs": 30174036,
+    "ready_for_current_als": true,
+    "checks": {
+      "eligible_evaluation_users": true,
+      "als_train_limit": true,
+      "als_scoring_limit": true,
+      "all_train_users_serving_limit": false
+    },
+    "counts": {
+      "distinct_purchase_pairs": 212,
+      "raw_label_users": 159,
+      "raw_label_items": 174,
+      "cold_users": 65,
+      "cold_items": 40,
+      "cold_user_pairs": 83,
+      "cold_item_pairs": 41,
+      "both_cold_pairs": 12,
+      "eligible_pairs": 100,
+      "input_silver_events": 60925,
+      "train_events": 38140,
+      "development_holdout_events": 22785,
+      "weighted_train_events": 38140,
+      "train_users": 2697,
+      "train_items": 11188,
+      "train_interactions": 21331,
+      "purchase_events": 267,
+      "evaluation_users": 78,
+      "excluded_label_users": 81
+    }
+  },
+  "planning": {
+    "target_evaluation_users": 100,
+    "actual_evaluation_users": 78,
+    "target_fully_reached": false,
+    "target_is_statistical_minimum": false,
+    "tradeoff": "Keep unchanged 100k-interaction/1M-pair caps and full catalog/population; 78 users versus historical 11; no individual label selection or model metrics used for sizing",
+    "holdout_informed_sizing_disclosed": true,
+    "max_events": 200000
+  },
+  "coverage": {
+    "active_dates": 45,
+    "totals": {
+      "users": 3693,
+      "products": 15582,
+      "category_ids": 534,
+      "category_codes_including_unknown": 119,
+      "first_date": "2019-10-01",
+      "last_date": "2019-11-14",
+      "zero_price_events": 93,
+      "events": 60925
+    },
+    "window_event_types": [
+      {
+        "window": "holdout",
+        "event_type": "cart",
+        "count": 691
+      },
+      {
+        "window": "holdout",
+        "event_type": "purchase",
+        "count": 267
+      },
+      {
+        "window": "holdout",
+        "event_type": "view",
+        "count": 21827
+      },
+      {
+        "window": "train",
+        "event_type": "cart",
+        "count": 755
+      },
+      {
+        "window": "train",
+        "event_type": "purchase",
+        "count": 714
+      },
+      {
+        "window": "train",
+        "event_type": "view",
+        "count": 36671
+      }
+    ],
+    "activity": {
+      "min": 1,
+      "max": 412,
+      "mean": 16.497427565664772,
+      "quantiles": {
+        "p50": 5.0,
+        "p90": 39.0,
+        "p99": 166.0
+      },
+      "top_one_percent_users_rounded_up": 37,
+      "top_one_percent_event_share": 0.15773491998358638
+    },
+    "window_overlap": {
+      "both_windows": 963,
+      "train_only": 1734,
+      "holdout_only": 996
+    },
+    "normalized_null_counts": {
+      "event_time": 0,
+      "event_type": 0,
+      "product_id": 0,
+      "category_id": 0,
+      "category_code": 0,
+      "brand": 0,
+      "price": 0,
+      "user_id": 0,
+      "source_user_session": 0,
+      "source_user_session_valid": 0,
+      "event_fingerprint": 0,
+      "user_session": 0,
+      "event_date": 0
+    }
+  },
+  "receiver": {
+    "source_directory": "artifacts/h02-expanded-receiver-20261118/attempt-01/source",
+    "lineage_audit": {
+      "uri": "artifacts/h02-expanded-receiver-20261118/attempt-01/source/artifacts/receiver-lineage.json",
+      "sha256": "544062560803a988b4dc39bb3ad46ebb8ae9d0b386001aafe49134fec4617ced",
+      "bytes": 372
+    },
+    "readiness": {
+      "uri": "artifacts/h02-expanded-receiver-20261118/attempt-01/source/artifacts/receiver-readiness.json",
+      "sha256": "9f416b894a5bf34476ad1403402740e131b1be3e15db065adaa6bc3f18fcd350",
+      "bytes": 79309
+    },
+    "counts_checks_scope_workload_match_producer": true,
+    "original_raw_absent": true,
+    "scope": "M1 clean-copy transfer rehearsal, not M3 independent F05 comparison rerun"
+  },
+  "validation": {
+    "full_suite_passed": 365,
+    "warnings": 2,
+    "pytest_seconds": 644.37,
+    "quality_and_runtime_smoke": "passed",
+    "full_suite_log": {
+      "uri": "artifacts/cohort-h02-v5-20261118/logs/06-full-verification.log",
+      "sha256": "d4f3393fed51640a153b1793559c9a40949dd42332104a8a51db7658c62d74ad",
+      "bytes": 4706
+    },
+    "old_code_configs_and_artifacts_preserved": true,
+    "all_source_metadata_unchanged": true
+  },
+  "runtime": {
+    "image": "bigdata-project-runtime:0.1.0",
+    "image_id": "sha256:6f2061a3ba1887f2dfbdfbe19eb7c411f593084450822bcabb12a75b69fa1734",
+    "python": "3.11.14",
+    "java": "11.0.29",
+    "spark": "3.5.3",
+    "master": "local[2]",
+    "timezone": "UTC",
+    "configured_driver_memory": "1g",
+    "shuffle_partitions": 4,
+    "docker_cpus": 8,
+    "docker_memory_bytes": 8218959872,
+    "peak_ram": "not_measured",
+    "spark_jobs_serial": true
+  },
+  "delivery_directory": "artifacts/handoffs/m1-h02-expanded-20261118/attempt-01",
+  "delivery_zip_name": "h02-expanded-m1-to-m2-20261118.zip",
+  "scope": {
+    "real_data_model_fitted": false,
+    "final_test_evaluation": false,
+    "serving_or_cloud_changed": false,
+    "new_sampler_scorer_runner_added": false,
+    "H03_complete": false,
+    "F05_complete": false,
+    "quality_acceptance": "pending_consumer_review"
+  }
+}

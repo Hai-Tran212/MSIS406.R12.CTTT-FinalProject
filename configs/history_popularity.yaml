@@ -1,0 +1,13 @@
+# Additive development experiment; keep ALS/popularity configs unchanged.
+method_version: "1.0.0"
+status: pending_consumer_review
+algorithm: weighted_user_history_popularity
+evaluation_protocol: configs/evaluation_protocol.yaml
+popularity_config: configs/popularity.yaml
+generation_scope: evaluation_users
+history_order: preference_desc_product_id_asc
+fallback: weighted_popularity_without_duplicates
+score: rank_priority
+limits:
+  max_train_interactions: 100000
+  max_scoring_pairs: 1000000
