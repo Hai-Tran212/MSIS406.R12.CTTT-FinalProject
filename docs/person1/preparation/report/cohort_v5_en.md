@@ -66,8 +66,9 @@ original sources had no missing values.
 
 The current runtime is local Spark, with no cloud or serving requirement.
 Docker capacity and driver settings are recorded in the inventory; peak
-memory and v5 comparison time have not been measured. Sampling/Silver/EDA
-timers must not be reported as model fit time.
+memory has not been measured. H03 reports a comparison receipt duration of
+90.222033 seconds, covering both methods, validation and I/O; it is not an
+ALS-only fit timer. Sampling/Silver/EDA timers are not model fit time.
 
 ## Evidence and remaining results
 
@@ -75,8 +76,12 @@ Producer checks and a clean-copy receiver rehearsal matched data/readiness
 counts, scope and workload. The receiver had no original multi-GB CSVs.
 This transfer rehearsal is not M3's independent comparison rerun.
 
-The v5 model-results table, prediction examples, comparison-stage timing and
-metric tolerance await M2 H03. Keep the [v3 appendix](cohort_v3_en.md) as
+The [H03 baseline](../../../ml/h03_v5_baseline_20261119.md) now supplies model
+outputs, metrics and timing. [H04](../reproduction/h04_draft.md) records exact
+reproduction commands, expected results and absolute metric tolerance 1e-6.
+M3 supplied independent-refit receipts reporting matching preparation and
+ordered recommendations. M1 accepted the data/cohort scope; M2's ML
+acknowledgement remains separate. Keep the [v3 appendix](cohort_v3_en.md) as
 history; do not combine its provisional/model observations with v5 counts.
 Source/config/data identities and the moved ZIP checksum are listed in
 [the v5 inventory](../inventory/current_v5.md). Exact observations are in
