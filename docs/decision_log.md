@@ -62,6 +62,23 @@ Owner implementation: M2; M1 kiểm preflight/input, M3 review semantics/outputs
 thích ngược, không thay quyết định cohort lịch sử DATA-003–DATA-007 hoặc tự đóng
 nghiệm thu cohort mới/F03/F05. Mục tiêu khoảng 100 users vẫn cần nhóm thống nhất.
 
+## Additive history baseline — 19/11/2026 (SCOPE-002)
+
+Người dùng giao M1 hoàn thành ưu tiên 2 sau baseline H03: Weighted User History
++ Popularity, stage/config riêng. Đây là mở rộng được người dùng chỉ định so
+với combined plan baseline-only, không sửa lại baseline đã freeze. M1 triển khai,
+M2 review ML/chạy experiment, M3 review/tái lập. Không thêm ItemKNN, tuning,
+cohort mới, serving hoặc final-test stage.
+
+Chốt trước v5 smoke: rank train preferences giảm/raw product ID tăng; history
+trước, global weighted-popularity fallback bỏ trùng; ordinal rank scores giữ
+priority. Dùng nguyên preparation, frozen evaluation users/labels/catalog/K
+và evaluator; giữ guards 100k interactions/1M conservative candidate pairs.
+Không sửa code/config ALS/popularity/protocol hoặc receipts cũ. [Method and
+handoff](ml/history_popularity.md) ghi công thức, workload scope, source bytes,
+tests, direct CLI và read-back. M1 smoke không tự đóng M2 comparison/M3 F05;
+nếu rollback thì bỏ dùng stage/config mới, giữ các output attempts làm lịch sử.
+
 Khi thêm một dòng, ghi cả lý do chọn, config/contract/version bị ảnh hưởng, cách kiểm tra và rollback nếu áp dụng. Chỉ đổi trạng thái sang accepted khi có review/evidence thực tế.
 
 Các quyết định cần chốt đầu tiên: lịch/availability/budget; project/region/resource names; runtime/image/locks; BigQuery load route; contract v1/fixtures; analytics definitions; ML protocol/final-test sealing; serving version/fallback/retention.

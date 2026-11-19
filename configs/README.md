@@ -98,6 +98,11 @@ owner phải pass để cả run đạt. Không cấu hình serving thì behavio
 Config có serving trong Dataproc mode bị từ chối; cloud serving chưa triển khai.
 Xem [hướng dẫn tích hợp local](../docs/person1/ingestion/runbook.md#phase-4--phần-m1-cho-sample-local).
 
+[history_popularity.yaml](history_popularity.yaml) là experiment bổ sung do
+người dùng giao M1 ngày 19/11: weighted train history trước, popularity fallback
+không trùng, stage/config riêng và cùng preparation/evaluator v5. Không sửa
+ALS/popularity/protocol cũ. [Semantics, guards và commands cho M2](../docs/ml/history_popularity.md).
+
 - Chỉ commit cấu hình có thể chia sẻ trong team.
 - Giá trị cá nhân hoặc bí mật dùng `.env`/credential riêng và phải được bỏ qua bởi Git.
 - Dùng đường dẫn tương đối của repo; không ghi đường dẫn riêng của máy.
