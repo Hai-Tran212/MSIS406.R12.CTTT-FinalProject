@@ -62,6 +62,16 @@ def test_metric_scope_accepts_same_population():
     compare_metric_scopes(metric_scope())
 
 
+def test_metric_scope_allows_model_specific_missing_predictions():
+    metrics = metric_scope()
+    metrics["als"]["generated_users"] = 3
+    metrics["als"]["missing_prediction_users"] = 1
+    metrics["popularity"]["generated_users"] = 2
+    metrics["popularity"]["missing_prediction_users"] = 2
+
+    compare_metric_scopes(metrics)
+
+
 def test_coverage_uses_only_frozen_evaluation_users():
     rows = recommendations() + [
         {
