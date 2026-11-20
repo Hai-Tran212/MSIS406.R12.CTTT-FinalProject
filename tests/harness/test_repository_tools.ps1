@@ -48,7 +48,7 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Cannot enumerate shared files for tooling checks.' }
         foreach ($relative in ($files | Sort-Object -Unique)) {
             if (-not (Test-Path -LiteralPath $relative -PathType Leaf)) { continue }
-            if ((Get-Item -LiteralPath $relative).Length -gt 2MB) {
+            if ((Get-Item -LiteralPath $relative -Force).Length -gt 2MB) {
                 throw "Unexpected large shared file in tooling fixture: $relative"
             }
             $target = Join-Path $sandbox $relative
