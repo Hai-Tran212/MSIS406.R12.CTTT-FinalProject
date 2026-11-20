@@ -152,7 +152,7 @@ try {
     & $setup | Out-Null
     Assert-True ((Get-Content -Raw -LiteralPath $envPath).Trim() -eq 'PERSONAL_SENTINEL=keep') 'Setup must preserve an existing .env.'
     Assert-True (-not (Test-Path -LiteralPath (Join-Path $sandbox '.tools'))) 'Default setup must not install cloud tools.'
-    Remove-Item -LiteralPath $envPath
+    Remove-Item -LiteralPath $envPath -Force
     & $setup | Out-Null
     Assert-True ((Get-Content -Raw -LiteralPath $envPath) -eq (Get-Content -Raw -LiteralPath (Join-Path $sandbox '.env.example'))) 'Setup must create .env from the example when missing.'
     Write-Output "PASS: $script:assertions host-tooling assertions; no real Docker/cloud calls."
