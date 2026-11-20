@@ -31,3 +31,9 @@ kết quả thực tế và evidence riêng của M1 nằm ở `docs/person1/`. 
 Contract/schema bàn giao nằm trong [contracts](../contracts/README.md);
 fixture tổng hợp nằm trong [tests/fixtures](../tests/fixtures/README.md).
 Raw data và output local nằm ngoài tài liệu versioned.
+
+## ItemKNN extension — 20 November 2026
+
+| Contribution | Documents |
+|---|---|
+| M2 ItemKNN + four-method report | [Technical handoff](ml/item_knn_v5_20261120.md), [English manuscript](ml/four_method_comparison_20261120.md), [fixed specification](ml/item_knn_specification.md) |

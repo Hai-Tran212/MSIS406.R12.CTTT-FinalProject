@@ -33,3 +33,9 @@
 Every real-data row must add the reviewed commit SHA, run ID, attempt ID,
 manifest URI, command and validator output. Fixture success is not real-data
 or cloud-scale evidence.
+
+## Additive ItemKNN evidence — 20 November 2026
+
+| Evidence | Owner | Status | Location |
+|---|---|---|---|
+| M2 LSO ItemKNN and four-method comparison | M2; M3 replay pending | producer, separate reconstruction/read-back and clean M2 receiver PASS; independent M3 ACK pending | [H04](ml/item_knn_v5_20261120.md), [evidence](ml/evidence/item_knn_v5_20261120.json) |
