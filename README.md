@@ -8,11 +8,14 @@ Repo cung cấp runtime Python/Java/Spark chung, setup Google Cloud CLI, quy ư�
 
 Danh mục: [tài liệu chung](docs/README.md) · [tài liệu Person 1](docs/person1/README.md).
 
-**M2 update 18/11/2026:** đã có EDA/preparation trên H02 v3 thật; M3 cung cấp
-comparison provisional, chưa phải kết quả chính thức. Đường
-[eval-only generation](docs/ml/eval_only_generation.md) hỗ trợ cohort lớn hơn
-với cùng train/protocol; cohort mới và H03/F05 vẫn cần review riêng. Các mô tả
-phase/synthetic/cloud bên dưới là lịch sử implementation, không phải acceptance.
+**Cập nhật 20/11/2026:** M2 đã có producer ba phương pháp trên H02 v5,
+giữ nguyên ALS/popularity và exact preparation. M1 nhận/read-back extension
+PASS; M3 baseline H04 đã PASS, còn replay/ACK cho phương pháp thứ ba.
+Xem [H03 extension](docs/ml/history_popularity_v5_20261120.md),
+[H04 cho M3](docs/person1/preparation/reproduction/h04_history_popularity_20261120.md)
+và [owner-status follow-up](docs/person1/evidence/h03-h04-history-review-20261120.json).
+Các mô tả phase/synthetic/cloud bên dưới là lịch sử implementation, không
+thay cho evidence/acceptance của experiment hiện tại.
 
 Làm việc với agent: đọc [hướng dẫn chung](AGENTS.md) và
 [workflow M1/M2/M3](docs/agent_workflow.md). Bộ harness dùng chung;

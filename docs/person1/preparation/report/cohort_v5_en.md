@@ -1,10 +1,10 @@
 # H02 v5 — data, workload and provenance appendix
 
-M1-08/F06, 19 November 2026. **Companion to the completed
+M1-08/F06, updated 20 November 2026. **Companion to the completed
 [data/environment contribution](data_environment_en.md).** This appendix
-supplies stable v5 data facts for M3 report assembly. Baseline H03 outputs and
-M3 H04 receipts are available; it does not promote M1's additional-method
-smoke to M2's official comparison.
+supplies stable v5 data facts for M3 report assembly. Baseline H03 outputs,
+M3 baseline H04 receipts and the added-method M2 producer are available.
+M3's added-method replay remains pending; M1 smoke is retained as history.
 
 ## A. Source and selected data
 
@@ -99,13 +99,16 @@ Spark settings; do not infer an unreported M3 host CPU/memory capacity.
 | V5 Silver processing — M1 | 82.229 |
 | H03 preparation — M2 | 35.554 |
 | H03 ALS/popularity comparison — M2 | 90.222 |
+| Added History + Popularity stage — M2 | 62.039 |
 
 H03 command wall times were 50.128 s for preparation and 104.984 s for
 comparison, including startup overhead. Comparison-stage duration covers
 both methods, evaluation, validation and I/O; it is not ALS-only fitting.
 The rows above have different inputs/stage scopes and producer environments;
 do not sum them into an observed end-to-end latency or claim speedup.
-Peak RAM and a controlled scalability benchmark were not measured.
+Peak RAM and a controlled scalability benchmark were not measured. The added
+M2 stage's command wall time was 72.844 s; separate read-back took 51.668 s.
+Neither replaces the original H03 timings or M1's historical smoke record.
 
 ALS evaluation-only scoring uses 872,664 user-item pairs. Historical
 all-train generation would require `2,697 × 11,188 = 30,174,036` pairs.
@@ -125,21 +128,28 @@ scoring work. Training remains within the unchanged 100,000-interaction cap.
 | M3 receipt identity checks and M1 message delivery status | [M1 H04 review](../../evidence/h04-v5-review-20261119.json) |
 | M1 data acceptance | [M1 acknowledgement](../reproduction/h04_m1_acknowledgement_20261119.md) |
 | Additional-method scope, ordinal scores, guards and non-official M1 smoke | [History + Popularity handoff](../../../ml/history_popularity.md) |
+| Added-method official M2 producer, comparison and timings | [M2 extension evidence](../../../ml/evidence/history_popularity_v5_20261120.json), execution `959b812` |
+| M1 extension receive/read-back and new baseline owner-status follow-up | [20 November review](../../evidence/h03-h04-history-review-20261120.json) |
+| M3 replay source/input/commands and expected three-method results | [Extension H04](../reproduction/h04_history_popularity_20261120.md) |
 
 The selected Silver manifest SHA-256 is
 `db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1`.
 The H03 preparation manifest SHA-256 is
 `a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd`.
-H02 producer source is `6c77ea1` plus policy snapshots; H03/M3 H04 execution
-source is `9ed413c`. Keep these identities when citing historical runs.
+H02 producer source is `6c77ea1` plus policy snapshots; baseline H03/M3 H04
+execution source is `9ed413c`. The added-method M2 execution source is
+`959b812`. Keep these identities when citing historical runs.
 
 M1 data/cohort acceptance is recorded, and the user confirmed sending it to
 M3 on 19 November. M3's baseline rerun
 `m3-h03-v5-rerun-20261119-02`/`01` reports matching preparation and ordered
 recommendations with differences empty and scalar tolerance 1e-6.
 M1 checked the compact receipts; M3 retained its refit model/Parquet payloads.
-M2 ML acknowledgement remains a separate recorded status. No old receipt or
-config acceptance flag was rewritten.
+M2's accepted baseline ML declaration was received on 20 November in an
+attachment named `M2_ACK_DRAFT.txt`, limited to supplied-receipt review.
+Its wording/delivery distinction is retained in the new follow-up; no old
+receipt or config acceptance flag was rewritten. M2's added-method producer
+is complete, while M3's replay/ACK of that method is still separate.
 
 ## F. Assembly notes for M3 — outside report prose
 
@@ -155,8 +165,10 @@ config acceptance flag was rewritten.
 - Source v5 data figures from `artifacts/cohort-h02-v5-20261118/eda/attempt-01/`.
   The versioned `docs/ml/figures/h02_20261117/` figures describe historical v3;
   do not relabel them as v5 or treat a bounded source prefix as full-source EDA.
-- Update the draft's acceptance wording to distinguish M1 data acceptance,
-  M3 baseline rerun evidence and any still-unrecorded M2 ML acknowledgement.
-- Keep the results/discussion table with M2. Add the third method's official
-  metrics and corresponding H03/H04/M3 rerun only after M2 returns outputs.
-  Neither a publishing Git commit nor M1's smoke proves those new results.
+- Update acceptance wording to distinguish M1 data acceptance, M3 baseline
+  rerun, M2's received baseline-review declaration and the pending new replay.
+- Use [M2's three-method manuscript](../../../ml/three_method_comparison_20261120.md)
+  for the producer results/discussion now available. Add the new M3 replay
+  references after execution; do not substitute M1 smoke or imply completed
+  added-method F05. The third-method coverage fraction is 0.0331605291,
+  approximately 3.316053%.

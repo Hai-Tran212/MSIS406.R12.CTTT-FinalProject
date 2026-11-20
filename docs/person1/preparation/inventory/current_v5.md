@@ -1,9 +1,10 @@
 # Inventory — H02 v5 đã giao M2
 
-Snapshot data/runtime ngày 18/11/2026; trạng thái cập nhật 19/11/2026.
+Snapshot data/runtime ngày 18/11/2026; trạng thái cập nhật 20/11/2026.
 H03 v5 đã nhận và M1 đã read-back model/predictions/metrics. M3 đã giao receipts
 independent H04 comparison PASS. M1 chấp nhận data/cohort v5 cho development
-comparison; phần xác nhận ML của M2 còn riêng. Identities lịch sử dưới đây giữ nguyên.
+comparison. Follow-up 20/11 ghi ACK ML baseline M2 và producer History +
+Popularity; M3 replay phương pháp thêm còn pending. Identities lịch sử giữ nguyên.
 
 ## 1. Source và config
 
@@ -88,4 +89,25 @@ Gói M3 không chứa model/Parquet của rerun để M1 kiểm lại payload đ
 [H04](../reproduction/h04_draft.md) ghi exact commands, metrics/tolerance và
 timing. [M1 acknowledgement](../reproduction/h04_m1_acknowledgement_20261119.md)
 và [review evidence](../../evidence/h04-v5-review-20261119.json) ghi rõ phần đã
-xác nhận và phần ML còn chờ M2; không thay immutable receipts cũ.
+xác nhận tại snapshot 19/11; follow-up bên dưới bổ sung trạng thái mới.
+
+## 6. H03/H04 extension — 20/11/2026
+
+M2 execution source: `959b812c8c51551c9d0dd4928d03e70bb8e7449c`;
+M2 report publication: `a61663e4328617047e9560c703eee7c866c887e0`.
+Run `m2-history-popularity-v5-20261120`, stage
+`history_popularity_development`, attempt `01` dùng exact H03 preparation
+SHA-256 `a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd`.
+
+Overlay `m2-history-popularity-v5-20261120.zip`: 138.181 bytes, SHA-256
+`56c0397ac0fbe3659ebb7ab03112151d6d9cef1e020f2e873980a60b34b1ccb2`.
+Giữ H03 ZIP cũ làm input; ZIP mới không chứa source hoặc monthly raw CSVs.
+M1 kiểm source 254 files, 37 payload files mới và 484 H03 files; đọc lại
+predictions/per-user/scalar metrics và analysis ba methods PASS, không refit.
+Kết quả là M2 producer chính thức, không dùng M1 smoke thay thế.
+
+[Follow-up evidence](../../evidence/h03-h04-history-review-20261120.json)
+ghi source/hash/output references và nội dung ACK baseline M2 nhận từ file
+mang tên draft. [H04 extension](../reproduction/h04_history_popularity_20261120.md)
+có exact receive/replay commands và expected results; M3 independent replay
+phương pháp thứ ba còn pending. Không relabel source/receipts lịch sử.
