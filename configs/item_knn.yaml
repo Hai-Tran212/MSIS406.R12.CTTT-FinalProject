@@ -1,0 +1,23 @@
+# Single prospective development configuration; SCOPE-003.
+method_version: "1.0.0"
+status: pending_consumer_review
+algorithm: item_knn_lso_binary_cosine_popularity
+evaluation_protocol: configs/evaluation_protocol.yaml
+popularity_config: configs/popularity.yaml
+generation_scope: evaluation_users
+interaction_signal: binary_positive_train
+similarity: denominator_regularized_cosine
+similarity_scope: leave_scoring_user_out
+shrinkage: 10.0
+neighbourhood: top_k_per_user_source_item
+neighbours: 50
+min_peer_cooccurrence: 1
+similarity_quantization_decimals: 9
+aggregation: sum_quantized_similarity
+fallback: weighted_popularity_without_duplicates
+score: rank_priority
+limits:
+  max_train_interactions: 100000
+  max_scoring_pairs: 1000000
+  max_cooccurrence_rows: 1000000
+  max_expansion_rows: 1000000

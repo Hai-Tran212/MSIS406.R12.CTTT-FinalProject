@@ -136,3 +136,13 @@ M1 acceptance does not by itself close the ML comparison or F05. H04
 technical receipts remain unchanged; M2 must review the metrics, tolerance,
 ranking equality and development-cohort disclosure before the comparison is
 marked official.
+
+## SCOPE-003 ? 20 November 2026: M2 LSO ItemKNN extension
+
+User-authorized following M1 delegation. One fixed additive development model,
+config `configs/item_knn.yaml`; [prospective specification and analysis plan](ml/item_knn_specification.md).
+Freeze binary peer-only denominator-regularized cosine, lambda 10, late per-user/source
+top-50, integer similarity quantization at 1e-9 and duplicate-free weighted-popularity
+fallback. Preserve H03/protocol/population and historical attempts. M2 implements,
+validates and publishes; M3 independent replay/ACK follows handoff. Roll back by
+excluding the additive method, without deleting evidence. No cloud/final test/tuning.
