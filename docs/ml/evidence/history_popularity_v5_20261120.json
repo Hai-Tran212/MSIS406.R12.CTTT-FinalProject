@@ -1,0 +1,849 @@
+{
+  "kind": "M2_official_history_popularity_v5_followup",
+  "date_local": "2026-11-20",
+  "timezone": "Asia/Bangkok",
+  "status": "M2_producer_and_readback_complete_M3_replay_pending",
+  "execution_source_sha": "959b812c8c51551c9d0dd4928d03e70bb8e7449c",
+  "baseline_execution_source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+  "source_context": {
+    "code_sha": "959b812c8c51551c9d0dd4928d03e70bb8e7449c",
+    "source_archive_sha256": "1976a33a1e578f2a30fc199f57b59f795b088f5367ce05fdf64dcf4ef6152996",
+    "source_archive_bytes": 829151,
+    "source_delivery": "Git archive at execution SHA; archive itself is not duplicated in this data-only overlay",
+    "source_files": 254,
+    "runtime_image_id": "sha256:d23cb6b5cb0634991f2c076690e7dca0f264062180c1e75f0d1848d2e30cece4",
+    "runtime_versions": {
+      "python": "3.11.14",
+      "java": "11.0.29",
+      "spark": "3.5.3"
+    },
+    "H03_ZIP_sha256": "f69c6fa3cb5c3feadc10bc884ac1e70d8cfb7d2e66ccf5f528aff1a635e48745",
+    "preparation_manifest_sha256": "a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd"
+  },
+  "producer_manifest": {
+    "uri": "artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/manifest.json",
+    "bytes": 7534,
+    "sha256": "9700610e3bd2fd67393a531d9067b50ea2589414659062c11ac9c66c8d94181b"
+  },
+  "producer_manifest_contents": {
+    "status": "completed",
+    "stage": "history_popularity_development",
+    "mode": "development",
+    "generation_scope": "evaluation_users",
+    "run_id": "m2-history-popularity-v5-20261120",
+    "attempt_id": "01",
+    "code_sha": "959b812c8c51551c9d0dd4928d03e70bb8e7449c",
+    "implementation_files": [
+      {
+        "uri": "/workspace/src/models/history_popularity.py",
+        "sha256": "771d6d7d6673cc42da87559560a695f51756f9453d916585194394500033e745",
+        "bytes": 4849
+      },
+      {
+        "uri": "/workspace/src/models/run_history_popularity.py",
+        "sha256": "dc5e646fb28c74c9d9e7632b4234029e56289ebac00a8e7ad70498c3518984be",
+        "bytes": 15464
+      }
+    ],
+    "method_version": "1.0.0",
+    "method_status": "pending_consumer_review",
+    "protocol_version": "1.0.0",
+    "protocol_status": "pending_consumer_review",
+    "contract_version": "1.0.0",
+    "input_uri": "/workspace/artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01",
+    "input_manifests": [
+      {
+        "uri": "/workspace/artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01/manifest.json",
+        "sha256": "a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd",
+        "bytes": 70481
+      }
+    ],
+    "config": {
+      "uri": "/workspace/configs/history_popularity.yaml",
+      "sha256": "28b5cfc59c051a804aae0998e295d09ca3798a5d7a75587da68dde60927f217a",
+      "bytes": 492
+    },
+    "protocol": {
+      "uri": "/workspace/configs/evaluation_protocol.yaml",
+      "sha256": "411b42bd4ad695f7ac47049eafefae63ceb62b95f9fb7930f7833fae896ec5a0",
+      "bytes": 2190
+    },
+    "popularity_config": {
+      "uri": "/workspace/configs/popularity.yaml",
+      "sha256": "805a1b5c3d45a2e2d025d8fd951629b610b8315c4267d14ff212b8e32c7843a5",
+      "bytes": 330
+    },
+    "final_test_data_read": false,
+    "output_uri": "/workspace/artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01",
+    "outputs": {
+      "item_scores": {
+        "uri": "/workspace/artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/item_scores",
+        "rows": 11188,
+        "schema": {
+          "item_idx": "int",
+          "product_id": "bigint",
+          "score": "double"
+        }
+      },
+      "predictions": {
+        "uri": "/workspace/artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/predictions",
+        "rows": 78,
+        "schema": {
+          "user_idx": "int",
+          "recommendations": "array<struct<item_idx:int,score:double>>"
+        }
+      },
+      "per_user_metrics": {
+        "uri": "/workspace/artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/per_user_metrics",
+        "rows": 78,
+        "schema": {
+          "user_idx": "int",
+          "recommendation_count": "int",
+          "relevant_count": "int",
+          "hits": "int",
+          "ap_at_k": "double",
+          "recall_at_k": "double"
+        }
+      }
+    },
+    "metrics": {
+      "uri": "/workspace/artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/metrics.json",
+      "sha256": "3dd2272c23459b4c55883bd0f4ed84fc6d3bc9b85efe8ccedb271586b2e940cd",
+      "bytes": 277
+    },
+    "counts": {
+      "train_users": 2697,
+      "train_interactions": 21331,
+      "candidate_items": 11188,
+      "evaluation_users": 78,
+      "generated_users": 78,
+      "missing_prediction_users": 0,
+      "candidate_pairs": 872664,
+      "fallback_pairs": 780
+    },
+    "output_checksums": [
+      {
+        "uri": "/workspace/artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/item_scores/part-00000-43eb16f7-4607-457f-893d-fdc27dd6a628-c000.snappy.parquet",
+        "sha256": "3a69399433655216f3df9f11efdacde1bba00a3ed23aa8844888473f3e762a8f",
+        "bytes": 26699
+      },
+      {
+        "uri": "/workspace/artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/item_scores/part-00001-43eb16f7-4607-457f-893d-fdc27dd6a628-c000.snappy.parquet",
+        "sha256": "a77bdaad2e7cc572b7a6fccd1204689ae0da62ff0dbb8cebdaf16c1b9e2af111",
+        "bytes": 27383
+      },
+      {
+        "uri": "/workspace/artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/item_scores/part-00002-43eb16f7-4607-457f-893d-fdc27dd6a628-c000.snappy.parquet",
+        "sha256": "3034f545d11f47dc1953e729b024266d9c108de2ed4b85480ad4592538a80c01",
+        "bytes": 27297
+      },
+      {
+        "uri": "/workspace/artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/item_scores/part-00003-43eb16f7-4607-457f-893d-fdc27dd6a628-c000.snappy.parquet",
+        "sha256": "4508f81f12e806eca8522b62ef8499096136ad5260b3f5f1f21504dc7e565cb3",
+        "bytes": 26657
+      },
+      {
+        "uri": "/workspace/artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/per_user_metrics/part-00000-7fae1014-4e61-4ab2-a1bc-223a6eba7b1a-c000.snappy.parquet",
+        "sha256": "63b6940db1a6ae31e3afe026bfa8d283a6a9a0188b71c77129fe65835fa033e1",
+        "bytes": 2203
+      },
+      {
+        "uri": "/workspace/artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/per_user_metrics/part-00001-7fae1014-4e61-4ab2-a1bc-223a6eba7b1a-c000.snappy.parquet",
+        "sha256": "29d67af583bb8ed5a3643c0b077acb3210c7671878949c045f526dd0515edd35",
+        "bytes": 2199
+      },
+      {
+        "uri": "/workspace/artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/predictions/part-00000-5c9a9a9d-ffd9-4bdc-9696-db212c76d45e-c000.snappy.parquet",
+        "sha256": "3b1c3e23da05a437c53c1c87c8f772c70aea446c6b59c74d1953e785e52cbe4b",
+        "bytes": 2292
+      },
+      {
+        "uri": "/workspace/artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/predictions/part-00001-5c9a9a9d-ffd9-4bdc-9696-db212c76d45e-c000.snappy.parquet",
+        "sha256": "09ca982f2c6c0823d9bc2d6e34510f6ecb8df5fb261982033e3e4043f7bef31c",
+        "bytes": 2249
+      },
+      {
+        "uri": "/workspace/artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/predictions/part-00002-5c9a9a9d-ffd9-4bdc-9696-db212c76d45e-c000.snappy.parquet",
+        "sha256": "db76dd984cd1fbb27d868166dc3605e1f51e1b297ac6d91b9f1e9080f8d2a5ce",
+        "bytes": 2077
+      },
+      {
+        "uri": "/workspace/artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/predictions/part-00003-5c9a9a9d-ffd9-4bdc-9696-db212c76d45e-c000.snappy.parquet",
+        "sha256": "e5bf791f9cbc9e7ee746b376f129f426e91aa21f3ecbd92095fccc78d1d47c5c",
+        "bytes": 2288
+      }
+    ],
+    "runtime": {
+      "spark": "3.5.3",
+      "master": "local[2]",
+      "timezone": "UTC",
+      "driver_memory": "1g",
+      "shuffle_partitions": "4"
+    },
+    "created_at": "2026-11-19T17:15:28.116720+00:00",
+    "duration_seconds": 62.038887187
+  },
+  "owner_readback": {
+    "status": "passed",
+    "manifest": {
+      "uri": "artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/manifest.json",
+      "sha256": "9700610e3bd2fd67393a531d9067b50ea2589414659062c11ac9c66c8d94181b",
+      "bytes": 7534
+    },
+    "metrics_recomputed_from_persisted_predictions": {
+      "missing_prediction_users": 0,
+      "map_at_k": 0.1863425925925926,
+      "recall_at_k": 0.34134615384615385,
+      "k_requested": 10,
+      "k_effective": 10,
+      "candidate_items": 11188,
+      "generated_users": 78,
+      "evaluation_users": 78,
+      "catalog_coverage_at_k": 0.03316052913836253
+    },
+    "all_per_user_metrics_match": true,
+    "model_refitted": false
+  },
+  "three_method_analysis": {
+    "status": "passed",
+    "kind": "persisted_three_method_analysis_no_new_fit",
+    "baseline_manifest": {
+      "uri": "artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=als_development/attempt_id=01/manifest.json",
+      "sha256": "9a1e44b4f422aa7b8d20e3c156d33a79493ddfe1bb5530e9f802db3ad3cec32d",
+      "bytes": 9942
+    },
+    "history_manifest": {
+      "uri": "artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/manifest.json",
+      "sha256": "9700610e3bd2fd67393a531d9067b50ea2589414659062c11ac9c66c8d94181b",
+      "bytes": 7534
+    },
+    "same_exact_preparation_manifest": {
+      "uri": "/workspace/artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01/manifest.json",
+      "sha256": "a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd",
+      "bytes": 70481
+    },
+    "metrics": {
+      "als": {
+        "missing_prediction_users": 0,
+        "map_at_k": 0.11244403744403744,
+        "recall_at_k": 0.24465811965811968,
+        "k_requested": 10,
+        "k_effective": 10,
+        "candidate_items": 11188,
+        "generated_users": 78,
+        "evaluation_users": 78,
+        "catalog_coverage_at_k": 0.01519485162674294
+      },
+      "popularity": {
+        "missing_prediction_users": 0,
+        "map_at_k": 0.10063085063085064,
+        "recall_at_k": 0.24786324786324784,
+        "k_requested": 10,
+        "k_effective": 10,
+        "candidate_items": 11188,
+        "generated_users": 78,
+        "evaluation_users": 78,
+        "catalog_coverage_at_k": 0.000893814801573114
+      },
+      "history_popularity": {
+        "missing_prediction_users": 0,
+        "map_at_k": 0.1863425925925926,
+        "recall_at_k": 0.34134615384615385,
+        "k_requested": 10,
+        "k_effective": 10,
+        "candidate_items": 11188,
+        "generated_users": 78,
+        "evaluation_users": 78,
+        "catalog_coverage_at_k": 0.03316052913836253
+      }
+    },
+    "outcomes": {
+      "als": {
+        "users_with_hits": 21,
+        "zero_hit_users": 57,
+        "recovered_label_pairs": 22,
+        "distinct_recommended_items": 170
+      },
+      "popularity": {
+        "users_with_hits": 21,
+        "zero_hit_users": 57,
+        "recovered_label_pairs": 21,
+        "distinct_recommended_items": 10
+      },
+      "history_popularity": {
+        "users_with_hits": 31,
+        "zero_hit_users": 47,
+        "recovered_label_pairs": 32,
+        "distinct_recommended_items": 371
+      }
+    },
+    "paired_outcomes": {
+      "history_popularity_vs_als": {
+        "both_hit": 17,
+        "left_only_hit": 14,
+        "right_only_hit": 4,
+        "neither_hit": 43,
+        "ap_left_higher": 23,
+        "ap_right_higher": 7,
+        "ap_equal": 48,
+        "recall_left_higher": 14,
+        "recall_right_higher": 5,
+        "recall_equal": 59
+      },
+      "history_popularity_vs_popularity": {
+        "both_hit": 17,
+        "left_only_hit": 14,
+        "right_only_hit": 4,
+        "neither_hit": 43,
+        "ap_left_higher": 20,
+        "ap_right_higher": 13,
+        "ap_equal": 45,
+        "recall_left_higher": 14,
+        "recall_right_higher": 4,
+        "recall_equal": 60
+      },
+      "als_vs_popularity": {
+        "both_hit": 12,
+        "left_only_hit": 9,
+        "right_only_hit": 9,
+        "neither_hit": 48,
+        "ap_left_higher": 15,
+        "ap_right_higher": 12,
+        "ap_equal": 51,
+        "recall_left_higher": 9,
+        "recall_right_higher": 9,
+        "recall_equal": 60
+      }
+    },
+    "history_and_fallback": {
+      "history_recommendation_entries": 460,
+      "fallback_recommendation_entries": 320,
+      "history_hit_pairs": 24,
+      "fallback_hit_pairs": 8,
+      "users_using_fallback": 50
+    },
+    "examples": [
+      {
+        "user_idx": 66,
+        "user_id": 512858162,
+        "relevant_product_ids": [
+          1004870
+        ],
+        "relevant_items_seen_in_train": [],
+        "positive_train_items": 4,
+        "methods": {
+          "als": {
+            "hits": 0,
+            "ap": 0.0,
+            "recall": 0.0,
+            "hit_product_ranks": [],
+            "ranked_product_ids": [
+              1004767,
+              14701435,
+              13200019,
+              15100009,
+              15100370,
+              15100008,
+              15100367,
+              1004436,
+              3500009,
+              15100337
+            ]
+          },
+          "popularity": {
+            "hits": 1,
+            "ap": 0.16666666666666666,
+            "recall": 1.0,
+            "hit_product_ranks": [
+              {
+                "product_id": 1004870,
+                "rank": 6
+              }
+            ],
+            "ranked_product_ids": [
+              1004856,
+              1004767,
+              1005115,
+              1005014,
+              5100816,
+              1004870,
+              4804056,
+              1004873,
+              1004836,
+              1005105
+            ]
+          },
+          "history_popularity": {
+            "hits": 1,
+            "ap": 0.1,
+            "recall": 1.0,
+            "hit_product_ranks": [
+              {
+                "product_id": 1004870,
+                "rank": 10
+              }
+            ],
+            "ranked_product_ids": [
+              14701435,
+              14700028,
+              14700405,
+              14701075,
+              1004856,
+              1004767,
+              1005115,
+              1005014,
+              5100816,
+              1004870
+            ]
+          }
+        }
+      },
+      {
+        "user_idx": 78,
+        "user_id": 512888535,
+        "relevant_product_ids": [
+          1004767,
+          5801388
+        ],
+        "relevant_items_seen_in_train": [],
+        "positive_train_items": 8,
+        "methods": {
+          "als": {
+            "hits": 1,
+            "ap": 0.5,
+            "recall": 0.5,
+            "hit_product_ranks": [
+              {
+                "product_id": 1004767,
+                "rank": 1
+              }
+            ],
+            "ranked_product_ids": [
+              1004767,
+              1004836,
+              1005100,
+              1004858,
+              1004873,
+              1004857,
+              5100816,
+              1004870,
+              1004768,
+              1004750
+            ]
+          },
+          "popularity": {
+            "hits": 1,
+            "ap": 0.25,
+            "recall": 0.5,
+            "hit_product_ranks": [
+              {
+                "product_id": 1004767,
+                "rank": 2
+              }
+            ],
+            "ranked_product_ids": [
+              1004856,
+              1004767,
+              1005115,
+              1005014,
+              5100816,
+              1004870,
+              4804056,
+              1004873,
+              1004836,
+              1005105
+            ]
+          },
+          "history_popularity": {
+            "hits": 1,
+            "ap": 0.05555555555555555,
+            "recall": 0.5,
+            "hit_product_ranks": [
+              {
+                "product_id": 1004767,
+                "rank": 9
+              }
+            ],
+            "ranked_product_ids": [
+              1004858,
+              1303355,
+              1306686,
+              1004856,
+              5700619,
+              5800669,
+              5801322,
+              5801445,
+              1004767,
+              1005115
+            ]
+          }
+        }
+      },
+      {
+        "user_idx": 87,
+        "user_id": 512948448,
+        "relevant_product_ids": [
+          1002544
+        ],
+        "relevant_items_seen_in_train": [
+          1002544
+        ],
+        "positive_train_items": 10,
+        "methods": {
+          "als": {
+            "hits": 1,
+            "ap": 0.25,
+            "recall": 1.0,
+            "hit_product_ranks": [
+              {
+                "product_id": 1002544,
+                "rank": 4
+              }
+            ],
+            "ranked_product_ids": [
+              1005115,
+              1005105,
+              1004856,
+              1002544,
+              1005135,
+              1004833,
+              1003317,
+              5100816,
+              1003306,
+              1004249
+            ]
+          },
+          "popularity": {
+            "hits": 0,
+            "ap": 0.0,
+            "recall": 0.0,
+            "hit_product_ranks": [],
+            "ranked_product_ids": [
+              1004856,
+              1004767,
+              1005115,
+              1005014,
+              5100816,
+              1004870,
+              4804056,
+              1004873,
+              1004836,
+              1005105
+            ]
+          },
+          "history_popularity": {
+            "hits": 1,
+            "ap": 1.0,
+            "recall": 1.0,
+            "hit_product_ranks": [
+              {
+                "product_id": 1002544,
+                "rank": 1
+              }
+            ],
+            "ranked_product_ids": [
+              1002544,
+              1003306,
+              1004785,
+              17301421,
+              1004708,
+              1005105,
+              1005115,
+              5100562,
+              17302664,
+              17302789
+            ]
+          }
+        }
+      },
+      {
+        "user_idx": 120,
+        "user_id": 513250859,
+        "relevant_product_ids": [
+          6902789
+        ],
+        "relevant_items_seen_in_train": [],
+        "positive_train_items": 3,
+        "methods": {
+          "als": {
+            "hits": 0,
+            "ap": 0.0,
+            "recall": 0.0,
+            "hit_product_ranks": [],
+            "ranked_product_ids": [
+              1307310,
+              1004870,
+              1306650,
+              1801739,
+              1307187,
+              1307480,
+              1307073,
+              1004835,
+              1480163,
+              1307340
+            ]
+          },
+          "popularity": {
+            "hits": 0,
+            "ap": 0.0,
+            "recall": 0.0,
+            "hit_product_ranks": [],
+            "ranked_product_ids": [
+              1004856,
+              1004767,
+              1005115,
+              1005014,
+              5100816,
+              1004870,
+              4804056,
+              1004873,
+              1004836,
+              1005105
+            ]
+          },
+          "history_popularity": {
+            "hits": 0,
+            "ap": 0.0,
+            "recall": 0.0,
+            "hit_product_ranks": [],
+            "ranked_product_ids": [
+              6901289,
+              34800119,
+              34800228,
+              1004856,
+              1004767,
+              1005115,
+              1005014,
+              5100816,
+              1004870,
+              4804056
+            ]
+          }
+        }
+      }
+    ],
+    "example_selection": "first four frozen evaluation users in ascending user_idx; same users as baseline report",
+    "evaluation_users": 78,
+    "eligible_label_pairs": 100,
+    "candidate_items": 11188,
+    "runtime_versions": {
+      "python": "3.11.14",
+      "java": "11.0.29",
+      "spark": "3.5.3"
+    },
+    "new_model_fitted_by_analysis": false,
+    "final_test_data_read": false
+  },
+  "commands": [
+    {
+      "step": "history-stage",
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "m2-history-official",
+        "run",
+        "--rm",
+        "-T",
+        "-e",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "dev",
+        "python",
+        "-m",
+        "models.run_history_popularity",
+        "--input",
+        "artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01",
+        "--input-manifest",
+        "artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01/manifest.json",
+        "--output",
+        "artifacts/m2-history-popularity-v5-20261120",
+        "--config",
+        "configs/history_popularity.yaml",
+        "--run-id",
+        "m2-history-popularity-v5-20261120",
+        "--attempt-id",
+        "01",
+        "--code-sha",
+        "959b812c8c51551c9d0dd4928d03e70bb8e7449c",
+        "--storage",
+        "local"
+      ],
+      "command_wall_seconds": 72.8443143,
+      "exit_code": 0,
+      "log": {
+        "uri": "artifacts/m2-history-popularity-v5-20261120/logs/history-stage.log",
+        "bytes": 2246,
+        "sha256": "eff5d1639ce4ca5ffa7a72a3148d174528886e6111c560eb7972bedd489380ba"
+      },
+      "scope": "Official M2 weighted history plus popularity on unchanged H03 preparation"
+    },
+    {
+      "step": "history-readback",
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "m2-history-official",
+        "run",
+        "--rm",
+        "-T",
+        "-e",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "dev",
+        "python",
+        "-m",
+        "models.read_history_popularity",
+        "--manifest",
+        "artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/manifest.json",
+        "--output",
+        "artifacts/m2-history-popularity-v5-20261120/owner-readback.json"
+      ],
+      "command_wall_seconds": 51.668186,
+      "exit_code": 0,
+      "log": {
+        "uri": "artifacts/m2-history-popularity-v5-20261120/logs/history-readback.log",
+        "bytes": 948,
+        "sha256": "11f566f8f2ec93fcac5c0bd3a453b366866cdd097d7496ceba3c51d97529567f"
+      },
+      "scope": "Separate persisted prediction and scalar/per-user metric recomputation; no regeneration"
+    },
+    {
+      "step": "comparison-analysis",
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "m2-history-official",
+        "run",
+        "--rm",
+        "-T",
+        "-e",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "dev",
+        "python",
+        "artifacts/m2-history-popularity-v5-20261120/analyze_comparison.py"
+      ],
+      "command_wall_seconds": 35.677012999999995,
+      "exit_code": 0,
+      "log": {
+        "uri": "artifacts/m2-history-popularity-v5-20261120/logs/comparison-analysis.log",
+        "bytes": 942,
+        "sha256": "97360484ea2b67ccce0d79f5c4203db65f36a513acf7d01bc9d11f1296ddbaff"
+      },
+      "scope": "Verify persisted H03 and new-method rankings, metrics, paired user outcomes and examples; no fitting"
+    },
+    {
+      "step": "comparator-control",
+      "command": [
+        "docker",
+        "compose",
+        "-p",
+        "m2-history-official",
+        "run",
+        "--rm",
+        "-T",
+        "-e",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "dev",
+        "python",
+        "artifacts/m2-history-popularity-v5-20261120/compare_runs.py",
+        "--reference",
+        "artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/manifest.json",
+        "--actual",
+        "artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/manifest.json",
+        "--output",
+        "artifacts/m2-history-popularity-v5-20261120/comparator-self-control.json"
+      ],
+      "command_wall_seconds": 36.1387241,
+      "exit_code": 0,
+      "log": {
+        "uri": "artifacts/m2-history-popularity-v5-20261120/logs/comparator-control.log",
+        "bytes": 1270,
+        "sha256": "3f6ac99447a73af210fb168ad163a0e654d343de7f46440944f425a7afc5d999"
+      },
+      "scope": "Comparator same-run semantic positive control; not an independent rerun"
+    },
+    {
+      "step": "full-verification",
+      "command": [
+        "powershell",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "RemoteSigned",
+        "-File",
+        "scripts/verify.ps1",
+        "-Scope",
+        "all"
+      ],
+      "exit_code": 0,
+      "command_wall_seconds": 619.1265811999999,
+      "tests_passed": 382,
+      "log": {
+        "uri": "artifacts/m2-history-popularity-v5-20261120/logs/full-verification.log",
+        "bytes": 5030,
+        "sha256": "fde88c8ef2f5f6f11f2103589f3dee29aaec015027ab13a1061eea7afa3dc0d8"
+      }
+    }
+  ],
+  "verification": {
+    "full_suite_tests_passed": 382,
+    "full_scope_exit_code": 0,
+    "full_scope_command_wall_seconds": 619.1265811999999,
+    "source_inventory_checked": 254,
+    "H03_payload_files_unchanged": 484,
+    "comparator_controls": "identity/count/key/tolerance negative controls and same-run semantic positive control passed",
+    "same_run_control_is_not_M3_replay": true,
+    "fresh_receiver_and_tamper_controls": {
+      "status": "passed",
+      "source_files": 254,
+      "new_payload_files": 37,
+      "H03_payload_files": 484,
+      "model_refitted": false,
+      "acceptance_claimed": false,
+      "fresh_receive": true,
+      "negative_controls": [
+        {
+          "file": "configs/history_popularity.yaml",
+          "altered_copy_rejected": true
+        },
+        {
+          "file": "artifacts/m2-history-popularity-v5-20261120/results.csv",
+          "altered_copy_rejected": true
+        },
+        {
+          "file": "artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01/manifest.json",
+          "altered_copy_rejected": true
+        }
+      ],
+      "new_predictions_generated": false,
+      "independent_M3_execution_claimed": false
+    }
+  },
+  "delivery": {
+    "uri": "artifacts/m2-history-popularity-v5-20261120/attempt-01/m2-history-popularity-v5-20261120.zip",
+    "bytes": 138181,
+    "sha256": "56c0397ac0fbe3659ebb7ab03112151d6d9cef1e020f2e873980a60b34b1ccb2",
+    "entries": 38,
+    "source_files": 254,
+    "new_payload_files": 37,
+    "H03_payload_files": 484,
+    "ZIP_readback": "passed",
+    "M3_independent_rerun": "pending",
+    "external_message_sent": false
+  },
+  "acknowledgements": {
+    "M1_data_scope": "accepted; docs/person1/preparation/reproduction/h04_m1_acknowledgement_20261119.md",
+    "M2_baseline_ML": "accepted_and_user_confirmed_sent_to_M3",
+    "M2_added_method_producer": "complete",
+    "M3_added_method_independent_rerun_and_ACK": "pending",
+    "external_message_sent": false
+  },
+  "original_ALS_and_preparation_rerun": false,
+  "final_test_data_read": false,
+  "ItemKNN_included": false,
+  "manuscript": {
+    "uri": "docs/ml/three_method_comparison_20261120.md",
+    "bytes": 18786,
+    "sha256": "39f573ea8db4cf65a06069e14ae204f738d3dd877dafef696331324aeeb9c511"
+  }
+}

@@ -2,6 +2,9 @@
 
 | Evidence | Owner | Status | Location |
 |---|---|---|---|
+| M2 v5 History + Popularity producer | M2 | complete; source `959b812`, run `m2-history-popularity-v5-20261120`, attempt `01`; M3 added-method replay pending | [H03 extension](ml/history_popularity_v5_20261120.md), [M2 evidence](ml/evidence/history_popularity_v5_20261120.json) |
+| M1 receive/read-back and baseline owner-status follow-up — 20 November | M1 | PASS source/input identities, persisted metrics and three-method analysis; M2 baseline accepted declaration received from draft-labelled attachment | [M1 follow-up](person1/evidence/h03-h04-history-review-20261120.json) |
+| H04 added-method replay | M1/M2 provide; M3 executes | inputs/commands/expected results ready; new M3 replay/ACK pending, not covered by baseline or same-run control | [Extension H04](person1/preparation/reproduction/h04_history_popularity_20261120.md) |
 | Analytics fixture and boundary tests | M3 | complete | `tests/fixtures/test_silver_analytics_contract.py` |
 | Silver readiness validator | M3 | complete | `src/analytics/silver_readiness.py` |
 | Analytics contract/config validation | M3 | complete locally; pending M1 review | `src/analytics/contract.py`, `configs/analytics.yaml` |
@@ -21,10 +24,10 @@
 | H03 v5 handoff integrity and producer receipt | M2/M3 | PASS; source/payload hashes and declared metrics verified | `artifacts/handoffs/handoff-2026118/h03_v5_baseline_20261119.md`, `artifacts/handoffs/handoff-2026118/m2-h03-v5-20261119.zip` |
 | M3 H04 independent refit | M3 | PASS; source SHA `9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e`, run `m3-h03-v5-rerun-20261119-02`, attempt `01`, six commands and owner read-back completed | `artifacts/m3-h03-v5-rerun-20261119-02/commands.json`, `artifacts/m3-h03-v5-rerun-20261119-02/owner-readback.json` |
 | H04 rerun comparison | M3 | PASS; source SHA `9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e`, run `m3-h03-v5-rerun-20261119-02`, attempt `01`, tolerance `1e-6`, preparation semantics and ranked lists equal, no differences | `artifacts/m3-h03-v5-rerun-20261119-02/rerun-comparison.json` |
-| F05 M3 evidence/acknowledgement | M3 | Technical evidence complete; M1 accepted data/cohort scope; M2 ML/tolerance/ranking acceptance pending | `docs/ml/evidence/h04_m3_acknowledgement_20261119.md`, `artifacts/handoffs/M1_TO_M3_H04_20261119.md` |
+| F05 M3 baseline evidence/acknowledgement | M3 | baseline technical refit PASS; M1 data accepted; M2 accepted declaration received 20 November from draft-labelled attachment; added-method replay remains separate | `docs/ml/evidence/h04_m3_acknowledgement_20261119.md`, [current owner-status follow-up](person1/evidence/h03-h04-history-review-20261120.json) |
 | M1 H02 v5/H04 data acceptance | M1 | accepted for data/cohort scope; H02 v5 Silver is the intended official development comparison input | `artifacts/handoffs/M1_TO_M3_H04_20261119.md`, Silver manifest SHA `db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1` |
 | M3 rehearsal script and submission checklist | M3 | ready for team rehearsal; live rehearsal/submission confirmation pending | `docs/ml/m3_rehearsal_script_20261119.md`, `docs/ml/m3_submission_checklist_20261119.md` |
-| M3 final evidence package | M3 | ready for owner review and team rehearsal; excludes raw/model/credential payloads | `artifacts/handoffs/m3-final-package-20261119/package-manifest.json` |
+| M3 final evidence package | M3 | 19 November baseline package ready; refresh with third-method results/replay before final freeze; excludes raw/model/credential payloads | `artifacts/handoffs/m3-final-package-20261119/package-manifest.json` |
 
 Every real-data row must add the reviewed commit SHA, run ID, attempt ID,
 manifest URI, command and validator output. Fixture success is not real-data

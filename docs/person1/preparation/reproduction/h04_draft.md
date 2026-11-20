@@ -5,6 +5,13 @@ hiện có tiếp tục hoạt động. H03 đã nhận và M1 đã read-back mo
 metrics. M3 đã giao receipts của independent refit với comparison PASS.
 M1 chấp nhận phần data/cohort; xác nhận ML của M2 vẫn là mục riêng.
 
+**Follow-up 20/11/2026:** M1 đã nhận declaration accepted của M2 cho review
+baseline từ `M2_ACK_DRAFT.txt`; nguồn/scope/delivery được ghi tại
+[record mới](../../evidence/h03-h04-history-review-20261120.json).
+M2 producer phương pháp thứ ba đã hoàn thành; dùng
+[H04 History + Popularity](h04_history_popularity_20261120.md) cho source
+`959b812`. Các lệnh/số liệu baseline `9ed413c` dưới đây giữ nguyên.
+
 ## 1. Source, input và delivery đã cố định
 
 | Thành phần | Identity |
@@ -161,12 +168,13 @@ validation và I/O, không phải riêng thời gian fit ALS; peak RAM chưa đo
 [M1 acknowledgement](h04_m1_acknowledgement_20261119.md) xác nhận v5 là input
 development comparison chính thức trong phạm vi data của M1.
 [Review evidence](../../evidence/h04-v5-review-20261119.json) ghi received
-references. M2 còn ghi xác nhận ML trước khi M3 đóng acceptance toàn baseline;
-không sửa flags trong immutable receipts cũ.
+references. Follow-up 20/11 ghi nhận ACK ML baseline M2 với đúng nhãn draft
+và phạm vi supplied-receipt review; không tự xác nhận M3 đã nhận ACK đó.
+Không sửa flags trong immutable receipts cũ.
 
 78 warm users/100 labels là cohort development có giới hạn, không phải
 ngưỡng đủ cho statistical significance. Holdout aggregates đã được xem trong
 EDA và ảnh hưởng sizing; không gọi là untouched final test hoặc representative
 population. Rerun này bắt đầu từ Silver, không scan lại monthly raw sources.
-Phương pháp bổ sung về sau phải cập nhật H03/H04 và có rerun tương ứng; bằng
-chứng baseline hiện tại không tự áp dụng cho phương pháp chưa triển khai.
+Phương pháp bổ sung đã có producer M2 và H04 riêng; replay/ACK mới của M3
+còn pending. Evidence baseline không tự áp dụng cho lượt rerun phương pháp thêm.
