@@ -103,6 +103,36 @@ handoff](ml/history_popularity.md) ghi công thức, workload scope, source byte
 tests, direct CLI và read-back. M1 smoke không tự đóng M2 comparison/M3 F05;
 nếu rollback thì bỏ dùng stage/config mới, giữ các output attempts làm lịch sử.
 
+## M1 nhận H03 extension / cập nhật H04 — 20/11/2026 (DATA-011)
+
+M1 đã nhận producer History + Popularity của M2, source `959b812`, run
+`m2-history-popularity-v5-20261120`/`01`, dùng nguyên H03 preparation và
+Silver v5. M1 kiểm 254 source files, 37 payload files mới, 484 H03 files và
+read-back metrics/analysis ba methods PASS; không refit hoặc thay input/ML.
+Tài liệu/evidence M2 được lấy từ publication `a61663e`, không dùng publication
+SHA để relabel source của lượt chạy. [M1 follow-up](person1/evidence/h03-h04-history-review-20261120.json)
+ghi nhận technical input/output acceptance của M1 và producer M2 hoàn thành.
+
+M1 cũng đã nhận declaration accepted của M2 cho H04 baseline từ attachment
+giữ tên `M2_ACK_DRAFT.txt`. Record mới giữ nhãn draft, scope supplied-receipt
+review và phân biệt delivery do M2 báo với xác nhận nhận ACK của M3; không
+chỉnh old manifests/config flags hoặc tự ghi toàn team acceptance. M1 data
+ACK và M3 baseline refit đã có. [H04 extension](person1/preparation/reproduction/h04_history_popularity_20261120.md)
+giữ riêng source `959b812`, hai overlays, exact CLIs và expectations. M3 còn
+thực hiện replay/ACK phương pháp thêm; old baseline H04 và same-run comparator
+control không đóng F05 mới. Không thêm tuning/ItemKNN/cloud/final test hoặc
+sampler/scorer mới; nếu có lỗi data/path, ghi changes_requested và attempt mới.
+
 Khi thêm một dòng, ghi cả lý do chọn, config/contract/version bị ảnh hưởng, cách kiểm tra và rollback nếu áp dụng. Chỉ đổi trạng thái sang accepted khi có review/evidence thực tế.
 
 Các quyết định cần chốt đầu tiên: lịch/availability/budget; project/region/resource names; runtime/image/locks; BigQuery load route; contract v1/fixtures; analytics definitions; ML protocol/final-test sealing; serving version/fallback/retention.
+## Acceptance update — 2026-11-19
+
+| ID | Decision | Owner/reviewer | Evidence | Status |
+|---|---|---|---|---|
+| DATA-008 | H02 v5 Silver is the intended official development comparison input for H04: 60,925 Silver events, 58 duplicates removed and zero quarantine events. Reviewed manifest SHA: `db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1`. | M1 accepted; M3 recorded | `artifacts/handoffs/M1_TO_M3_H04_20261119.md` | Data/cohort accepted; M2 ML/tolerance/ranking acceptance pending |
+
+M1 acceptance does not by itself close the ML comparison or F05. H04
+technical receipts remain unchanged; M2 must review the metrics, tolerance,
+ranking equality and development-cohort disclosure before the comparison is
+marked official.

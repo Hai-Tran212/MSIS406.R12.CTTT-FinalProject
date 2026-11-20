@@ -1,9 +1,9 @@
 # Data and execution environment — M1 report contribution
 
-M1-08/F06, 19 November 2026. **Data/environment content ready for report
+M1-08/F06, updated 20 November 2026. **Data/environment content ready for report
 assembly.** The numerical scope is H02 v5. Baseline H03 and M3 H04 evidence
-already exist; official results and reproduction of the additional History +
-Popularity method remain separate. Detailed figures and evidence references
+already exist; M2 has now supplied the added History + Popularity producer
+results, while M3's replay of that method remains pending. Detailed figures and evidence references
 are in the [v5 appendix](cohort_v5_en.md).
 
 ## Dataset and study window
@@ -111,7 +111,7 @@ flowchart TD
     C --> D["Frozen temporal preparation"]
     D --> T["Train preferences and ID mappings"]
     D --> L["Holdout purchase labels and frozen users"]
-    T --> R["ALS and weighted-popularity ranking"]
+    T --> R["ALS / weighted popularity / history with popularity fallback"]
     L -. "User IDs only for generation" .-> R
     R --> P["Persisted predictions"]
     T --> E["Shared ranking evaluation"]
@@ -120,9 +120,10 @@ flowchart TD
 ```
 
 Labels enter evaluation, not preference fitting or catalog construction.
-The additional History + Popularity implementation reuses these data
-boundaries; its official M2 result and extended M3 rerun are still to be
-incorporated.
+The additional History + Popularity method reuses these data boundaries.
+M2 generated it from the exact H03 preparation at source `959b812`; M1's
+persisted-output review matched its metrics and analysis. The added method's
+independent M3 replay remains pending.
 
 The Docker runtime pins Python 3.11.14, Java 11.0.29 and Spark 3.5.3.
 Compose mounts the selected source root at `/workspace`, uses UTC,
@@ -135,7 +136,9 @@ The recorded v5 Silver duration is 82.229 s. H03 preparation and comparison
 receipt durations are 35.554 s and 90.222 s, respectively, on their recorded
 producer environments. Comparison includes both baseline methods, validation
 and output I/O; it is not an ALS-only fit timer. These observations do not
-constitute a controlled speedup or scalability experiment.
+constitute a controlled speedup or scalability experiment. The separate M2
+history stage took 62.039 s, including ranking, evaluation, validation and
+I/O; it is not a comparable ALS-only fit measurement.
 
 ## Data characteristics and interpretation
 
@@ -157,7 +160,7 @@ visitors, cold users or a general population estimate.
 ## Reproduction and evidence boundary
 
 H02 data production used source base `6c77ea1` with recorded v4/v5 policy
-snapshots. H03 and the M3 baseline rerun used execution source `9ed413c`.
+snapshots. Original H03 and the M3 baseline rerun used execution source `9ed413c`.
 Later publishing commits do not replace those historical identities.
 Source CSV identity is recorded by size/mtime; checksums bind the selected
 artifacts, config snapshots and packages within their stated scope.
@@ -172,8 +175,13 @@ absolute metric tolerance 1e-6. This rerun starts from accepted Silver,
 not an independent extraction of the monthly raw files.
 
 M1 accepted the v5 data/cohort scope and the user confirmed sending the
-acknowledgement to M3. ML-owner acknowledgement is tracked separately.
+acknowledgement to M3. On 20 November M1 received M2's accepted baseline
+review declaration in a file labelled `M2_ACK_DRAFT.txt`; its scope is the
+supplied receipts, and delivery/recipient acknowledgement is tracked separately.
 The [H04 handoff](../reproduction/h04_draft.md) contains exact commands and
 expected baseline results; the [appendix](cohort_v5_en.md) maps every data
-table and runtime statement to its evidence. The additional method needs its
-own M2 outputs and M3 reproduction before inclusion as an official result.
+table and runtime statement to its evidence. The
+[M2 three-method manuscript](../../../ml/three_method_comparison_20261120.md)
+now supplies the producer results for the report draft. The
+[extension H04](../reproduction/h04_history_popularity_20261120.md) preserves
+source `959b812` and expected results for M3's remaining replay.

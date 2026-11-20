@@ -277,3 +277,86 @@ This is the current M3 execution record after reviewing
 3. Keep `official_comparison=false` and `consumer_acceptance=pending` until
    M1/M2/team acceptance is recorded; then update the English report/slides and
    begin rehearsal packaging.
+
+## 9. Snapshot update — 19/11/2026: H03/H04/F05
+
+The H03 v5 handoff added under `artifacts/handoffs/handoff-2026118/` is now
+reviewed. The ZIP checksum matched its sidecar, and the immutable receiver
+verification passed for 239 source files and 483 payload files.
+
+### Completed in this continuation
+
+- Verified the producer H03 v5 declaration and received metrics: ALS MAP@10
+  `0.1124440374`, Recall@10 `0.2446581197`, Coverage@10 `0.0151948516`;
+  weighted popularity MAP@10 `0.1006308506`, Recall@10 `0.2478632479`,
+  Coverage@10 `0.0008938148`; both models have zero missing prediction users.
+- Ran the H04 refit from a fresh Git archive at source SHA
+  `9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e` with the received data overlay.
+  Preparation, ALS refit, owner read-back and comparison all returned exit code
+  0 in Docker Python `3.11.14` / Spark `3.5.3`.
+- Confirmed semantic equality of preparation, exact counts, persisted
+  prediction read-back, top-K list equality and metric equality within absolute
+  tolerance `1e-6`; comparator differences are empty.
+- Copied the verified H04 evidence bundle to
+  `artifacts/m3-h03-v5-rerun-20261119-02/` and checked key manifest/receipt
+  hashes against the independent receiver output.
+- Added the M3 acknowledgement at
+  `docs/ml/evidence/h04_m3_acknowledgement_20261119.md` and indexed it in
+  `docs/evidence_index.md`.
+- Added an English report draft and presentation outline based on the verified
+  receipts: `docs/ml/m3_report_draft_20261119.md` and
+  `docs/ml/m3_slides_outline_20261119.md`.
+
+### Current status after H04
+
+| Area | Status | Remaining gate |
+|---|---|---|
+| H03 v5 consumer review | Technical PASS | Keep official comparison false until team decision |
+| H04 independent refit | Technical PASS | None for the local rerun; preserve receipts |
+| F05 evidence/acknowledgement | M3 acknowledgement complete; technical evidence complete | M1/M2/team acceptance still pending in the handoff protocol |
+| English report/slides | Draft complete | Freeze numbers after M1/M2/team acceptance; retain limitations |
+| Firestore/BigQuery/cloud/final-test | Pending/out of scope | No cloud or final-test claim is supported by this run |
+
+F05 is therefore no longer blocked on missing code or missing input. The only
+remaining pending item is external acceptance/acknowledgement by the other
+owners; no further M3 computation is required for the H04 technical gate.
+
+## 10. Snapshot update — M1 acknowledgement received
+
+M1 has now accepted the H02 v5 data/cohort scope for the H04 run. The accepted
+Silver manifest SHA is
+`db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1`, with
+60,925 Silver events, 58 duplicates and zero quarantine events. The acceptance
+is recorded in `artifacts/handoffs/M1_TO_M3_H04_20261119.md`.
+
+### Updated gate status
+
+| Gate | Status | Next action |
+|---|---|---|
+| M1 data/cohort acceptance | Accepted | No rerun required; retain manifest identity |
+| M3 H04 technical evidence | Passed | No computation pending |
+| M2 ML/tolerance/ranking acceptance | Pending | M2 must review H04 receipts and acknowledge or request changes |
+| History baseline | Pending external input | M1 code/input and M2 run are not present in the new handoff; do not fabricate a result |
+| Official comparison / final F05 closure | Pending | Set acceptance flags only after M2/team acknowledgement |
+
+The checksum typo identified by M1 was corrected in the tracked acknowledgement
+and in the M3-to-M1/M2 handoff copy. No H04 receipts were modified.
+
+## 11. Snapshot update — M3-09 preparation
+
+The remaining M3-owned preparation work is now complete:
+
+- Added the English rehearsal script with a 15-minute run of show, five-minute
+  Q&A bank and persisted-receipt demo fallback at
+  `docs/ml/m3_rehearsal_script_20261119.md`.
+- Added the submission checklist at
+  `docs/ml/m3_submission_checklist_20261119.md`.
+- Created the evidence-only package at
+  `artifacts/handoffs/m3-final-package-20261119/` with a hash manifest. It is
+  ready for owner review and team rehearsal and intentionally excludes raw
+  data, model factors, Parquet payloads and credentials.
+
+The only remaining M3-09 items require external coordination: M2 acceptance,
+two live team rehearsals, confirmation of the official submission channel/time
+and saving the submission confirmation. M3 has no further local implementation
+or evidence computation to perform for these gates.
