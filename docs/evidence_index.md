@@ -5,6 +5,7 @@
 | M2 v5 History + Popularity producer | M2 | complete; source `959b812`, run `m2-history-popularity-v5-20261120`, attempt `01`; M3 added-method replay pending | [H03 extension](ml/history_popularity_v5_20261120.md), [M2 evidence](ml/evidence/history_popularity_v5_20261120.json) |
 | M1 receive/read-back and baseline owner-status follow-up — 20 November | M1 | PASS source/input identities, persisted metrics and three-method analysis; M2 baseline accepted declaration received from draft-labelled attachment | [M1 follow-up](person1/evidence/h03-h04-history-review-20261120.json) |
 | H04 added-method replay | M1/M2 provide; M3 executes | inputs/commands/expected results ready; new M3 replay/ACK pending, not covered by baseline or same-run control | [Extension H04](person1/preparation/reproduction/h04_history_popularity_20261120.md) |
+
 | Analytics fixture and boundary tests | M3 | complete | `tests/fixtures/test_silver_analytics_contract.py` |
 | Silver readiness validator | M3 | complete | `src/analytics/silver_readiness.py` |
 | Analytics contract/config validation | M3 | complete locally; pending M1 review | `src/analytics/contract.py`, `configs/analytics.yaml` |
@@ -27,8 +28,21 @@
 | F05 M3 baseline evidence/acknowledgement | M3 | baseline technical refit PASS; M1 data accepted; M2 accepted declaration received 20 November from draft-labelled attachment; added-method replay remains separate | `docs/ml/evidence/h04_m3_acknowledgement_20261119.md`, [current owner-status follow-up](person1/evidence/h03-h04-history-review-20261120.json) |
 | M1 H02 v5/H04 data acceptance | M1 | accepted for data/cohort scope; H02 v5 Silver is the intended official development comparison input | `artifacts/handoffs/M1_TO_M3_H04_20261119.md`, Silver manifest SHA `db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1` |
 | M3 rehearsal script and submission checklist | M3 | ready for team rehearsal; live rehearsal/submission confirmation pending | `docs/ml/m3_rehearsal_script_20261119.md`, `docs/ml/m3_submission_checklist_20261119.md` |
-| M3 final evidence package | M3 | 19 November baseline package ready; refresh with third-method results/replay before final freeze; excludes raw/model/credential payloads | `artifacts/handoffs/m3-final-package-20261119/package-manifest.json` |
+| M3 final evidence package | M3 | 21 November four-method technical package ready; owner review/rehearsal/submission pending; excludes raw/model/credential payloads | `artifacts/handoffs/m3-final-package-20261121/package-manifest.json` |
+| M3 owner review handoff | M3 | Review request prepared for M1/M2; official acceptance remains pending | `docs/ml/m3_owner_review_handoff_20261121.md` |
+| M3 four-method report draft | M3 | Updated with exact producer/replay results, limitations and acceptance boundary | `docs/ml/m3_report_draft_20261119.md` |
+| M3 four-method slides and rehearsal script | M3 | Updated with four-method metrics and persisted-receipt fallback; live rehearsal pending | `docs/ml/m3_slides_outline_20261119.md`, `docs/ml/m3_rehearsal_script_20261119.md` |
+| M3 recovered four-method persisted analysis | M3 | PASS technical analysis from existing manifests; original M2 delivery/owner acceptance remains separate | `docs/ml/evidence/m3_four_method_analysis_recovery_20261121.json`, `artifacts/m3-four-method-analysis-recovery-20261121-01.json` |
+| M3 bounded data/environment profile | M3 | PASS technical reconciliation; M1 H02 v5 data/cohort acceptance already recorded | `docs/ml/evidence/m3_data_environment_review_20261121.json`, `artifacts/m3-data-environment-review-20261121-01/profile.json` |
+| M3 independent replay — History + Popularity | M3 | PASS technical replay/read-back; 78 users, 100 labels, 11,188 candidates, K=10; team acceptance remains pending | [Replay report](ml/m3_additional_methods_replay_20261121.md), `artifacts/m3-history-popularity-v5-replay-20261121-01/readback-01.json` |
+| M3 independent replay — ItemKNN | M3 | PASS producer/read-back and seven-table comparison; handoff completeness changes requested for 38 missing History overlay files | [Replay report](ml/m3_additional_methods_replay_20261121.md), `artifacts/m3-itemknn-v5-replay-20261121-04/rerun-comparison.json`, [evidence JSON](ml/evidence/m3_additional_methods_replay_20261121.json) |
 
 Every real-data row must add the reviewed commit SHA, run ID, attempt ID,
 manifest URI, command and validator output. Fixture success is not real-data
 or cloud-scale evidence.
+
+## Additive ItemKNN evidence — 20 November 2026
+
+| Evidence | Owner | Status | Location |
+|---|---|---|---|
+| M2 LSO ItemKNN and four-method comparison | M2; M3 replay pending | producer, separate reconstruction/read-back and clean M2 receiver PASS; independent M3 ACK pending | [H04](ml/item_knn_v5_20261120.md), [evidence](ml/evidence/item_knn_v5_20261120.json) |

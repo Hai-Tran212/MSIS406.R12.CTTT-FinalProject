@@ -1,0 +1,34 @@
+{
+  "kind": "M3_bounded_silver_data_environment_review",
+  "date": "2026-11-21",
+  "status": "technical_profile_pass_m1_data_cohort_already_accepted",
+  "profile_uri": "artifacts/m3-data-environment-review-20261121-01/profile.json",
+  "profile_kind": "development_silver_eda_not_model_evaluation",
+  "input_silver_manifest_sha256": "db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1",
+  "input_scope": {
+    "silver_events": 60925,
+    "users": 3693,
+    "products_across_windows": 15582,
+    "train_events": 38140,
+    "holdout_events": 22785,
+    "train_users": 2697,
+    "train_items": 11188,
+    "evaluation_users": 78,
+    "eligible_label_pairs": 100,
+    "first_date": "2019-10-01",
+    "last_date": "2019-11-14"
+  },
+  "reconciliation": {
+    "silver_events_match_preparation": true,
+    "train_plus_holdout_match_silver": true,
+    "train_items_match_preparation": true,
+    "evaluation_population_matches_preparation": true,
+    "runtime": "Spark 3.5.3 local[2] UTC"
+  },
+  "m1_data_cohort_acceptance": {
+    "status": "accepted",
+    "evidence_uri": "artifacts/handoffs/M1_TO_M3_H04_20261119.md",
+    "scope": "H02 v5 Silver intended official development comparison input"
+  },
+  "remaining_owner_review": "M1/M2 must only resolve or explicitly account for the separate 38-file historical History overlay gap; no new cohort rerun is technically required."
+}
