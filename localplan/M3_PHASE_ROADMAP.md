@@ -360,3 +360,28 @@ The only remaining M3-09 items require external coordination: M2 acceptance,
 two live team rehearsals, confirmation of the official submission channel/time
 and saving the submission confirmation. M3 has no further local implementation
 or evidence computation to perform for these gates.
+
+## 12. Snapshot update — handoff-20261121 replay
+
+The new handoff was pulled into the M3 branch by fast-forwarding `origin/main`
+to `f06ccb2`. M3 then completed the available additional-method work without
+waiting for another member:
+
+| Work item | Current status | Evidence / remaining action |
+|---|---|---|
+| History + Popularity independent replay | **Technical PASS** | Run `m3-history-popularity-v5-replay-20261121-01`, read-back PASS, 78 users, zero missing predictions, metrics match persisted output |
+| ItemKNN independent replay | **Technical PASS** | Run `m3-itemknn-v5-replay-20261121-04`, read-back PASS, seven-table comparison PASS at `1e-6`, no differences |
+| Handoff completeness | **Changes requested / pending consumer review** | 38 of 522 declared ItemKNN input files are absent; all are from the referenced prior History overlay. M3 created a separate recovery run, but original M2 files/hashes are still not restored |
+| Official comparison / team acceptance | **Pending** | Keep `official_comparison=false` and `pending_consumer_review`; do not treat local replay as final-test or cloud evidence |
+| Report/evidence update | **Completed for this replay** | `docs/ml/m3_additional_methods_replay_20261121.md`, evidence JSON, decision log and evidence index updated |
+
+### Current M3 completion boundary
+
+M3-owned technical replay, read-back and evidence recording for the received
+History + Popularity and ItemKNN artifacts are complete. A separate recovery
+run also provides usable History + Popularity output when the original overlay
+is absent, but it is not relabelled as M2's receipt. Remaining work is
+coordination/review: M2/M1 must resolve the 38-file delivery gap, M2 must
+acknowledge ML semantics/tolerance, and the team must complete rehearsal and
+submission confirmation. No additional local model computation is justified
+until that review changes the acceptance state or supplies a corrected handoff.

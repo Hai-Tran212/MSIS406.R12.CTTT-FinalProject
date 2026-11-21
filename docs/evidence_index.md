@@ -28,6 +28,8 @@
 | M1 H02 v5/H04 data acceptance | M1 | accepted for data/cohort scope; H02 v5 Silver is the intended official development comparison input | `artifacts/handoffs/M1_TO_M3_H04_20261119.md`, Silver manifest SHA `db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1` |
 | M3 rehearsal script and submission checklist | M3 | ready for team rehearsal; live rehearsal/submission confirmation pending | `docs/ml/m3_rehearsal_script_20261119.md`, `docs/ml/m3_submission_checklist_20261119.md` |
 | M3 final evidence package | M3 | 19 November baseline package ready; refresh with third-method results/replay before final freeze; excludes raw/model/credential payloads | `artifacts/handoffs/m3-final-package-20261119/package-manifest.json` |
+| M3 independent replay — History + Popularity | M3 | PASS technical replay/read-back; 78 users, 100 labels, 11,188 candidates, K=10; team acceptance remains pending | [Replay report](ml/m3_additional_methods_replay_20261121.md), `artifacts/m3-history-popularity-v5-replay-20261121-01/readback-01.json` |
+| M3 independent replay — ItemKNN | M3 | PASS producer/read-back and seven-table comparison; handoff completeness changes requested for 38 missing History overlay files | [Replay report](ml/m3_additional_methods_replay_20261121.md), `artifacts/m3-itemknn-v5-replay-20261121-04/rerun-comparison.json`, [evidence JSON](ml/evidence/m3_additional_methods_replay_20261121.json) |
 
 Every real-data row must add the reviewed commit SHA, run ID, attempt ID,
 manifest URI, command and validator output. Fixture success is not real-data
