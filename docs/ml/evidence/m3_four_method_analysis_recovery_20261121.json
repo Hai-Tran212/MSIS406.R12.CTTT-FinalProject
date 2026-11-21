@@ -1,0 +1,22 @@
+{
+  "kind": "M3_recovered_four_method_persisted_analysis",
+  "date": "2026-11-21",
+  "status": "passed_technical_analysis_owner_acceptance_pending",
+  "source_code": "c7a0158b07e7181cf2f1ce2e2f01fc71e2886c4c",
+  "preparation_manifest": "artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01/manifest.json",
+  "analysis_uri": "artifacts/m3-four-method-analysis-recovery-20261121-01.json",
+  "evaluation_users": 78,
+  "seen_label_pairs": 30,
+  "unseen_label_pairs": 70,
+  "methods": {
+    "als": {"map_at_10": 0.11244403744403744, "recall_at_10": 0.24465811965811968, "catalog_coverage_at_10": 0.01519485162674294, "missing_prediction_users": 0},
+    "popularity": {"map_at_10": 0.10063085063085064, "recall_at_10": 0.24786324786324784, "catalog_coverage_at_10": 0.000893814801573114, "missing_prediction_users": 0},
+    "history_popularity": {"map_at_10": 0.1863425925925926, "recall_at_10": 0.34134615384615385, "catalog_coverage_at_10": 0.03316052913836253, "missing_prediction_users": 0},
+    "item_knn": {"map_at_10": 0.03463319088319089, "recall_at_10": 0.1111111111111111, "catalog_coverage_at_10": 0.033518055058991775, "missing_prediction_users": 0}
+  },
+  "item_knn_attribution": {"knn_entries": 740, "knn_hits": 11, "fallback_entries": 40, "fallback_hits": 0},
+  "bootstrap": {"samples": 10000, "seed": 42, "resampling_unit": "user", "common_resamples": true, "conditional_on_selected_cohort_and_fitted_models": true},
+  "official_comparison": false,
+  "consumer_acceptance": "pending_consumer_review",
+  "note": "This is M3 persisted-output analysis using a recovered History output; it is not relabelled as the original M2 producer analysis."
+}

@@ -115,3 +115,5 @@ for the 38-file delivery gap.
 - History replay: `artifacts/m3-history-popularity-v5-replay-20261121-01/`
 - ItemKNN replay: `artifacts/m3-itemknn-v5-replay-20261121-04/`
 - History recovery note: `artifacts/m3-history-popularity-v5-input-recovery-20261121-01/recovery-note.json`
+- Data/environment review: `docs/ml/evidence/m3_data_environment_review_20261121.json`
+- Four-method persisted analysis recovery: `docs/ml/evidence/m3_four_method_analysis_recovery_20261121.json`

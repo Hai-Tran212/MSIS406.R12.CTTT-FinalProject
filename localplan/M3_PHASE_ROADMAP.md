@@ -400,3 +400,25 @@ The work that did not require another owner's response is now prepared:
 The only remaining items are owner/team gates: M1/M2 review, resolution or
 accounting for the 38-file overlay gap, official acceptance flags, live
 rehearsals, submission-channel confirmation and saved submission evidence.
+
+## 14. Dependency audit — code-backed inputs recovered
+
+The two previously reported dependencies were rechecked against available code
+and receipts:
+
+- `src/models/compare_four_methods.py` exists in the received M2 source at
+  `c7a0158` and was run in Docker. It produced
+  `artifacts/m3-four-method-analysis-recovery-20261121-01.json` with PASS status,
+  four persisted method metrics, 78 users, 30 seen-label pairs and 70
+  unseen-label pairs.
+- `scripts/profile_development_silver.py` exists and was run against the
+  received H02 v5 Silver manifest. It profiled all 60,925 Silver events and
+  reconciled 38,140 train events plus 22,785 holdout events. The technical
+  profile matches the preparation counts.
+- M1 data/cohort acceptance is not actually missing: it is already recorded as
+  `status: accepted` in `artifacts/handoffs/M1_TO_M3_H04_20261119.md`.
+
+Therefore no M3 computation is pending for the H03 data/environment review or
+four-method persisted analysis. The only unresolved handoff item is whether
+M1/M2 will resend or explicitly account for the original 38 History-overlay
+files; M3 recovery outputs cannot be relabelled as those original files.

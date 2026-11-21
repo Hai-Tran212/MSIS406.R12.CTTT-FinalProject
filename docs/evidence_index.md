@@ -31,6 +31,8 @@
 | M3 owner review handoff | M3 | Review request prepared for M1/M2; official acceptance remains pending | `docs/ml/m3_owner_review_handoff_20261121.md` |
 | M3 four-method report draft | M3 | Updated with exact producer/replay results, limitations and acceptance boundary | `docs/ml/m3_report_draft_20261119.md` |
 | M3 four-method slides and rehearsal script | M3 | Updated with four-method metrics and persisted-receipt fallback; live rehearsal pending | `docs/ml/m3_slides_outline_20261119.md`, `docs/ml/m3_rehearsal_script_20261119.md` |
+| M3 recovered four-method persisted analysis | M3 | PASS technical analysis from existing manifests; original M2 delivery/owner acceptance remains separate | `docs/ml/evidence/m3_four_method_analysis_recovery_20261121.json`, `artifacts/m3-four-method-analysis-recovery-20261121-01.json` |
+| M3 bounded data/environment profile | M3 | PASS technical reconciliation; M1 H02 v5 data/cohort acceptance already recorded | `docs/ml/evidence/m3_data_environment_review_20261121.json`, `artifacts/m3-data-environment-review-20261121-01/profile.json` |
 | M3 independent replay — History + Popularity | M3 | PASS technical replay/read-back; 78 users, 100 labels, 11,188 candidates, K=10; team acceptance remains pending | [Replay report](ml/m3_additional_methods_replay_20261121.md), `artifacts/m3-history-popularity-v5-replay-20261121-01/readback-01.json` |
 | M3 independent replay — ItemKNN | M3 | PASS producer/read-back and seven-table comparison; handoff completeness changes requested for 38 missing History overlay files | [Replay report](ml/m3_additional_methods_replay_20261121.md), `artifacts/m3-itemknn-v5-replay-20261121-04/rerun-comparison.json`, [evidence JSON](ml/evidence/m3_additional_methods_replay_20261121.json) |
 
