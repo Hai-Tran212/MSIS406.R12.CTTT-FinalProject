@@ -360,3 +360,104 @@ The only remaining M3-09 items require external coordination: M2 acceptance,
 two live team rehearsals, confirmation of the official submission channel/time
 and saving the submission confirmation. M3 has no further local implementation
 or evidence computation to perform for these gates.
+
+## 12. Snapshot update — handoff-20261121 replay
+
+The new handoff was pulled into the M3 branch by fast-forwarding `origin/main`
+to `f06ccb2`. M3 then completed the available additional-method work without
+waiting for another member:
+
+| Work item | Current status | Evidence / remaining action |
+|---|---|---|
+| History + Popularity independent replay | **Technical PASS** | Run `m3-history-popularity-v5-replay-20261121-01`, read-back PASS, 78 users, zero missing predictions, metrics match persisted output |
+| ItemKNN independent replay | **Technical PASS** | Run `m3-itemknn-v5-replay-20261121-04`, read-back PASS, seven-table comparison PASS at `1e-6`, no differences |
+| Handoff completeness | **Changes requested / pending consumer review** | 38 of 522 declared ItemKNN input files are absent; all are from the referenced prior History overlay. M3 created a separate recovery run, but original M2 files/hashes are still not restored |
+| Official comparison / team acceptance | **Pending** | Keep `official_comparison=false` and `pending_consumer_review`; do not treat local replay as final-test or cloud evidence |
+| Report/evidence update | **Completed for this replay** | `docs/ml/m3_additional_methods_replay_20261121.md`, evidence JSON, decision log and evidence index updated |
+
+### Current M3 completion boundary
+
+M3-owned technical replay, read-back and evidence recording for the received
+History + Popularity and ItemKNN artifacts are complete. A separate recovery
+run also provides usable History + Popularity output when the original overlay
+is absent, but it is not relabelled as M2's receipt. Remaining work is
+coordination/review: M2/M1 must resolve the 38-file delivery gap, M2 must
+acknowledge ML semantics/tolerance, and the team must complete rehearsal and
+submission confirmation. No additional local model computation is justified
+until that review changes the acceptance state or supplies a corrected handoff.
+
+## 13. Snapshot update — local M3 deliverables completed
+
+The work that did not require another owner's response is now prepared:
+
+- Updated the English report for all four methods and the exact replay limits.
+- Updated the 10-slide outline with four-method metrics and persisted-receipt demo fallback.
+- Refreshed the submission checklist for the 21 November state.
+- Created `docs/ml/m3_owner_review_handoff_20261121.md` with explicit M1/M2 actions.
+- Created `artifacts/handoffs/m3-final-package-20261121/` containing the report,
+  slides, checklist, rehearsal script, replay receipts, recovery note and hash manifest.
+
+The only remaining items are owner/team gates: M1/M2 review, resolution or
+accounting for the 38-file overlay gap, official acceptance flags, live
+rehearsals, submission-channel confirmation and saved submission evidence.
+
+## 14. Dependency audit — code-backed inputs recovered
+
+The two previously reported dependencies were rechecked against available code
+and receipts:
+
+- `src/models/compare_four_methods.py` exists in the received M2 source at
+  `c7a0158` and was run in Docker. It produced
+  `artifacts/m3-four-method-analysis-recovery-20261121-01.json` with PASS status,
+  four persisted method metrics, 78 users, 30 seen-label pairs and 70
+  unseen-label pairs.
+- `scripts/profile_development_silver.py` exists and was run against the
+  received H02 v5 Silver manifest. It profiled all 60,925 Silver events and
+  reconciled 38,140 train events plus 22,785 holdout events. The technical
+  profile matches the preparation counts.
+- M1 data/cohort acceptance is not actually missing: it is already recorded as
+  `status: accepted` in `artifacts/handoffs/M1_TO_M3_H04_20261119.md`.
+
+Therefore no M3 computation is pending for the H03 data/environment review or
+four-method persisted analysis. The only unresolved handoff item is whether
+M1/M2 will resend or explicitly account for the original 38 History-overlay
+files; M3 recovery outputs cannot be relabelled as those original files.
+
+## 15. Snapshot update — corrected History overlay and canonical replay
+
+The M2 History overlay was added to `handoff-20261121` after the previous
+dependency audit. M3 verified the sidecar SHA-256 and matched all 38 URIs
+reported missing by the first ItemKNN receiver. The corrected package contains
+37 new payload files plus its handoff manifest, while the consolidated delivery
+declaration covers 254 source files and 484 H03 files.
+
+M3 then executed a fresh canonical History replay:
+
+- run: `m3-history-popularity-v5-rerun-20261121-07`, attempt `01`;
+- source: `959b812c8c51551c9d0dd4928d03e70bb8e7449c`;
+- H03 preparation manifest:
+  `a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd`;
+- overlay SHA-256:
+  `56c0397ac0fbe3659ebb7ab03112151d6d9cef1e020f2e873980a60b34b1ccb2`;
+- development population: 78 users, 100 labels, 11,188 candidates, `K=10`;
+- MAP@10 `0.1863425925925926`, Recall@10 `0.34134615384615385`,
+  coverage@10 `0.03316052913836253`, missing users `0`;
+- persisted read-back: PASS;
+- producer comparator: PASS, differences `[]`, tolerance `1e-6`,
+  `same_run_control=false`.
+
+### Updated gate status
+
+| Gate | Status | Remaining action |
+|---|---|---|
+| M1 H02 v5 data/cohort acceptance | Accepted | No data/cohort rerun requested |
+| M3 History + Popularity canonical replay | Passed | None locally |
+| M3 ItemKNN replay and seven-table comparison | Passed | None locally |
+| Corrected 522-input delivery | Passed locally | Preserve corrected ZIP/checksum |
+| M2 ML/tolerance/ranking acceptance | Pending owner review | M2 acknowledge metrics, denominator, tolerance and semantics |
+| Official comparison / final F05 closure | Pending team acceptance | Keep flags unchanged until review is recorded |
+| Report/slides/rehearsal/submission | Prepared, live gates pending | Complete team rehearsal and save submission confirmation |
+
+The prior recovery run remains historical evidence and is superseded by the
+canonical replay. No cloud, final-test or production-serving claim is supported
+by this work.

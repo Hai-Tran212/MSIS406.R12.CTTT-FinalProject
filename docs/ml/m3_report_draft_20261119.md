@@ -1,88 +1,119 @@
-# M3 Analytics and Recommendation Evaluation Report (Draft)
+# M3 Analytics and Recommendation Evaluation Report
 
-**Status:** Technical draft based on the verified H03 v5 handoff and M3 H04
-independent rerun. Official team acceptance is still pending.
+**Status:** Technical report draft; owner review, official acceptance and final
+submission freeze remain pending.
 
 ## 1. Executive summary
 
-M3 reviewed the H03 v5 recommendation comparison and reproduced it from a
-fresh source archive and the received data overlay. ALS and weighted popularity
-were evaluated on the same frozen population, candidate catalog, labels, K=10,
-and metric denominators. The H04 comparison passed with no detected difference
-in preparation semantics, persisted metrics, or ordered ranked item lists.
+M3 reviewed four fixed recommendation methods on the same frozen development
+protocol: weighted popularity, weighted user history plus popularity, implicit
+ALS and a leave-scoring-user-out binary ItemKNN variant. The comparison uses 78
+evaluation users, 100 eligible purchase-label pairs, 11,188 candidate items and
+`K=10`.
 
-ALS achieved higher MAP@10 and catalog coverage on this development cohort.
-Weighted popularity had slightly higher Recall@10. These results are a
-verified local technical baseline, not a claim of production quality,
-cloud-scale performance, final-test performance, or official acceptance.
+Weighted history plus popularity has the strongest observed MAP@10 and Recall@10
+on this cohort. ALS is second on MAP and has broader coverage than the simple
+popularity baseline. ItemKNN has the largest observed catalog coverage but the
+lowest ranking metrics in this fixed configuration. These are bounded development
+results, not production-quality, population-wide, cloud-scale or final-test
+claims.
 
 ## 2. Data and evaluation scope
 
-The selected development window is 2019-10-01 through 2019-11-15 under the H02
-v5 cohort policy. The Silver input contains 60,925 events after 58 duplicate
-events were removed and zero events were quarantined. The evaluation-only
-comparison uses 78 frozen evaluation users, 100 eligible purchase pairs, 11,188
-candidate items and 872,664 scoring pairs. Training contains 2,697 users,
-21,331 weighted interactions, 38,140 train events and 22,785 development
-holdout events.
+The H02 v5 Silver input contains 60,925 events after 58 duplicate removals and
+zero quarantined events. The development window is 2019-10-01 through
+2019-11-15 under the declared cohort policy. Training contains 2,697 users,
+21,331 positive weighted user-item pairs, 38,140 train events and 22,785
+development holdout events.
 
-The evaluation population is intentionally bounded. It is suitable for a
-reproducible development comparison and limitation analysis; it is not a
-representativeness or final-test claim.
+The frozen evaluation population contains 78 users, 100 eligible purchase-label
+pairs and 11,188 train-catalog candidate items. Of 212 raw holdout purchase
+pairs, cold-user and cold-item rules leave the 100 eligible labels used here.
+This warm development cohort is suitable for reproducible method comparison and
+limitation analysis; it is not a representative estimate of the full source.
 
-## 3. Method
+## 3. Methods and protocol
 
-The comparison uses the shared evaluation protocol and the same candidate and
-label population for both models. K is requested and effective at 10. Missing
-prediction users remain in the frozen denominator; both models produced all 78
-prediction users in this run. Cold and excluded entities are retained in the
-preparation/read-back counts rather than silently dropped.
+All methods use the same preparation manifest, item mapping, candidate catalog,
+evaluation users, labels, seen-item policy, denominator and `K=10`. Missing
+prediction users remain in the denominator with zero contribution. All four
+methods produced complete ten-item lists for the 78 users.
 
-H04 was executed from source SHA
-`9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e` in Docker with Python 3.11.14,
-Spark 3.5.3, `local[2]`, 1g driver memory and four shuffle partitions.
+- **Weighted popularity:** ranks items by summed training preference weight.
+- **History + popularity:** ranks each user's training preferences first, then
+  fills distinct remaining slots with weighted popularity.
+- **Implicit ALS:** rank 8, ten iterations, regularization 0.1, alpha 40, seed
+  42 and two user/item blocks, using the frozen producer result.
+- **LSO binary ItemKNN + popularity:** leaves the scoring user's contribution
+  out of item support/co-occurrence statistics, selects up to 50 neighbors per
+  source item and fills remaining positions from weighted popularity. It is one
+  fixed peer-only configuration, not a claim about all ItemKNN variants.
+
+Scores are method-specific ranking scores and are not purchase probabilities.
+No parameter tuning or cohort replacement was performed after seeing results.
 
 ## 4. Results
 
-| Model | MAP@10 | Recall@10 | Coverage@10 | Missing prediction users |
-|---|---:|---:|---:|---:|
-| ALS | 0.1124440374 | 0.2446581197 | 0.0151948516 | 0 |
-| Weighted popularity | 0.1006308506 | 0.2478632479 | 0.0008938148 | 0 |
+| Method | MAP@10 | Recall@10 | Coverage@10 | Missing users | Hit users | Label hits |
+|---|---:|---:|---:|---:|---:|---:|
+| Weighted popularity | 0.100631 | 0.247863 | 0.0894% | 0 | 21/78 | 21/100 |
+| History + popularity | 0.186343 | 0.341346 | 3.3161% | 0 | 31/78 | 32/100 |
+| LSO binary ItemKNN + popularity | 0.034633 | 0.111111 | 3.3518% | 0 | 10/78 | 11/100 |
+| Implicit ALS | 0.112444 | 0.244658 | 1.5195% | 0 | 21/78 | 22/100 |
 
-The ALS-minus-popularity deltas are +0.0118131868 MAP@10, -0.0032051282
-Recall@10 and +0.0143010368 Coverage@10. On this cohort, ALS therefore has
-the stronger ranking score and broader catalog coverage, while popularity has
-a small Recall@10 advantage.
+History + popularity leads the observed ranking metrics. ItemKNN covers 375
+distinct items versus 371 for History + popularity, but recovers only 11 labels
+versus 32; coverage alone therefore does not establish better recommendation
+quality. These comparisons describe the fixed configurations and cohort only.
 
-## 5. Reproducibility and verification
+## 5. Reproducibility and M3 verification
 
-The H03 ZIP checksum matched its supplied sidecar. Immutable handoff
-verification passed for 239 source files and 483 payload files. M3 then ran a
-fresh preparation, ALS refit, owner read-back and comparison in a separate
-receiver namespace. The comparator used an absolute metric tolerance of
-`1e-6`; the differences list was empty. Preparation semantics and ranked item
-lists matched. Model and Parquet byte equality were not required by the
-protocol.
+The pinned Docker runtime uses Python 3.11.14, Spark 3.5.3, `local[2]`, 1g
+driver memory and four shuffle partitions. The baseline H04 rerun used source
+`9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e` and passed preparation/read-back and
+comparison with tolerance `1e-6`.
 
-Primary receipts:
+M3 independently replayed the additional methods:
 
-- H03 declaration: `artifacts/handoffs/handoff-2026118/h03_v5_baseline_20261119.md`
-- H04 commands: `artifacts/m3-h03-v5-rerun-20261119-02/commands.json`
-- H04 owner read-back: `artifacts/m3-h03-v5-rerun-20261119-02/owner-readback.json`
-- H04 comparison: `artifacts/m3-h03-v5-rerun-20261119-02/rerun-comparison.json`
-- M3 acknowledgement: `docs/ml/evidence/h04_m3_acknowledgement_20261119.md`
+| Method | Source | M3 run | Result |
+|---|---|---|---|
+| History + popularity | `959b812c8c51551c9d0dd4928d03e70bb8e7449c` | `m3-history-popularity-v5-rerun-20261121-07` | Producer/read-back/comparison PASS |
+| LSO ItemKNN | `c7a0158b07e7181cf2f1ce2e2f01fc71e2886c4c` | `m3-itemknn-v5-replay-20261121-04` | Producer/read-back/seven-table comparison PASS |
 
-## 6. Limitations and acceptance boundary
+The History replay recomputed MAP `0.1863425925925926`, Recall
+`0.34134615384615385` and coverage `0.03316052913836253` with zero missing
+users. The ItemKNN replay recomputed MAP `0.03463319088319089`, Recall
+`0.1111111111111111` and coverage `0.033518055058991775` with zero missing
+users. Its seven semantic tables matched the producer receipt within `1e-6`.
 
-This is a local development comparison. It does not validate BigQuery,
-Firestore, cloud orchestration, production serving, full-source scalability or
-final-test access. The evaluation population is bounded and must not be
-presented as a general population estimate. `official_comparison` and
-`consumer_acceptance` remain pending until M1/M2/the team records acceptance.
+The first ItemKNN receiver verified 484 of 522 declared input files and lacked
+38 files from the referenced historical History overlay. M2 subsequently
+supplied the corrected overlay; its checksum matches and all 38 paths are now
+present. M3 reran History from the canonical receiver namespace and the
+producer comparator returned no differences.
 
-## 7. Conclusion
+## 6. Acceptance boundary and limitations
 
-The H03 v5 comparison is reproducible and technically consistent under the
-declared protocol. The evidence supports using the verified metrics and
-limitations in the report and presentation draft. The remaining gate is human
-acceptance of the handoff, after which the draft can be frozen for submission.
+This evidence does not validate BigQuery, Firestore, cloud orchestration,
+production serving, full-source scalability or final-test access. The cohort is
+small and warm-user filtered; no general population or causal claim is made.
+Only one binary LSO ItemKNN configuration was evaluated. Bootstrap or overlap
+analysis, where supplied by the producer evidence, is conditional on this fixed
+cohort and does not establish confirmatory superiority.
+
+`official_comparison=false` and `consumer_acceptance=pending_consumer_review`
+remain unchanged until M1/M2/team review is recorded. M2 must review metrics,
+tolerance and method interpretation; M1 must confirm the corrected handoff
+against the accepted data scope.
+
+## 7. Evidence index
+
+- Four-method producer analysis: `artifacts/handoffs/handoff-20261121/four_method_comparison_20261120.md`
+- M3 replay report and identities: `docs/ml/m3_additional_methods_replay_20261121.md`
+- M3 evidence JSON: `docs/ml/evidence/m3_additional_methods_replay_20261121.json`
+- Baseline H04 commands/read-back/comparison: `artifacts/m3-h03-v5-rerun-20261119-02/`
+- History replay: `artifacts/m3-history-popularity-v5-rerun-20261121-07/`
+- ItemKNN replay: `artifacts/m3-itemknn-v5-replay-20261121-04/`
+- History recovery note: `artifacts/m3-history-popularity-v5-input-recovery-20261121-01/recovery-note.json`
+- Data/environment review: `docs/ml/evidence/m3_data_environment_review_20261121.json`
+- Four-method persisted analysis recovery: `docs/ml/evidence/m3_four_method_analysis_recovery_20261121.json`

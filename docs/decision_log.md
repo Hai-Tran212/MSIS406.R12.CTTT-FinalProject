@@ -137,6 +137,24 @@ technical receipts remain unchanged; M2 must review the metrics, tolerance,
 ranking equality and development-cohort disclosure before the comparison is
 marked official.
 
+## M3 independent replay of additional methods — 21/11/2026 (ML-008)
+
+M3 independently replayed the History + Popularity and ItemKNN deliveries from
+`handoff-20261121` in the pinned Docker runtime using the frozen H03 preparation
+manifest. History read-back passed with MAP@10 `0.1863425925925926`, Recall@10
+`0.34134615384615385`, coverage `0.03316052913836253`, and zero missing users.
+ItemKNN read-back passed with MAP@10 `0.03463319088319089`, Recall@10
+`0.1111111111111111`, coverage `0.033518055058991775`, and zero missing users;
+all seven semantic tables matched the producer receipt within `1e-6`.
+
+The ItemKNN delivery manifest listed 522 input files, but the receiver verified
+484 and lacked 38 files from the referenced historical History overlay. The
+missing files were not needed to execute the bounded M3 replay, so the technical
+replay is PASS; handoff completeness is `changes_requested`/`pending_consumer_review`
+until M2/M1 resend or explicitly account for those files. This decision does not
+set `official_comparison=true`, alter the frozen cohort, or access final-test/cloud
+resources. Evidence: `docs/ml/m3_additional_methods_replay_20261121.md` and
+`docs/ml/evidence/m3_additional_methods_replay_20261121.json`.
 ## SCOPE-003 ? 20 November 2026: M2 LSO ItemKNN extension
 
 User-authorized following M1 delegation. One fixed additive development model,
@@ -146,3 +164,18 @@ top-50, integer similarity quantization at 1e-9 and duplicate-free weighted-popu
 fallback. Preserve H03/protocol/population and historical attempts. M2 implements,
 validates and publishes; M3 independent replay/ACK follows handoff. Roll back by
 excluding the additive method, without deleting evidence. No cloud/final test/tuning.
+
+## M3 corrected History delivery and canonical replay — 21 November 2026
+
+M2 supplied the previously absent `m2-history-popularity-v5-20261120.zip`
+overlay. Its sidecar SHA-256 matches
+`56c0397ac0fbe3659ebb7ab03112151d6d9cef1e020f2e873980a60b34b1ccb2`, and all
+38 URIs reported missing by the first ItemKNN receiver are present. M3 ran the
+canonical History replay from the accepted H03 preparation manifest at source
+`959b812c8c51551c9d0dd4928d03e70bb8e7449c`; persisted read-back and producer
+comparison passed with no differences at tolerance `1e-6`.
+
+This resolves the local delivery-integrity gap and supersedes the earlier
+recovery-only boundary. It does not change `official_comparison` or
+`consumer_acceptance`: M2 ML-semantics/tolerance review and team acceptance are
+still required. No cloud or final-test access was used.

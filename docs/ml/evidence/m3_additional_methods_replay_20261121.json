@@ -1,0 +1,72 @@
+{
+  "kind": "M3_independent_replay_additional_methods",
+  "date": "2026-11-21",
+  "owner": "M3",
+  "status": "technical_replay_and_delivery_integrity_passed_owner_review_pending",
+  "runtime": "pinned Docker dev service",
+  "input": {
+    "preparation_manifest_sha256": "a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd",
+    "evaluation_users": 78,
+    "labels": 100,
+    "candidate_items": 11188,
+    "k": 10
+  },
+  "history_popularity": {
+    "source_sha": "959b812c8c51551c9d0dd4928d03e70bb8e7449c",
+    "config": "configs/history_popularity.yaml",
+    "run_id": "m3-history-popularity-v5-rerun-20261121-07",
+    "attempt_id": "01",
+    "manifest_uri": "artifacts/m3-history-popularity-v5-rerun-20261121-07/run_id=m3-history-popularity-v5-rerun-20261121-07/stage=history_popularity_development/attempt_id=01/manifest.json",
+    "readback_uri": "artifacts/m3-history-popularity-v5-rerun-20261121-07/readback-01.json",
+    "comparison_uri": "artifacts/m3-history-popularity-v5-rerun-20261121-07/rerun-comparison.json",
+    "readback_status": "passed",
+    "map_at_10": 0.1863425925925926,
+    "recall_at_10": 0.34134615384615385,
+    "catalog_coverage_at_10": 0.03316052913836253,
+    "missing_prediction_users": 0,
+    "all_per_user_metrics_match": true,
+    "model_refitted": false
+  },
+  "item_knn": {
+    "source_sha": "c7a0158b07e7181cf2f1ce2e2f01fc71e2886c4c",
+    "config": "configs/item_knn.yaml",
+    "run_id": "m3-itemknn-v5-replay-20261121-04",
+    "attempt_id": "01",
+    "manifest_uri": "artifacts/m3-itemknn-v5-replay-20261121-04/run_id=m3-itemknn-v5-replay-20261121-04/stage=item_knn_development/attempt_id=01/manifest.json",
+    "readback_uri": "artifacts/m3-itemknn-v5-replay-20261121-04/owner-readback.json",
+    "comparison_uri": "artifacts/m3-itemknn-v5-replay-20261121-04/rerun-comparison.json",
+    "readback_status": "passed",
+    "map_at_10": 0.03463319088319089,
+    "recall_at_10": 0.1111111111111111,
+    "catalog_coverage_at_10": 0.033518055058991775,
+    "missing_prediction_users": 0,
+    "all_per_user_metrics_match": true,
+    "all_seven_tables_semantically_equal": true,
+    "comparison_differences": [],
+    "metric_absolute_tolerance": 1e-06,
+    "same_run_control": false
+  },
+  "delivery_verification": {
+    "status": "passed_after_corrected_overlay",
+    "original_input_files": 522,
+    "verified_input_files": 522,
+    "missing_input_files": 0,
+    "history_overlay_zip_sha256": "56c0397ac0fbe3659ebb7ab03112151d6d9cef1e020f2e873980a60b34b1ccb2",
+    "history_overlay_payload_files": 37,
+    "history_overlay_missing_uris_restored": 38,
+    "technical_replay_blocked": false,
+    "consumer_acceptance": "pending_consumer_review"
+  },
+  "recovery_run": {
+    "run_id": "m3-history-popularity-v5-input-recovery-20261121-01",
+    "attempt_id": "01",
+    "status": "passed_readback",
+    "original_m2_files_restored": true,
+    "original_hashes_restored": true,
+    "superseded_by": "m3-history-popularity-v5-rerun-20261121-07",
+    "evidence_uri": "artifacts/m3-history-popularity-v5-input-recovery-20261121-01/recovery-note.json"
+  },
+  "official_comparison": false,
+  "final_test_accessed": false,
+  "cloud_execution": false
+}

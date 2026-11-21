@@ -1,0 +1,42 @@
+# M3 owner review handoff — 21 November 2026
+
+## Request to M1 and M2
+
+M3 has completed the local technical replay for the H03 baseline and the two
+additional methods in `handoff-20261121`. Please review the evidence below and
+reply with either `accepted` or `changes_requested`.
+
+### M2 review
+
+1. Confirm the four-method numbers, denominator, `K=10`, tolerance and missing
+   prediction policy.
+2. Confirm whether the M3 History and ItemKNN replays are semantically correct.
+3. Confirm whether `official_comparison` may be advanced after M1 data review.
+
+### M1 review
+
+1. The H02 v5 Silver/data-cohort acceptance is already recorded as `accepted` in
+   `artifacts/handoffs/M1_TO_M3_H04_20261119.md`; no new cohort rerun is requested.
+2. Confirm the corrected History overlay is readable and complete. M3 verified
+   all 38 paths that were absent from the first receiver attempt.
+3. Review the bounded data/environment profile for report wording.
+
+## Evidence
+
+- Report draft: `docs/ml/m3_report_draft_20261119.md`
+- Slides outline: `docs/ml/m3_slides_outline_20261119.md`
+- Replay report: `docs/ml/m3_additional_methods_replay_20261121.md`
+- Evidence JSON: `docs/ml/evidence/m3_additional_methods_replay_20261121.json`
+- History replay read-back: `artifacts/m3-history-popularity-v5-rerun-20261121-07/readback-01.json`
+- History replay comparison: `artifacts/m3-history-popularity-v5-rerun-20261121-07/rerun-comparison.json`
+- ItemKNN replay comparison: `artifacts/m3-itemknn-v5-replay-20261121-04/rerun-comparison.json`
+- Recovery note: `artifacts/m3-history-popularity-v5-input-recovery-20261121-01/recovery-note.json`
+- Four-method analysis recovery: `artifacts/m3-four-method-analysis-recovery-20261121-01.json`
+- Data/environment profile: `artifacts/m3-data-environment-review-20261121-01/profile.json`
+
+## Current status
+
+Technical replay: **PASS**. Corrected handoff completeness: **PASS** (522/522
+declared ItemKNN inputs are now locally present). `official_comparison=false`
+and `consumer_acceptance=pending_consumer_review` remain unchanged until
+owner/team review is recorded.
