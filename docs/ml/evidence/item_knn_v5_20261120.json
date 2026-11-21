@@ -1,0 +1,452 @@
+{
+  "status": "producer_complete_consumer_pending",
+  "execution_source_sha": "c7a0158b07e7181cf2f1ce2e2f01fc71e2886c4c",
+  "specification_commit": "2bdf24c",
+  "config_sha256": "fa2093c3ccace78331e8cb6a5ebb9a113b21cdf3391820d6af9160799ef58308",
+  "producer_manifest_sha256": "7dadcd78771b8b4208f067716b3bfdb73babd9ffd0055b939cb8cdcd9257f1b6",
+  "preparation_sha256": "a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd",
+  "counts": {
+    "train_users": 2697,
+    "train_interactions": 21331,
+    "candidate_items": 11188,
+    "evaluation_users": 78,
+    "generated_users": 78,
+    "missing_prediction_users": 0,
+    "candidate_pairs": 872664,
+    "fallback_pairs": 780,
+    "recommendation_entries": 780,
+    "cooccurrence_rows": 708970,
+    "expansion_rows": 208661,
+    "graph_edges": 682474,
+    "retained_neighbors": 32312
+  },
+  "official_metrics": {
+    "als": {
+      "missing_prediction_users": 0,
+      "map_at_k": 0.11244403744403744,
+      "recall_at_k": 0.24465811965811968,
+      "k_requested": 10,
+      "k_effective": 10,
+      "candidate_items": 11188,
+      "generated_users": 78,
+      "evaluation_users": 78,
+      "catalog_coverage_at_k": 0.01519485162674294
+    },
+    "popularity": {
+      "missing_prediction_users": 0,
+      "map_at_k": 0.10063085063085064,
+      "recall_at_k": 0.24786324786324784,
+      "k_requested": 10,
+      "k_effective": 10,
+      "candidate_items": 11188,
+      "generated_users": 78,
+      "evaluation_users": 78,
+      "catalog_coverage_at_k": 0.000893814801573114
+    },
+    "history_popularity": {
+      "missing_prediction_users": 0,
+      "map_at_k": 0.1863425925925926,
+      "recall_at_k": 0.34134615384615385,
+      "k_requested": 10,
+      "k_effective": 10,
+      "candidate_items": 11188,
+      "generated_users": 78,
+      "evaluation_users": 78,
+      "catalog_coverage_at_k": 0.03316052913836253
+    },
+    "item_knn": {
+      "missing_prediction_users": 0,
+      "map_at_k": 0.03463319088319089,
+      "recall_at_k": 0.1111111111111111,
+      "k_requested": 10,
+      "k_effective": 10,
+      "candidate_items": 11188,
+      "generated_users": 78,
+      "evaluation_users": 78,
+      "catalog_coverage_at_k": 0.033518055058991775
+    }
+  },
+  "outcomes": {
+    "als": {
+      "seen_label_hits": 14,
+      "unseen_label_hits": 8,
+      "recovered_label_pairs": 22,
+      "users_with_hits": 21,
+      "distinct_recommended_items": 170
+    },
+    "popularity": {
+      "seen_label_hits": 9,
+      "unseen_label_hits": 12,
+      "recovered_label_pairs": 21,
+      "users_with_hits": 21,
+      "distinct_recommended_items": 10
+    },
+    "history_popularity": {
+      "seen_label_hits": 24,
+      "unseen_label_hits": 8,
+      "recovered_label_pairs": 32,
+      "users_with_hits": 31,
+      "distinct_recommended_items": 371
+    },
+    "item_knn": {
+      "seen_label_hits": 5,
+      "unseen_label_hits": 6,
+      "recovered_label_pairs": 11,
+      "users_with_hits": 10,
+      "distinct_recommended_items": 375
+    }
+  },
+  "item_knn_attribution": {
+    "knn": {
+      "entries": 740,
+      "hits": 11
+    },
+    "popularity": {
+      "entries": 40,
+      "hits": 0
+    }
+  },
+  "pairwise_analysis": [
+    {
+      "a": "als",
+      "b": "popularity",
+      "mean_top_k_jaccard": 0.18014918518014483,
+      "differences": {
+        "ap_at_k": {
+          "a_minus_b": 0.01181318681318682,
+          "percentile_95_ci": [
+            -0.03670647639397639,
+            0.05999720187220188
+          ]
+        },
+        "recall_at_k": {
+          "a_minus_b": -0.003205128205128205,
+          "percentile_95_ci": [
+            -0.10042735042735043,
+            0.09401709401709402
+          ]
+        }
+      }
+    },
+    {
+      "a": "als",
+      "b": "history_popularity",
+      "mean_top_k_jaccard": 0.14702143357775646,
+      "differences": {
+        "ap_at_k": {
+          "a_minus_b": -0.07389855514855515,
+          "percentile_95_ci": [
+            -0.12623162138787136,
+            -0.02516025641025641
+          ]
+        },
+        "recall_at_k": {
+          "a_minus_b": -0.09668803418803419,
+          "percentile_95_ci": [
+            -0.18803418803418803,
+            -0.003205128205128205
+          ]
+        }
+      }
+    },
+    {
+      "a": "als",
+      "b": "item_knn",
+      "mean_top_k_jaccard": 0.1470656327169782,
+      "differences": {
+        "ap_at_k": {
+          "a_minus_b": 0.07781084656084657,
+          "percentile_95_ci": [
+            0.015007694851444849,
+            0.14585133038258039
+          ]
+        },
+        "recall_at_k": {
+          "a_minus_b": 0.13354700854700852,
+          "percentile_95_ci": [
+            0.03418803418803419,
+            0.23611111111111108
+          ]
+        }
+      }
+    },
+    {
+      "a": "popularity",
+      "b": "history_popularity",
+      "mean_top_k_jaccard": 0.37867460087036187,
+      "differences": {
+        "ap_at_k": {
+          "a_minus_b": -0.08571174196174194,
+          "percentile_95_ci": [
+            -0.1532311380748881,
+            -0.024078652828652836
+          ]
+        },
+        "recall_at_k": {
+          "a_minus_b": -0.09348290598290598,
+          "percentile_95_ci": [
+            -0.1794871794871795,
+            -0.008012820512820516
+          ]
+        }
+      }
+    },
+    {
+      "a": "popularity",
+      "b": "item_knn",
+      "mean_top_k_jaccard": 0.14205259251698868,
+      "differences": {
+        "ap_at_k": {
+          "a_minus_b": 0.06599765974765977,
+          "percentile_95_ci": [
+            0.008036668192918194,
+            0.12846141127391125
+          ]
+        },
+        "recall_at_k": {
+          "a_minus_b": 0.13675213675213677,
+          "percentile_95_ci": [
+            0.02564102564102564,
+            0.25213675213675213
+          ]
+        }
+      }
+    },
+    {
+      "a": "history_popularity",
+      "b": "item_knn",
+      "mean_top_k_jaccard": 0.09446108454800996,
+      "differences": {
+        "ap_at_k": {
+          "a_minus_b": 0.15170940170940173,
+          "percentile_95_ci": [
+            0.08129985754985754,
+            0.22877759971509967
+          ]
+        },
+        "recall_at_k": {
+          "a_minus_b": 0.23023504273504278,
+          "percentile_95_ci": [
+            0.1266025641025641,
+            0.3392094017094017
+          ]
+        }
+      }
+    }
+  ],
+  "bootstrap": {
+    "samples": 10000,
+    "seed": 42,
+    "resampling_unit": "user",
+    "common_resamples": true,
+    "conditional_on_selected_cohort_and_fitted_models": true,
+    "multiplicity_correction": null
+  },
+  "commands": {
+    "regression-01": {
+      "argv": [
+        "repowise",
+        "distill",
+        "powershell",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "RemoteSigned",
+        "-File",
+        "scripts/verify.ps1",
+        "-Scope",
+        "all"
+      ],
+      "started_at": "2026-11-20T16:02:49.629093+00:00",
+      "duration_seconds": 814.6943357000127,
+      "exit_code": 0,
+      "cwd": "C:\\Big Data Project\\MSIS406.R12.CTTT-FinalProject",
+      "log": "C:\\Big Data Project\\MSIS406.R12.CTTT-FinalProject\\artifacts\\itemknn-implementation-20261120\\control\\regression-01.log"
+    },
+    "delivery-tests-01": {
+      "argv": [
+        "repowise",
+        "distill",
+        "docker",
+        "compose",
+        "run",
+        "--rm",
+        "-T",
+        "dev",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/models/test_item_knn_delivery.py"
+      ],
+      "started_at": "2026-11-20T16:04:59.319969+00:00",
+      "duration_seconds": 3.7160906000062823,
+      "exit_code": 0,
+      "cwd": "C:\\Big Data Project\\MSIS406.R12.CTTT-FinalProject",
+      "log": "C:\\Big Data Project\\MSIS406.R12.CTTT-FinalProject\\artifacts\\itemknn-implementation-20261120\\control\\delivery-tests-01.log"
+    },
+    "producer-01": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "m2-itemknn-v5-20261120",
+        "run",
+        "--rm",
+        "-T",
+        "-e",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "dev",
+        "python",
+        "-m",
+        "models.run_item_knn",
+        "--input",
+        "artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01",
+        "--input-manifest",
+        "artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01/manifest.json",
+        "--output",
+        "artifacts/m2-itemknn-v5-20261120",
+        "--config",
+        "configs/item_knn.yaml",
+        "--run-id",
+        "m2-itemknn-v5-20261120",
+        "--attempt-id",
+        "01",
+        "--code-sha",
+        "c7a0158b07e7181cf2f1ce2e2f01fc71e2886c4c"
+      ],
+      "started_at": "2026-11-20T16:18:07.210767+00:00",
+      "duration_seconds": 104.02345409998088,
+      "exit_code": 0,
+      "cwd": "C:\\Big Data Project\\MSIS406.R12.CTTT-FinalProject\\artifacts\\m2-itemknn-v5-20261120\\attempt-01\\workspace",
+      "log": "C:\\Big Data Project\\MSIS406.R12.CTTT-FinalProject\\artifacts\\itemknn-implementation-20261120\\control\\producer-01.log"
+    },
+    "readback-01": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "m2-itemknn-v5-20261120",
+        "run",
+        "--rm",
+        "-T",
+        "-e",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "dev",
+        "python",
+        "-m",
+        "models.read_item_knn",
+        "--manifest",
+        "artifacts/m2-itemknn-v5-20261120/run_id=m2-itemknn-v5-20261120/stage=item_knn_development/attempt_id=01/manifest.json",
+        "--output",
+        "artifacts/m2-itemknn-v5-20261120/owner-readback.json"
+      ],
+      "started_at": "2026-11-20T16:19:51.288054+00:00",
+      "duration_seconds": 70.25846240000101,
+      "exit_code": 0,
+      "cwd": "C:\\Big Data Project\\MSIS406.R12.CTTT-FinalProject\\artifacts\\m2-itemknn-v5-20261120\\attempt-01\\workspace",
+      "log": "C:\\Big Data Project\\MSIS406.R12.CTTT-FinalProject\\artifacts\\itemknn-implementation-20261120\\control\\readback-01.log"
+    },
+    "analysis-01": {
+      "argv": [
+        "docker",
+        "compose",
+        "-p",
+        "m2-itemknn-v5-20261120",
+        "run",
+        "--rm",
+        "-T",
+        "-e",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "dev",
+        "python",
+        "-m",
+        "models.compare_four_methods",
+        "--baseline-manifest",
+        "artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=als_development/attempt_id=01/manifest.json",
+        "--history-manifest",
+        "artifacts/m2-history-popularity-v5-20261120/run_id=m2-history-popularity-v5-20261120/stage=history_popularity_development/attempt_id=01/manifest.json",
+        "--knn-manifest",
+        "artifacts/m2-itemknn-v5-20261120/run_id=m2-itemknn-v5-20261120/stage=item_knn_development/attempt_id=01/manifest.json",
+        "--output",
+        "artifacts/m2-itemknn-v5-20261120/four-method-analysis.json"
+      ],
+      "started_at": "2026-11-20T16:21:01.603181+00:00",
+      "duration_seconds": 46.004001499997685,
+      "exit_code": 0,
+      "cwd": "C:\\Big Data Project\\MSIS406.R12.CTTT-FinalProject\\artifacts\\m2-itemknn-v5-20261120\\attempt-01\\workspace",
+      "log": "C:\\Big Data Project\\MSIS406.R12.CTTT-FinalProject\\artifacts\\itemknn-implementation-20261120\\control\\analysis-01.log"
+    },
+    "clean-receiver-01": {
+      "argv": [
+        "powershell",
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "RemoteSigned",
+        "-File",
+        "scripts/replay_item_knn.ps1",
+        "-CodeSha",
+        "c7a0158b07e7181cf2f1ce2e2f01fc71e2886c4c",
+        "-ExpectedManifest",
+        "artifacts/m2-itemknn-v5-20261120/run_id=m2-itemknn-v5-20261120/stage=item_knn_development/attempt_id=01/manifest.json",
+        "-DeliveryManifest",
+        "artifacts/m2-itemknn-v5-20261120/delivery.json",
+        "-RunId",
+        "m2-itemknn-cleanreceiver-20261120",
+        "-AttemptId",
+        "01"
+      ],
+      "started_at": "2026-11-20T16:22:46.029041+00:00",
+      "duration_seconds": 222.83038830000442,
+      "exit_code": 0,
+      "cwd": "C:\\Big Data Project\\MSIS406.R12.CTTT-FinalProject\\artifacts\\m2-itemknn-v5-20261120\\attempt-01\\clean-receiver",
+      "log": "C:\\Big Data Project\\MSIS406.R12.CTTT-FinalProject\\artifacts\\itemknn-implementation-20261120\\control\\clean-receiver-01.log"
+    }
+  },
+  "full_regression_passed": 398,
+  "final_delivery_check": {
+    "status": "passed",
+    "verified_files": {
+      "source_files": 275,
+      "input_files": 522,
+      "payload_files": 101
+    },
+    "ZIP_sha256": "cd70ee64546f5d35720c09fc653cb7af7cb180385364e7fa516d372c0078dcc0",
+    "tampered_copy_controls_rejected": [
+      "configs/item_knn.yaml",
+      "artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01/manifest.json",
+      "artifacts/m2-itemknn-v5-20261120/four-method-analysis.json"
+    ],
+    "original_workspaces_verified_files": {
+      "m2-h03-v5-20261119": 722,
+      "m2-history-popularity-v5-20261120": 291
+    },
+    "user_local_changes_preserved": true,
+    "AGENTS_generated_index_line_excluded": true,
+    "M3_independent_replay": false
+  },
+  "final_quality_check": {
+    "argv": [
+      "docker",
+      "compose",
+      "run",
+      "--rm",
+      "-T",
+      "quality"
+    ],
+    "started_at": "2026-11-20T16:17:16.192083+00:00",
+    "duration_seconds": 4.2309310999989975,
+    "exit_code": 0,
+    "cwd": "C:\\Big Data Project\\MSIS406.R12.CTTT-FinalProject",
+    "log": "C:\\Big Data Project\\MSIS406.R12.CTTT-FinalProject\\artifacts\\itemknn-implementation-20261120\\control\\final-quality-02.log"
+  },
+  "additional_delivery_tests_passed": 9,
+  "M3_independent_replay_completed": false,
+  "final_test_data_read": false,
+  "runtime_image_id": "sha256:d23cb6b5cb0634991f2c076690e7dca0f264062180c1e75f0d1848d2e30cece4",
+  "ZIP": {
+    "name": "m2-itemknn-v5-20261120.zip",
+    "bytes": 2113530,
+    "sha256": "cd70ee64546f5d35720c09fc653cb7af7cb180385364e7fa516d372c0078dcc0"
+  },
+  "source_delivery": "Git execution SHA; data-only overlay excludes duplicate repository source"
+}

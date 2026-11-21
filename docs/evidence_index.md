@@ -5,6 +5,7 @@
 | M2 v5 History + Popularity producer | M2 | complete; source `959b812`, run `m2-history-popularity-v5-20261120`, attempt `01`; M3 added-method replay pending | [H03 extension](ml/history_popularity_v5_20261120.md), [M2 evidence](ml/evidence/history_popularity_v5_20261120.json) |
 | M1 receive/read-back and baseline owner-status follow-up — 20 November | M1 | PASS source/input identities, persisted metrics and three-method analysis; M2 baseline accepted declaration received from draft-labelled attachment | [M1 follow-up](person1/evidence/h03-h04-history-review-20261120.json) |
 | H04 added-method replay | M1/M2 provide; M3 executes | inputs/commands/expected results ready; new M3 replay/ACK pending, not covered by baseline or same-run control | [Extension H04](person1/preparation/reproduction/h04_history_popularity_20261120.md) |
+
 | Analytics fixture and boundary tests | M3 | complete | `tests/fixtures/test_silver_analytics_contract.py` |
 | Silver readiness validator | M3 | complete | `src/analytics/silver_readiness.py` |
 | Analytics contract/config validation | M3 | complete locally; pending M1 review | `src/analytics/contract.py`, `configs/analytics.yaml` |
@@ -39,3 +40,9 @@
 Every real-data row must add the reviewed commit SHA, run ID, attempt ID,
 manifest URI, command and validator output. Fixture success is not real-data
 or cloud-scale evidence.
+
+## Additive ItemKNN evidence — 20 November 2026
+
+| Evidence | Owner | Status | Location |
+|---|---|---|---|
+| M2 LSO ItemKNN and four-method comparison | M2; M3 replay pending | producer, separate reconstruction/read-back and clean M2 receiver PASS; independent M3 ACK pending | [H04](ml/item_knn_v5_20261120.md), [evidence](ml/evidence/item_knn_v5_20261120.json) |

@@ -155,3 +155,12 @@ until M2/M1 resend or explicitly account for those files. This decision does not
 set `official_comparison=true`, alter the frozen cohort, or access final-test/cloud
 resources. Evidence: `docs/ml/m3_additional_methods_replay_20261121.md` and
 `docs/ml/evidence/m3_additional_methods_replay_20261121.json`.
+## SCOPE-003 ? 20 November 2026: M2 LSO ItemKNN extension
+
+User-authorized following M1 delegation. One fixed additive development model,
+config `configs/item_knn.yaml`; [prospective specification and analysis plan](ml/item_knn_specification.md).
+Freeze binary peer-only denominator-regularized cosine, lambda 10, late per-user/source
+top-50, integer similarity quantization at 1e-9 and duplicate-free weighted-popularity
+fallback. Preserve H03/protocol/population and historical attempts. M2 implements,
+validates and publishes; M3 independent replay/ACK follows handoff. Roll back by
+excluding the additive method, without deleting evidence. No cloud/final test/tuning.
