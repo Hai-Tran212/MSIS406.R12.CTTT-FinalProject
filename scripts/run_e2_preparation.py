@@ -47,8 +47,8 @@ def host_state():
       cpu = @(Get-CimInstance Win32_Processor | Select-Object Name,
         NumberOfCores,NumberOfLogicalProcessors,LoadPercentage);
       memory = (Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory;
-      battery = @(Get-CimInstance Win32_Battery | Select-Object
-        BatteryStatus,EstimatedChargeRemaining);
+      battery = @(Get-CimInstance Win32_Battery |
+        Select-Object BatteryStatus,EstimatedChargeRemaining);
       power_scheme = (powercfg /getactivescheme | Out-String).Trim();
       os = (Get-CimInstance Win32_OperatingSystem).Caption;
       free_disk_bytes = (Get-Volume -DriveLetter C).SizeRemaining
