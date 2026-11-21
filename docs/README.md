@@ -42,4 +42,4 @@ Raw data và output local nằm ngoài tài liệu versioned.
 
 | Contribution | Documents |
 |---|---|
-| M2 fixed-workload local concurrency measurements | [English results and limitations](ml/e2_preparation_results_20261122.md), [frozen protocol](ml/e2_preparation_protocol_20261121.md), [per-run evidence](ml/evidence/e2_preparation_threads_20261122.json) |
+| M2 fixed-workload local concurrency measurements | [M2 → M3 handoff](ml/e2_m2_to_m3_handoff_20261122.md), [English results and limitations](ml/e2_preparation_results_20261122.md), [frozen protocol](ml/e2_preparation_protocol_20261121.md), [per-run evidence](ml/evidence/e2_preparation_threads_20261122.json) |

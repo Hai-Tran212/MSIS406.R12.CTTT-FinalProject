@@ -179,3 +179,26 @@ This resolves the local delivery-integrity gap and supersedes the earlier
 recovery-only boundary. It does not change `official_comparison` or
 `consumer_acceptance`: M2 ML-semantics/tolerance review and team acceptance are
 still required. No cloud or final-test access was used.
+
+## E2-001 — completed preparation concurrency experiment and publication, 22 November 2026
+
+The user authorized M2 to execute the optional E2 experiment with a frozen
+profile and to publish the results for M3's report integration. M2 used unchanged
+pipeline source `9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e` and committed
+measurement helpers at `ca0d2a02c569d4746b6e272c070dd866a4064538`. Both arms fixed
+default parallelism 4, SQL shuffle partitions 4, AQE disabled, UTC and a 1 GiB
+driver heap; only local task concurrency changed. The existing Balanced power
+scheme was retained and disclosed, with background load/temperature limitations.
+
+Two preflights and eight measured executions completed; every persisted output
+table matched H03. Observed ratio-of-median speedups are 1.446× for the complete
+stage call and 1.400× for the full Docker command. This is descriptive single-
+laptop preparation evidence, not model tuning, final-test access, a new data
+cohort or a scalability result. Keep receipt/stage-call/command timer scopes
+separate; outside-stage share is not a serial fraction.
+
+M2 integrated main before publication, preserved local work and kept historical
+receipts unchanged. Raw outputs stay ignored. [Handoff](ml/e2_m2_to_m3_handoff_20261122.md)
+and [evidence](ml/evidence/e2_preparation_threads_20261122.json) are ready for M3.
+M3 report integration and separate ML/owner acceptance remain distinct. Rollback
+is to omit the optional E2 subsection while retaining its source and evidence.

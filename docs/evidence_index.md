@@ -41,6 +41,12 @@ Every real-data row must add the reviewed commit SHA, run ID, attempt ID,
 manifest URI, command and validator output. Fixture success is not real-data
 or cloud-scale evidence.
 
+## E2 preparation concurrency — 22 November 2026
+
+| Evidence | Owner | Status | Location |
+|---|---|---|---|
+| Fixed H02 v5 preparation, local task concurrency 1 vs 2 | M2 producer; M3 report integration | Completed: two excluded preflights + eight measured runs; all 50 output tables equal H03; stage-call speedup 1.446×, command-wall speedup 1.400×; separate ML owner gates unchanged | [M2 → M3 handoff](ml/e2_m2_to_m3_handoff_20261122.md), [English results](ml/e2_preparation_results_20261122.md), [per-run evidence](ml/evidence/e2_preparation_threads_20261122.json), [delivery identities](ml/evidence/e2_handoff_20261122.json) |
+
 ## Additive ItemKNN evidence — 20 November 2026
 
 | Evidence | Owner | Status | Location |

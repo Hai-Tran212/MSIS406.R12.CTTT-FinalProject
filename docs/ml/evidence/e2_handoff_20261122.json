@@ -1,0 +1,77 @@
+{
+  "kind": "M2_to_M3_E2_documentation_handoff",
+  "date": "2026-11-22",
+  "branch": "m2/m02-evaluation-contract",
+  "producer_status": "completed",
+  "consumer_status": "report_integration_requested",
+  "integrated_main": "7d6f98bb71f40d972f10862c5e6d9fa1d1a6e2e4",
+  "integration_commit": "8df11b95836707751088d147401219608f31514b",
+  "measurement_source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+  "measurement_helper_sha": "ca0d2a02c569d4746b6e272c070dd866a4064538",
+  "asset_hash_domain": "Exact Git blob bytes at asset commit; Windows checkout CRLF translation is not part of this hash domain",
+  "assets": [
+    {
+      "path": "docs/ml/e2_preparation_results_20261122.md",
+      "commit": "14241462872893b7a36b9c9d5f3bedb2a5c83bac",
+      "sha256": "88e9c561e8635b42616b214fc567be0b627bd940d6cef10c4b56b4513be53e81",
+      "bytes": 10352
+    },
+    {
+      "path": "docs/ml/e2_preparation_protocol_20261121.md",
+      "commit": "14241462872893b7a36b9c9d5f3bedb2a5c83bac",
+      "sha256": "d9108834f604554ccf3c511e00a28d8ec54445c8a85eae427630ca480961e123",
+      "bytes": 5868
+    },
+    {
+      "path": "docs/ml/evidence/e2_preparation_threads_20261122.json",
+      "commit": "14241462872893b7a36b9c9d5f3bedb2a5c83bac",
+      "sha256": "2ffd113f5f79f55f36011c1c18314547dd1148ea9a54402491c438c2421fed1d",
+      "bytes": 38915
+    },
+    {
+      "path": "docs/ml/figures/e2_preparation_threads_20261122.png",
+      "commit": "14241462872893b7a36b9c9d5f3bedb2a5c83bac",
+      "sha256": "0dcdbd5c79de95d6083486f51a30491ba3ba11c9ae8e40868de3afa9310e4bd4",
+      "bytes": 87860
+    },
+    {
+      "path": "docs/ml/figures/e2_preparation_threads_20261122.svg",
+      "commit": "14241462872893b7a36b9c9d5f3bedb2a5c83bac",
+      "sha256": "a21282f22f2bb9aca468824b9f6177bf3fe5e50869c2ab405ea6ce87920a070f",
+      "bytes": 30986
+    },
+    {
+      "path": "configs/experiments/e2_preparation_threads.json",
+      "commit": "14241462872893b7a36b9c9d5f3bedb2a5c83bac",
+      "sha256": "df39c30e99736d35af1661cb530ea3dea226e4cf88bbef2789f82b9f66c68546",
+      "bytes": 2590
+    },
+    {
+      "path": "scripts/e2_preparation.py",
+      "commit": "14241462872893b7a36b9c9d5f3bedb2a5c83bac",
+      "sha256": "802342b44311d83ab1305bc4698c2992d6fceb37ab5fe03d60eed932f446823f",
+      "bytes": 8045
+    },
+    {
+      "path": "scripts/run_e2_preparation.py",
+      "commit": "14241462872893b7a36b9c9d5f3bedb2a5c83bac",
+      "sha256": "ebe4efe05cd0704d2a8083a316566d46f7e3e31c80075bdfe17bcf053c930866",
+      "bytes": 16190
+    },
+    {
+      "path": "scripts/plot_e2_preparation.py",
+      "commit": "14241462872893b7a36b9c9d5f3bedb2a5c83bac",
+      "sha256": "93d675c238a19f7bbf3170364447908156984961eba45ab29c3c658e33203f21",
+      "bytes": 2828
+    },
+    {
+      "path": "tests/experiments/test_e2_preparation.py",
+      "commit": "14241462872893b7a36b9c9d5f3bedb2a5c83bac",
+      "sha256": "e423ab22a4e18cca6278b87147f76ab357d0373a41a6f0b2eb54a6ea5e8f322b",
+      "bytes": 1801
+    }
+  ],
+  "large_dataset_or_model_payload_committed": false,
+  "separate_history_canonical_receipt_review": "pending; run m3-history-popularity-v5-rerun-20261121-07 / attempt 01",
+  "official_acceptance_flags_modified": false
+}
