@@ -4,6 +4,7 @@
 *.yaml text eol=lf
 *.yml text eol=lf
 *.toml text eol=lf
+configs/experiments/e2_preparation_threads.json text eol=lf
 # Embedded newlines in synthetic CSV fields are part of the hash contract.
 tests/fixtures/*.csv text eol=lf
 Dockerfile text eol=lf

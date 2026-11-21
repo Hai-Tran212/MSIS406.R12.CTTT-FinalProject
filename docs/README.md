@@ -37,3 +37,9 @@ Raw data và output local nằm ngoài tài liệu versioned.
 | Contribution | Documents |
 |---|---|
 | M2 ItemKNN + four-method report | [Technical handoff](ml/item_knn_v5_20261120.md), [English manuscript](ml/four_method_comparison_20261120.md), [fixed specification](ml/item_knn_specification.md) |
+
+## E2 local preparation experiment — 22 November 2026
+
+| Contribution | Documents |
+|---|---|
+| M2 fixed-workload local concurrency measurements | [English results and limitations](ml/e2_preparation_results_20261122.md), [frozen protocol](ml/e2_preparation_protocol_20261121.md), [per-run evidence](ml/evidence/e2_preparation_threads_20261122.json) |

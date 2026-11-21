@@ -1,0 +1,1186 @@
+{
+  "acceptance_scope": "M2 producer experiment; not M3 independent replay or owner ACK",
+  "audited_at": "2026-11-21T17:18:26.377088+00:00",
+  "campaign": "artifacts/e2-prep-threads-20261121/attempt-02",
+  "equivalence": {
+    "reference": {
+      "bytes": 70481,
+      "sha256": "a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd"
+    },
+    "runs": [
+      {
+        "outputs_equivalent": true,
+        "run_id": "e2-prep-20261121-warmup-01-a",
+        "tables": {
+          "development_labels": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "evaluation_users": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "item_mapping": {
+            "multiset_equal": true,
+            "rows": 11188
+          },
+          "train_interactions": {
+            "multiset_equal": true,
+            "rows": 21331
+          },
+          "user_mapping": {
+            "multiset_equal": true,
+            "rows": 2697
+          }
+        }
+      },
+      {
+        "outputs_equivalent": true,
+        "run_id": "e2-prep-20261121-warmup-02-b",
+        "tables": {
+          "development_labels": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "evaluation_users": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "item_mapping": {
+            "multiset_equal": true,
+            "rows": 11188
+          },
+          "train_interactions": {
+            "multiset_equal": true,
+            "rows": 21331
+          },
+          "user_mapping": {
+            "multiset_equal": true,
+            "rows": 2697
+          }
+        }
+      },
+      {
+        "outputs_equivalent": true,
+        "run_id": "e2-prep-20261121-measured-01-a",
+        "tables": {
+          "development_labels": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "evaluation_users": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "item_mapping": {
+            "multiset_equal": true,
+            "rows": 11188
+          },
+          "train_interactions": {
+            "multiset_equal": true,
+            "rows": 21331
+          },
+          "user_mapping": {
+            "multiset_equal": true,
+            "rows": 2697
+          }
+        }
+      },
+      {
+        "outputs_equivalent": true,
+        "run_id": "e2-prep-20261121-measured-02-b",
+        "tables": {
+          "development_labels": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "evaluation_users": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "item_mapping": {
+            "multiset_equal": true,
+            "rows": 11188
+          },
+          "train_interactions": {
+            "multiset_equal": true,
+            "rows": 21331
+          },
+          "user_mapping": {
+            "multiset_equal": true,
+            "rows": 2697
+          }
+        }
+      },
+      {
+        "outputs_equivalent": true,
+        "run_id": "e2-prep-20261121-measured-03-b",
+        "tables": {
+          "development_labels": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "evaluation_users": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "item_mapping": {
+            "multiset_equal": true,
+            "rows": 11188
+          },
+          "train_interactions": {
+            "multiset_equal": true,
+            "rows": 21331
+          },
+          "user_mapping": {
+            "multiset_equal": true,
+            "rows": 2697
+          }
+        }
+      },
+      {
+        "outputs_equivalent": true,
+        "run_id": "e2-prep-20261121-measured-04-a",
+        "tables": {
+          "development_labels": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "evaluation_users": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "item_mapping": {
+            "multiset_equal": true,
+            "rows": 11188
+          },
+          "train_interactions": {
+            "multiset_equal": true,
+            "rows": 21331
+          },
+          "user_mapping": {
+            "multiset_equal": true,
+            "rows": 2697
+          }
+        }
+      },
+      {
+        "outputs_equivalent": true,
+        "run_id": "e2-prep-20261121-measured-05-b",
+        "tables": {
+          "development_labels": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "evaluation_users": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "item_mapping": {
+            "multiset_equal": true,
+            "rows": 11188
+          },
+          "train_interactions": {
+            "multiset_equal": true,
+            "rows": 21331
+          },
+          "user_mapping": {
+            "multiset_equal": true,
+            "rows": 2697
+          }
+        }
+      },
+      {
+        "outputs_equivalent": true,
+        "run_id": "e2-prep-20261121-measured-06-a",
+        "tables": {
+          "development_labels": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "evaluation_users": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "item_mapping": {
+            "multiset_equal": true,
+            "rows": 11188
+          },
+          "train_interactions": {
+            "multiset_equal": true,
+            "rows": 21331
+          },
+          "user_mapping": {
+            "multiset_equal": true,
+            "rows": 2697
+          }
+        }
+      },
+      {
+        "outputs_equivalent": true,
+        "run_id": "e2-prep-20261121-measured-07-a",
+        "tables": {
+          "development_labels": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "evaluation_users": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "item_mapping": {
+            "multiset_equal": true,
+            "rows": 11188
+          },
+          "train_interactions": {
+            "multiset_equal": true,
+            "rows": 21331
+          },
+          "user_mapping": {
+            "multiset_equal": true,
+            "rows": 2697
+          }
+        }
+      },
+      {
+        "outputs_equivalent": true,
+        "run_id": "e2-prep-20261121-measured-08-b",
+        "tables": {
+          "development_labels": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "evaluation_users": {
+            "multiset_equal": true,
+            "rows": 78
+          },
+          "item_mapping": {
+            "multiset_equal": true,
+            "rows": 11188
+          },
+          "train_interactions": {
+            "multiset_equal": true,
+            "rows": 21331
+          },
+          "user_mapping": {
+            "multiset_equal": true,
+            "rows": 2697
+          }
+        }
+      }
+    ],
+    "runtime": {
+      "default_parallelism": 4,
+      "driver_memory": "1g",
+      "hostname": "0d0a4c68f5ae",
+      "java": "11.0.29",
+      "jvm_max_heap_bytes": 1073741824,
+      "jvm_name": "18@0d0a4c68f5ae",
+      "master": "local[2]",
+      "pid": 6,
+      "python": "3.11.14",
+      "spark": "3.5.3",
+      "spark_conf": {
+        "spark.default.parallelism": "4",
+        "spark.sql.adaptive.enabled": "false",
+        "spark.sql.session.timeZone": "UTC",
+        "spark.sql.shuffle.partitions": "4"
+      }
+    },
+    "status": "completed"
+  },
+  "execution_identity": {
+    "helper_commit": "ca0d2a02c569d4746b6e272c070dd866a4064538",
+    "host": {
+      "battery": [
+        {
+          "BatteryStatus": 2,
+          "EstimatedChargeRemaining": 94
+        }
+      ],
+      "cpu": [
+        {
+          "LoadPercentage": 59,
+          "Name": "13th Gen Intel(R) Core(TM) i5-1335U",
+          "NumberOfCores": 10,
+          "NumberOfLogicalProcessors": 12
+        }
+      ],
+      "docker": {
+        "KernelVersion": "6.18.58.1-microsoft-standard-WSL2",
+        "MemTotal": 8162918400,
+        "NCPU": 12,
+        "OperatingSystem": "Docker Desktop",
+        "ServerVersion": "29.9.2"
+      },
+      "free_disk_bytes": 10962313216,
+      "memory": 16845541376,
+      "os": "Microsoft Windows 10 Pro",
+      "power_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+      "recorded_at": "2026-11-21T16:57:01.921135+00:00"
+    },
+    "image": "sha256:d23cb6b5cb0634991f2c076690e7dca0f264062180c1e75f0d1848d2e30cece4",
+    "profile_identity": {
+      "bytes": 2590,
+      "sha256": "df39c30e99736d35af1661cb530ea3dea226e4cf88bbef2789f82b9f66c68546"
+    }
+  },
+  "expected_counts": {
+    "both_cold_pairs": 12,
+    "cold_item_pairs": 41,
+    "cold_items": 40,
+    "cold_user_pairs": 83,
+    "cold_users": 65,
+    "development_holdout_events": 22785,
+    "distinct_purchase_pairs": 212,
+    "eligible_pairs": 100,
+    "evaluation_users": 78,
+    "excluded_label_users": 81,
+    "input_silver_events": 60925,
+    "purchase_events": 267,
+    "raw_label_items": 174,
+    "raw_label_users": 159,
+    "train_events": 38140,
+    "train_interactions": 21331,
+    "train_items": 11188,
+    "train_users": 2697,
+    "weighted_train_events": 38140
+  },
+  "experiment": "E2 fixed H02 v5 preparation, local task concurrency",
+  "helper_identities": {
+    "configs/experiments/e2_preparation_threads.json": {
+      "bytes": 2590,
+      "sha256": "df39c30e99736d35af1661cb530ea3dea226e4cf88bbef2789f82b9f66c68546"
+    },
+    "scripts/e2_preparation.py": {
+      "bytes": 8045,
+      "sha256": "802342b44311d83ab1305bc4698c2992d6fceb37ab5fe03d60eed932f446823f"
+    },
+    "scripts/run_e2_preparation.py": {
+      "bytes": 16190,
+      "sha256": "ebe4efe05cd0704d2a8083a316566d46f7e3e31c80075bdfe17bcf053c930866"
+    }
+  },
+  "host_after": {
+    "battery": [
+      {
+        "BatteryStatus": 2,
+        "EstimatedChargeRemaining": 94
+      }
+    ],
+    "cpu": [
+      {
+        "LoadPercentage": 18,
+        "Name": "13th Gen Intel(R) Core(TM) i5-1335U",
+        "NumberOfCores": 10,
+        "NumberOfLogicalProcessors": 12
+      }
+    ],
+    "docker": {
+      "KernelVersion": "6.18.58.1-microsoft-standard-WSL2",
+      "MemTotal": 8162918400,
+      "NCPU": 12,
+      "OperatingSystem": "Docker Desktop",
+      "ServerVersion": "29.9.2"
+    },
+    "free_disk_bytes": 10952249344,
+    "memory": 16845541376,
+    "os": "Microsoft Windows 10 Pro",
+    "power_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "recorded_at": "2026-11-21T17:16:41.453082+00:00"
+  },
+  "independent_postcheck": {
+    "all_timers_recomputed_from_raw_command_records": true,
+    "archived_source_files_unchanged": 239,
+    "distinct_observed_container_hostnames": 10,
+    "frozen_helpers_match_execution_commit": true,
+    "journal_note": "observations.jsonl contains provisional records before semantic verification; final observations.json/CSV supersede provisional validity flags",
+    "reference_files_rechecked_in_original_and_snapshot": 199,
+    "setup_attempt_01": "Windows metadata command failed before any Spark run; retained, no observations replaced",
+    "status": "PASS",
+    "summary_recomputed_independently": true
+  },
+  "input": {
+    "bytes": 6945293,
+    "selected_files": 180,
+    "silver_manifest_sha256": "db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1"
+  },
+  "observations": [
+    {
+      "arm": "A",
+      "command_started_at": "2026-11-21T16:57:01.944224+00:00",
+      "command_wall_s": 72.13393320000614,
+      "counts": {
+        "both_cold_pairs": 12,
+        "cold_item_pairs": 41,
+        "cold_items": 40,
+        "cold_user_pairs": 83,
+        "cold_users": 65,
+        "development_holdout_events": 22785,
+        "distinct_purchase_pairs": 212,
+        "eligible_pairs": 100,
+        "evaluation_users": 78,
+        "excluded_label_users": 81,
+        "input_silver_events": 60925,
+        "purchase_events": 267,
+        "raw_label_items": 174,
+        "raw_label_users": 159,
+        "train_events": 38140,
+        "train_interactions": 21331,
+        "train_items": 11188,
+        "train_users": 2697,
+        "weighted_train_events": 38140
+      },
+      "exit_code": 0,
+      "helper": {
+        "bytes": 8045,
+        "sha256": "802342b44311d83ab1305bc4698c2992d6fceb37ab5fe03d60eed932f446823f"
+      },
+      "manifest": "/workspace/artifacts/e2-prep-threads-20261121/outputs/run_id=e2-prep-20261121-warmup-01-a/stage=ml_preparation/attempt_id=01/manifest.json",
+      "order_index": 1,
+      "outputs_equivalent": true,
+      "outside_stage_s": 6.899949223006104,
+      "outside_stage_share": 0.09565469283193775,
+      "phase": "warmup",
+      "profile": {
+        "bytes": 2590,
+        "sha256": "df39c30e99736d35af1661cb530ea3dea226e4cf88bbef2789f82b9f66c68546"
+      },
+      "receipt_duration_s": 55.16787118600001,
+      "run_id": "e2-prep-20261121-warmup-01-a",
+      "runtime": {
+        "default_parallelism": 4,
+        "driver_memory": "1g",
+        "hostname": "fb9c5fae1efd",
+        "java": "11.0.29",
+        "jvm_max_heap_bytes": 1073741824,
+        "jvm_name": "19@fb9c5fae1efd",
+        "master": "local[1]",
+        "pid": 7,
+        "python": "3.11.14",
+        "spark": "3.5.3",
+        "spark_conf": {
+          "spark.default.parallelism": "4",
+          "spark.sql.adaptive.enabled": "false",
+          "spark.sql.session.timeZone": "UTC",
+          "spark.sql.shuffle.partitions": "4"
+        }
+      },
+      "source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+      "stage_call_s": 65.23398397700004,
+      "started_at": "2026-11-21T16:57:04.121726+00:00",
+      "status": "completed"
+    },
+    {
+      "arm": "B",
+      "command_started_at": "2026-11-21T16:58:14.085064+00:00",
+      "command_wall_s": 49.42700379999587,
+      "counts": {
+        "both_cold_pairs": 12,
+        "cold_item_pairs": 41,
+        "cold_items": 40,
+        "cold_user_pairs": 83,
+        "cold_users": 65,
+        "development_holdout_events": 22785,
+        "distinct_purchase_pairs": 212,
+        "eligible_pairs": 100,
+        "evaluation_users": 78,
+        "excluded_label_users": 81,
+        "input_silver_events": 60925,
+        "purchase_events": 267,
+        "raw_label_items": 174,
+        "raw_label_users": 159,
+        "train_events": 38140,
+        "train_interactions": 21331,
+        "train_items": 11188,
+        "train_users": 2697,
+        "weighted_train_events": 38140
+      },
+      "exit_code": 0,
+      "helper": {
+        "bytes": 8045,
+        "sha256": "802342b44311d83ab1305bc4698c2992d6fceb37ab5fe03d60eed932f446823f"
+      },
+      "manifest": "/workspace/artifacts/e2-prep-threads-20261121/outputs/run_id=e2-prep-20261121-warmup-02-b/stage=ml_preparation/attempt_id=01/manifest.json",
+      "order_index": 2,
+      "outputs_equivalent": true,
+      "outside_stage_s": 5.075232939995885,
+      "outside_stage_share": 0.10268137960643103,
+      "phase": "warmup",
+      "profile": {
+        "bytes": 2590,
+        "sha256": "df39c30e99736d35af1661cb530ea3dea226e4cf88bbef2789f82b9f66c68546"
+      },
+      "receipt_duration_s": 34.43559910199997,
+      "run_id": "e2-prep-20261121-warmup-02-b",
+      "runtime": {
+        "default_parallelism": 4,
+        "driver_memory": "1g",
+        "hostname": "11af562ffb96",
+        "java": "11.0.29",
+        "jvm_max_heap_bytes": 1073741824,
+        "jvm_name": "19@11af562ffb96",
+        "master": "local[2]",
+        "pid": 7,
+        "python": "3.11.14",
+        "spark": "3.5.3",
+        "spark_conf": {
+          "spark.default.parallelism": "4",
+          "spark.sql.adaptive.enabled": "false",
+          "spark.sql.session.timeZone": "UTC",
+          "spark.sql.shuffle.partitions": "4"
+        }
+      },
+      "source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+      "stage_call_s": 44.35177085999999,
+      "started_at": "2026-11-21T16:58:15.386117+00:00",
+      "status": "completed"
+    },
+    {
+      "arm": "A",
+      "command_started_at": "2026-11-21T17:00:38.917142+00:00",
+      "command_wall_s": 70.98074200001429,
+      "counts": {
+        "both_cold_pairs": 12,
+        "cold_item_pairs": 41,
+        "cold_items": 40,
+        "cold_user_pairs": 83,
+        "cold_users": 65,
+        "development_holdout_events": 22785,
+        "distinct_purchase_pairs": 212,
+        "eligible_pairs": 100,
+        "evaluation_users": 78,
+        "excluded_label_users": 81,
+        "input_silver_events": 60925,
+        "purchase_events": 267,
+        "raw_label_items": 174,
+        "raw_label_users": 159,
+        "train_events": 38140,
+        "train_interactions": 21331,
+        "train_items": 11188,
+        "train_users": 2697,
+        "weighted_train_events": 38140
+      },
+      "exit_code": 0,
+      "helper": {
+        "bytes": 8045,
+        "sha256": "802342b44311d83ab1305bc4698c2992d6fceb37ab5fe03d60eed932f446823f"
+      },
+      "manifest": "/workspace/artifacts/e2-prep-threads-20261121/outputs/run_id=e2-prep-20261121-measured-01-a/stage=ml_preparation/attempt_id=01/manifest.json",
+      "order_index": 1,
+      "outputs_equivalent": true,
+      "outside_stage_s": 4.682880618014337,
+      "outside_stage_share": 0.06597395978212506,
+      "phase": "measured",
+      "profile": {
+        "bytes": 2590,
+        "sha256": "df39c30e99736d35af1661cb530ea3dea226e4cf88bbef2789f82b9f66c68546"
+      },
+      "receipt_duration_s": 56.21713373700004,
+      "run_id": "e2-prep-20261121-measured-01-a",
+      "runtime": {
+        "default_parallelism": 4,
+        "driver_memory": "1g",
+        "hostname": "88aab733d6c3",
+        "java": "11.0.29",
+        "jvm_max_heap_bytes": 1073741824,
+        "jvm_name": "19@88aab733d6c3",
+        "master": "local[1]",
+        "pid": 7,
+        "python": "3.11.14",
+        "spark": "3.5.3",
+        "spark_conf": {
+          "spark.default.parallelism": "4",
+          "spark.sql.adaptive.enabled": "false",
+          "spark.sql.session.timeZone": "UTC",
+          "spark.sql.shuffle.partitions": "4"
+        }
+      },
+      "source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+      "stage_call_s": 66.29786138199995,
+      "started_at": "2026-11-21T17:00:40.255852+00:00",
+      "status": "completed"
+    },
+    {
+      "arm": "B",
+      "command_started_at": "2026-11-21T17:02:34.905993+00:00",
+      "command_wall_s": 49.92735620000167,
+      "counts": {
+        "both_cold_pairs": 12,
+        "cold_item_pairs": 41,
+        "cold_items": 40,
+        "cold_user_pairs": 83,
+        "cold_users": 65,
+        "development_holdout_events": 22785,
+        "distinct_purchase_pairs": 212,
+        "eligible_pairs": 100,
+        "evaluation_users": 78,
+        "excluded_label_users": 81,
+        "input_silver_events": 60925,
+        "purchase_events": 267,
+        "raw_label_items": 174,
+        "raw_label_users": 159,
+        "train_events": 38140,
+        "train_interactions": 21331,
+        "train_items": 11188,
+        "train_users": 2697,
+        "weighted_train_events": 38140
+      },
+      "exit_code": 0,
+      "helper": {
+        "bytes": 8045,
+        "sha256": "802342b44311d83ab1305bc4698c2992d6fceb37ab5fe03d60eed932f446823f"
+      },
+      "manifest": "/workspace/artifacts/e2-prep-threads-20261121/outputs/run_id=e2-prep-20261121-measured-02-b/stage=ml_preparation/attempt_id=01/manifest.json",
+      "order_index": 2,
+      "outputs_equivalent": true,
+      "outside_stage_s": 4.9807027130016195,
+      "outside_stage_share": 0.09975899170486126,
+      "phase": "measured",
+      "profile": {
+        "bytes": 2590,
+        "sha256": "df39c30e99736d35af1661cb530ea3dea226e4cf88bbef2789f82b9f66c68546"
+      },
+      "receipt_duration_s": 34.97167359000002,
+      "run_id": "e2-prep-20261121-measured-02-b",
+      "runtime": {
+        "default_parallelism": 4,
+        "driver_memory": "1g",
+        "hostname": "282e336fbb69",
+        "java": "11.0.29",
+        "jvm_max_heap_bytes": 1073741824,
+        "jvm_name": "19@282e336fbb69",
+        "master": "local[2]",
+        "pid": 7,
+        "python": "3.11.14",
+        "spark": "3.5.3",
+        "spark_conf": {
+          "spark.default.parallelism": "4",
+          "spark.sql.adaptive.enabled": "false",
+          "spark.sql.session.timeZone": "UTC",
+          "spark.sql.shuffle.partitions": "4"
+        }
+      },
+      "source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+      "stage_call_s": 44.94665348700005,
+      "started_at": "2026-11-21T17:02:36.252778+00:00",
+      "status": "completed"
+    },
+    {
+      "arm": "B",
+      "command_started_at": "2026-11-21T17:04:09.841272+00:00",
+      "command_wall_s": 50.00439119999646,
+      "counts": {
+        "both_cold_pairs": 12,
+        "cold_item_pairs": 41,
+        "cold_items": 40,
+        "cold_user_pairs": 83,
+        "cold_users": 65,
+        "development_holdout_events": 22785,
+        "distinct_purchase_pairs": 212,
+        "eligible_pairs": 100,
+        "evaluation_users": 78,
+        "excluded_label_users": 81,
+        "input_silver_events": 60925,
+        "purchase_events": 267,
+        "raw_label_items": 174,
+        "raw_label_users": 159,
+        "train_events": 38140,
+        "train_interactions": 21331,
+        "train_items": 11188,
+        "train_users": 2697,
+        "weighted_train_events": 38140
+      },
+      "exit_code": 0,
+      "helper": {
+        "bytes": 8045,
+        "sha256": "802342b44311d83ab1305bc4698c2992d6fceb37ab5fe03d60eed932f446823f"
+      },
+      "manifest": "/workspace/artifacts/e2-prep-threads-20261121/outputs/run_id=e2-prep-20261121-measured-03-b/stage=ml_preparation/attempt_id=01/manifest.json",
+      "order_index": 3,
+      "outputs_equivalent": true,
+      "outside_stage_s": 5.082739468996465,
+      "outside_stage_share": 0.10164586243371411,
+      "phase": "measured",
+      "profile": {
+        "bytes": 2590,
+        "sha256": "df39c30e99736d35af1661cb530ea3dea226e4cf88bbef2789f82b9f66c68546"
+      },
+      "receipt_duration_s": 35.07872583800008,
+      "run_id": "e2-prep-20261121-measured-03-b",
+      "runtime": {
+        "default_parallelism": 4,
+        "driver_memory": "1g",
+        "hostname": "e9f7ef03b547",
+        "java": "11.0.29",
+        "jvm_max_heap_bytes": 1073741824,
+        "jvm_name": "19@e9f7ef03b547",
+        "master": "local[2]",
+        "pid": 7,
+        "python": "3.11.14",
+        "spark": "3.5.3",
+        "spark_conf": {
+          "spark.default.parallelism": "4",
+          "spark.sql.adaptive.enabled": "false",
+          "spark.sql.session.timeZone": "UTC",
+          "spark.sql.shuffle.partitions": "4"
+        }
+      },
+      "source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+      "stage_call_s": 44.921651731,
+      "started_at": "2026-11-21T17:04:11.221131+00:00",
+      "status": "completed"
+    },
+    {
+      "arm": "A",
+      "command_started_at": "2026-11-21T17:05:44.854155+00:00",
+      "command_wall_s": 69.3671130000148,
+      "counts": {
+        "both_cold_pairs": 12,
+        "cold_item_pairs": 41,
+        "cold_items": 40,
+        "cold_user_pairs": 83,
+        "cold_users": 65,
+        "development_holdout_events": 22785,
+        "distinct_purchase_pairs": 212,
+        "eligible_pairs": 100,
+        "evaluation_users": 78,
+        "excluded_label_users": 81,
+        "input_silver_events": 60925,
+        "purchase_events": 267,
+        "raw_label_items": 174,
+        "raw_label_users": 159,
+        "train_events": 38140,
+        "train_interactions": 21331,
+        "train_items": 11188,
+        "train_users": 2697,
+        "weighted_train_events": 38140
+      },
+      "exit_code": 0,
+      "helper": {
+        "bytes": 8045,
+        "sha256": "802342b44311d83ab1305bc4698c2992d6fceb37ab5fe03d60eed932f446823f"
+      },
+      "manifest": "/workspace/artifacts/e2-prep-threads-20261121/outputs/run_id=e2-prep-20261121-measured-04-a/stage=ml_preparation/attempt_id=01/manifest.json",
+      "order_index": 4,
+      "outputs_equivalent": true,
+      "outside_stage_s": 4.824768666014847,
+      "outside_stage_share": 0.06955412236939741,
+      "phase": "measured",
+      "profile": {
+        "bytes": 2590,
+        "sha256": "df39c30e99736d35af1661cb530ea3dea226e4cf88bbef2789f82b9f66c68546"
+      },
+      "receipt_duration_s": 54.14199070400002,
+      "run_id": "e2-prep-20261121-measured-04-a",
+      "runtime": {
+        "default_parallelism": 4,
+        "driver_memory": "1g",
+        "hostname": "7e911477302c",
+        "java": "11.0.29",
+        "jvm_max_heap_bytes": 1073741824,
+        "jvm_name": "19@7e911477302c",
+        "master": "local[1]",
+        "pid": 7,
+        "python": "3.11.14",
+        "spark": "3.5.3",
+        "spark_conf": {
+          "spark.default.parallelism": "4",
+          "spark.sql.adaptive.enabled": "false",
+          "spark.sql.session.timeZone": "UTC",
+          "spark.sql.shuffle.partitions": "4"
+        }
+      },
+      "source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+      "stage_call_s": 64.54234433399995,
+      "started_at": "2026-11-21T17:05:46.133588+00:00",
+      "status": "completed"
+    },
+    {
+      "arm": "B",
+      "command_started_at": "2026-11-21T17:07:39.232317+00:00",
+      "command_wall_s": 49.57557270000689,
+      "counts": {
+        "both_cold_pairs": 12,
+        "cold_item_pairs": 41,
+        "cold_items": 40,
+        "cold_user_pairs": 83,
+        "cold_users": 65,
+        "development_holdout_events": 22785,
+        "distinct_purchase_pairs": 212,
+        "eligible_pairs": 100,
+        "evaluation_users": 78,
+        "excluded_label_users": 81,
+        "input_silver_events": 60925,
+        "purchase_events": 267,
+        "raw_label_items": 174,
+        "raw_label_users": 159,
+        "train_events": 38140,
+        "train_interactions": 21331,
+        "train_items": 11188,
+        "train_users": 2697,
+        "weighted_train_events": 38140
+      },
+      "exit_code": 0,
+      "helper": {
+        "bytes": 8045,
+        "sha256": "802342b44311d83ab1305bc4698c2992d6fceb37ab5fe03d60eed932f446823f"
+      },
+      "manifest": "/workspace/artifacts/e2-prep-threads-20261121/outputs/run_id=e2-prep-20261121-measured-05-b/stage=ml_preparation/attempt_id=01/manifest.json",
+      "order_index": 5,
+      "outputs_equivalent": true,
+      "outside_stage_s": 4.803735148006808,
+      "outside_stage_share": 0.09689721946482205,
+      "phase": "measured",
+      "profile": {
+        "bytes": 2590,
+        "sha256": "df39c30e99736d35af1661cb530ea3dea226e4cf88bbef2789f82b9f66c68546"
+      },
+      "receipt_duration_s": 34.65719028700005,
+      "run_id": "e2-prep-20261121-measured-05-b",
+      "runtime": {
+        "default_parallelism": 4,
+        "driver_memory": "1g",
+        "hostname": "60b2f21dec5a",
+        "java": "11.0.29",
+        "jvm_max_heap_bytes": 1073741824,
+        "jvm_name": "19@60b2f21dec5a",
+        "master": "local[2]",
+        "pid": 7,
+        "python": "3.11.14",
+        "spark": "3.5.3",
+        "spark_conf": {
+          "spark.default.parallelism": "4",
+          "spark.sql.adaptive.enabled": "false",
+          "spark.sql.session.timeZone": "UTC",
+          "spark.sql.shuffle.partitions": "4"
+        }
+      },
+      "source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+      "stage_call_s": 44.77183755200008,
+      "started_at": "2026-11-21T17:07:40.559001+00:00",
+      "status": "completed"
+    },
+    {
+      "arm": "A",
+      "command_started_at": "2026-11-21T17:09:13.814039+00:00",
+      "command_wall_s": 68.74888329999521,
+      "counts": {
+        "both_cold_pairs": 12,
+        "cold_item_pairs": 41,
+        "cold_items": 40,
+        "cold_user_pairs": 83,
+        "cold_users": 65,
+        "development_holdout_events": 22785,
+        "distinct_purchase_pairs": 212,
+        "eligible_pairs": 100,
+        "evaluation_users": 78,
+        "excluded_label_users": 81,
+        "input_silver_events": 60925,
+        "purchase_events": 267,
+        "raw_label_items": 174,
+        "raw_label_users": 159,
+        "train_events": 38140,
+        "train_interactions": 21331,
+        "train_items": 11188,
+        "train_users": 2697,
+        "weighted_train_events": 38140
+      },
+      "exit_code": 0,
+      "helper": {
+        "bytes": 8045,
+        "sha256": "802342b44311d83ab1305bc4698c2992d6fceb37ab5fe03d60eed932f446823f"
+      },
+      "manifest": "/workspace/artifacts/e2-prep-threads-20261121/outputs/run_id=e2-prep-20261121-measured-06-a/stage=ml_preparation/attempt_id=01/manifest.json",
+      "order_index": 6,
+      "outputs_equivalent": true,
+      "outside_stage_s": 4.963271517995281,
+      "outside_stage_share": 0.07219421290579169,
+      "phase": "measured",
+      "profile": {
+        "bytes": 2590,
+        "sha256": "df39c30e99736d35af1661cb530ea3dea226e4cf88bbef2789f82b9f66c68546"
+      },
+      "receipt_duration_s": 53.721213546999934,
+      "run_id": "e2-prep-20261121-measured-06-a",
+      "runtime": {
+        "default_parallelism": 4,
+        "driver_memory": "1g",
+        "hostname": "43e68f729cb1",
+        "java": "11.0.29",
+        "jvm_max_heap_bytes": 1073741824,
+        "jvm_name": "19@43e68f729cb1",
+        "master": "local[1]",
+        "pid": 7,
+        "python": "3.11.14",
+        "spark": "3.5.3",
+        "spark_conf": {
+          "spark.default.parallelism": "4",
+          "spark.sql.adaptive.enabled": "false",
+          "spark.sql.session.timeZone": "UTC",
+          "spark.sql.shuffle.partitions": "4"
+        }
+      },
+      "source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+      "stage_call_s": 63.78561178199993,
+      "started_at": "2026-11-21T17:09:15.116921+00:00",
+      "status": "completed"
+    },
+    {
+      "arm": "A",
+      "command_started_at": "2026-11-21T17:11:07.570488+00:00",
+      "command_wall_s": 69.92084659999819,
+      "counts": {
+        "both_cold_pairs": 12,
+        "cold_item_pairs": 41,
+        "cold_items": 40,
+        "cold_user_pairs": 83,
+        "cold_users": 65,
+        "development_holdout_events": 22785,
+        "distinct_purchase_pairs": 212,
+        "eligible_pairs": 100,
+        "evaluation_users": 78,
+        "excluded_label_users": 81,
+        "input_silver_events": 60925,
+        "purchase_events": 267,
+        "raw_label_items": 174,
+        "raw_label_users": 159,
+        "train_events": 38140,
+        "train_interactions": 21331,
+        "train_items": 11188,
+        "train_users": 2697,
+        "weighted_train_events": 38140
+      },
+      "exit_code": 0,
+      "helper": {
+        "bytes": 8045,
+        "sha256": "802342b44311d83ab1305bc4698c2992d6fceb37ab5fe03d60eed932f446823f"
+      },
+      "manifest": "/workspace/artifacts/e2-prep-threads-20261121/outputs/run_id=e2-prep-20261121-measured-07-a/stage=ml_preparation/attempt_id=01/manifest.json",
+      "order_index": 7,
+      "outputs_equivalent": true,
+      "outside_stage_s": 4.754201416998285,
+      "outside_stage_share": 0.06799404824423863,
+      "phase": "measured",
+      "profile": {
+        "bytes": 2590,
+        "sha256": "df39c30e99736d35af1661cb530ea3dea226e4cf88bbef2789f82b9f66c68546"
+      },
+      "receipt_duration_s": 54.512411691000125,
+      "run_id": "e2-prep-20261121-measured-07-a",
+      "runtime": {
+        "default_parallelism": 4,
+        "driver_memory": "1g",
+        "hostname": "23d37d887aa4",
+        "java": "11.0.29",
+        "jvm_max_heap_bytes": 1073741824,
+        "jvm_name": "19@23d37d887aa4",
+        "master": "local[1]",
+        "pid": 7,
+        "python": "3.11.14",
+        "spark": "3.5.3",
+        "spark_conf": {
+          "spark.default.parallelism": "4",
+          "spark.sql.adaptive.enabled": "false",
+          "spark.sql.session.timeZone": "UTC",
+          "spark.sql.shuffle.partitions": "4"
+        }
+      },
+      "source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+      "stage_call_s": 65.1666451829999,
+      "started_at": "2026-11-21T17:11:08.892360+00:00",
+      "status": "completed"
+    },
+    {
+      "arm": "B",
+      "command_started_at": "2026-11-21T17:13:02.500143+00:00",
+      "command_wall_s": 49.46881869999925,
+      "counts": {
+        "both_cold_pairs": 12,
+        "cold_item_pairs": 41,
+        "cold_items": 40,
+        "cold_user_pairs": 83,
+        "cold_users": 65,
+        "development_holdout_events": 22785,
+        "distinct_purchase_pairs": 212,
+        "eligible_pairs": 100,
+        "evaluation_users": 78,
+        "excluded_label_users": 81,
+        "input_silver_events": 60925,
+        "purchase_events": 267,
+        "raw_label_items": 174,
+        "raw_label_users": 159,
+        "train_events": 38140,
+        "train_interactions": 21331,
+        "train_items": 11188,
+        "train_users": 2697,
+        "weighted_train_events": 38140
+      },
+      "exit_code": 0,
+      "helper": {
+        "bytes": 8045,
+        "sha256": "802342b44311d83ab1305bc4698c2992d6fceb37ab5fe03d60eed932f446823f"
+      },
+      "manifest": "/workspace/artifacts/e2-prep-threads-20261121/outputs/run_id=e2-prep-20261121-measured-08-b/stage=ml_preparation/attempt_id=01/manifest.json",
+      "order_index": 8,
+      "outputs_equivalent": true,
+      "outside_stage_s": 4.9332480319992555,
+      "outside_stage_share": 0.09972439531893108,
+      "phase": "measured",
+      "profile": {
+        "bytes": 2590,
+        "sha256": "df39c30e99736d35af1661cb530ea3dea226e4cf88bbef2789f82b9f66c68546"
+      },
+      "receipt_duration_s": 34.40134848299999,
+      "run_id": "e2-prep-20261121-measured-08-b",
+      "runtime": {
+        "default_parallelism": 4,
+        "driver_memory": "1g",
+        "hostname": "6a1a5038dd55",
+        "java": "11.0.29",
+        "jvm_max_heap_bytes": 1073741824,
+        "jvm_name": "19@6a1a5038dd55",
+        "master": "local[2]",
+        "pid": 7,
+        "python": "3.11.14",
+        "spark": "3.5.3",
+        "spark_conf": {
+          "spark.default.parallelism": "4",
+          "spark.sql.adaptive.enabled": "false",
+          "spark.sql.session.timeZone": "UTC",
+          "spark.sql.shuffle.partitions": "4"
+        }
+      },
+      "source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+      "stage_call_s": 44.53557066799999,
+      "started_at": "2026-11-21T17:13:03.865858+00:00",
+      "status": "completed"
+    }
+  ],
+  "preregistration_identity": {
+    "bytes": 74260,
+    "sha256": "e2b539b1e0aee4657bea882e601c864163bca89d563438f1778f7927587d8cb8"
+  },
+  "profile": {
+    "analysis": {
+      "inference": "Descriptive only; range overlap is not a significance or equivalence test",
+      "peak_ram": "unavailable",
+      "primary": "Stage-call median, minimum, maximum and ratio of medians A/B",
+      "scope": "One laptop, one fixed development preparation workload; no model, cluster or scalability claim",
+      "secondary": "Command-wall median, minimum, maximum; median of per-run outside-stage shares"
+    },
+    "arms": {
+      "A": "local[1]",
+      "B": "local[2]"
+    },
+    "cooldown_seconds": 45,
+    "driver_heap_bytes": 1073741824,
+    "driver_memory": "1g",
+    "experiment": "E2 local preparation task concurrency",
+    "failure_policy": {
+      "budget_staff_hours": 4,
+      "command_failure": "Stop; no automatic retries or replacement observations",
+      "semantic_mismatch": "Stop; retain every measurement and log; investigate before a new campaign",
+      "slow_valid_run": "Always retain",
+      "source_or_profile_change": "New campaign required"
+    },
+    "host_policy": {
+      "background_apps": "Do not close user applications or disable services; record this control limitation",
+      "cache": "Fresh container/JVM each run, unchanged stage persist policy; OS cache permitted; no cache flush",
+      "docker_cpu_quota": "none; record fixed Docker VM CPU and memory capacity",
+      "power": "AC connected; retain and record existing Balanced power scheme"
+    },
+    "image": "sha256:d23cb6b5cb0634991f2c076690e7dca0f264062180c1e75f0d1848d2e30cece4",
+    "measured_order": [
+      "A",
+      "B",
+      "B",
+      "A",
+      "B",
+      "A",
+      "A",
+      "B"
+    ],
+    "output_root": "/workspace/artifacts/e2-prep-threads-20261121",
+    "preparation_config": "/workspace/configs/evaluation_protocol.yaml",
+    "protocol_version": "1.0.0",
+    "reference_manifest": "/workspace/artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01/manifest.json",
+    "reference_workspace": "artifacts/m2-h03-v5-20261119/attempt-01/workspace",
+    "source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+    "spark_conf": {
+      "spark.default.parallelism": "4",
+      "spark.sql.adaptive.enabled": "false",
+      "spark.sql.session.timeZone": "UTC",
+      "spark.sql.shuffle.partitions": "4"
+    },
+    "timers": {
+      "command_wall_s": "Host perf_counter around subprocess.run of the full Compose command",
+      "outside_stage_share": "(command_wall_s - stage_call_s) / command_wall_s; not a serial fraction",
+      "receipt_duration_s": "Existing receipt interval; excludes late validation and manifest publication",
+      "stage_call_s": "perf_counter immediately around unchanged run_stage, after Spark is ready"
+    },
+    "warmup_order": [
+      "A",
+      "B"
+    ]
+  },
+  "status": "completed",
+  "summary": {
+    "arms": {
+      "A": {
+        "command_wall_s": {
+          "max": 70.98074200001429,
+          "median": 69.64397980000649,
+          "min": 68.74888329999521
+        },
+        "n": 4,
+        "outside_stage_share": {
+          "max": 0.07219421290579169,
+          "median": 0.06877408530681803,
+          "min": 0.06597395978212506
+        },
+        "receipt_duration_s": {
+          "max": 56.21713373700004,
+          "median": 54.327201197500074,
+          "min": 53.721213546999934
+        },
+        "stage_call_s": {
+          "max": 66.29786138199995,
+          "median": 64.85449475849992,
+          "min": 63.78561178199993
+        }
+      },
+      "B": {
+        "command_wall_s": {
+          "max": 50.00439119999646,
+          "median": 49.75146445000428,
+          "min": 49.46881869999925
+        },
+        "n": 4,
+        "outside_stage_share": {
+          "max": 0.10164586243371411,
+          "median": 0.09974169351189617,
+          "min": 0.09689721946482205
+        },
+        "receipt_duration_s": {
+          "max": 35.07872583800008,
+          "median": 34.814431938500036,
+          "min": 34.40134848299999
+        },
+        "stage_call_s": {
+          "max": 44.94665348700005,
+          "median": 44.84674464150004,
+          "min": 44.53557066799999
+        }
+      }
+    },
+    "helper_commit": "ca0d2a02c569d4746b6e272c070dd866a4064538",
+    "image": "sha256:d23cb6b5cb0634991f2c076690e7dca0f264062180c1e75f0d1848d2e30cece4",
+    "inference": "Descriptive; no statistical significance, equivalence or scalability claim",
+    "output_equivalence": "All 10 runs, all 5 tables match H03",
+    "peak_ram": "unavailable",
+    "source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+    "speedup_command_wall": 1.3998377850765056,
+    "speedup_stage_call": 1.4461360635412814
+  }
+}
