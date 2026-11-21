@@ -77,7 +77,7 @@ M3 independently replayed the additional methods:
 
 | Method | Source | M3 run | Result |
 |---|---|---|---|
-| History + popularity | `959b812c8c51551c9d0dd4928d03e70bb8e7449c` | `m3-history-popularity-v5-replay-20261121-01` | Producer/read-back PASS |
+| History + popularity | `959b812c8c51551c9d0dd4928d03e70bb8e7449c` | `m3-history-popularity-v5-rerun-20261121-07` | Producer/read-back/comparison PASS |
 | LSO ItemKNN | `c7a0158b07e7181cf2f1ce2e2f01fc71e2886c4c` | `m3-itemknn-v5-replay-20261121-04` | Producer/read-back/seven-table comparison PASS |
 
 The History replay recomputed MAP `0.1863425925925926`, Recall
@@ -86,11 +86,11 @@ users. The ItemKNN replay recomputed MAP `0.03463319088319089`, Recall
 `0.1111111111111111` and coverage `0.033518055058991775` with zero missing
 users. Its seven semantic tables matched the producer receipt within `1e-6`.
 
-The ItemKNN delivery declared 522 input files, while the receiver verified 484
-and lacked 38 files from the referenced historical History overlay. M3 created
-a separate History recovery run using the same source, H03 preparation and
-config; its read-back passed. The recovery output is usable for local technical
-analysis but does not restore the original M2 files or their hashes.
+The first ItemKNN receiver verified 484 of 522 declared input files and lacked
+38 files from the referenced historical History overlay. M2 subsequently
+supplied the corrected overlay; its checksum matches and all 38 paths are now
+present. M3 reran History from the canonical receiver namespace and the
+producer comparator returned no differences.
 
 ## 6. Acceptance boundary and limitations
 
@@ -103,8 +103,8 @@ cohort and does not establish confirmatory superiority.
 
 `official_comparison=false` and `consumer_acceptance=pending_consumer_review`
 remain unchanged until M1/M2/team review is recorded. M2 must review metrics,
-tolerance and method interpretation; M1/M2 must resolve or explicitly account
-for the 38-file delivery gap.
+tolerance and method interpretation; M1 must confirm the corrected handoff
+against the accepted data scope.
 
 ## 7. Evidence index
 
@@ -112,7 +112,7 @@ for the 38-file delivery gap.
 - M3 replay report and identities: `docs/ml/m3_additional_methods_replay_20261121.md`
 - M3 evidence JSON: `docs/ml/evidence/m3_additional_methods_replay_20261121.json`
 - Baseline H04 commands/read-back/comparison: `artifacts/m3-h03-v5-rerun-20261119-02/`
-- History replay: `artifacts/m3-history-popularity-v5-replay-20261121-01/`
+- History replay: `artifacts/m3-history-popularity-v5-rerun-20261121-07/`
 - ItemKNN replay: `artifacts/m3-itemknn-v5-replay-20261121-04/`
 - History recovery note: `artifacts/m3-history-popularity-v5-input-recovery-20261121-01/recovery-note.json`
 - Data/environment review: `docs/ml/evidence/m3_data_environment_review_20261121.json`

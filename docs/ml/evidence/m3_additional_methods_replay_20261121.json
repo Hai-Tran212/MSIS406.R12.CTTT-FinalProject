@@ -2,7 +2,7 @@
   "kind": "M3_independent_replay_additional_methods",
   "date": "2026-11-21",
   "owner": "M3",
-  "status": "technical_replay_passed_handoff_completeness_pending",
+  "status": "technical_replay_and_delivery_integrity_passed_owner_review_pending",
   "runtime": "pinned Docker dev service",
   "input": {
     "preparation_manifest_sha256": "a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd",
@@ -14,10 +14,11 @@
   "history_popularity": {
     "source_sha": "959b812c8c51551c9d0dd4928d03e70bb8e7449c",
     "config": "configs/history_popularity.yaml",
-    "run_id": "m3-history-popularity-v5-replay-20261121-01",
+    "run_id": "m3-history-popularity-v5-rerun-20261121-07",
     "attempt_id": "01",
-    "manifest_uri": "artifacts/m3-history-popularity-v5-replay-20261121-01/run_id=m3-history-popularity-v5-replay-20261121-01/stage=history_popularity_development/attempt_id=01/manifest.json",
-    "readback_uri": "artifacts/m3-history-popularity-v5-replay-20261121-01/readback-01.json",
+    "manifest_uri": "artifacts/m3-history-popularity-v5-rerun-20261121-07/run_id=m3-history-popularity-v5-rerun-20261121-07/stage=history_popularity_development/attempt_id=01/manifest.json",
+    "readback_uri": "artifacts/m3-history-popularity-v5-rerun-20261121-07/readback-01.json",
+    "comparison_uri": "artifacts/m3-history-popularity-v5-rerun-20261121-07/rerun-comparison.json",
     "readback_status": "passed",
     "map_at_10": 0.1863425925925926,
     "recall_at_10": 0.34134615384615385,
@@ -46,11 +47,13 @@
     "same_run_control": false
   },
   "delivery_verification": {
-    "status": "partial",
+    "status": "passed_after_corrected_overlay",
     "original_input_files": 522,
-    "verified_input_files": 484,
-    "missing_input_files": 38,
-    "missing_scope": "referenced m2-history-popularity-v5-20261120 overlay artifacts",
+    "verified_input_files": 522,
+    "missing_input_files": 0,
+    "history_overlay_zip_sha256": "56c0397ac0fbe3659ebb7ab03112151d6d9cef1e020f2e873980a60b34b1ccb2",
+    "history_overlay_payload_files": 37,
+    "history_overlay_missing_uris_restored": 38,
     "technical_replay_blocked": false,
     "consumer_acceptance": "pending_consumer_review"
   },
@@ -58,8 +61,9 @@
     "run_id": "m3-history-popularity-v5-input-recovery-20261121-01",
     "attempt_id": "01",
     "status": "passed_readback",
-    "original_m2_files_restored": false,
-    "original_hashes_restored": false,
+    "original_m2_files_restored": true,
+    "original_hashes_restored": true,
+    "superseded_by": "m3-history-popularity-v5-rerun-20261121-07",
     "evidence_uri": "artifacts/m3-history-popularity-v5-input-recovery-20261121-01/recovery-note.json"
   },
   "official_comparison": false,

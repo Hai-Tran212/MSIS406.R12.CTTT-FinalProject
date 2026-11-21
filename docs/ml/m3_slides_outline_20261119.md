@@ -62,8 +62,8 @@ the lowest ranking metrics in this fixed run.
 - No cloud, Firestore, BigQuery, production-serving or final-test acceptance.
 - Bounded cohort; no representativeness or causal claim.
 - One ItemKNN configuration only.
-- Handoff still lacks 38 historical overlay files; recovery exists but is not the
-  original M2 receipt.
+- M2 supplied the corrected History overlay; M3 verified all 38 previously
+  missing paths and reran the canonical History receipt.
 - Official comparison and team acceptance remain pending.
 
 ## Slide 9 — Demo and fallback

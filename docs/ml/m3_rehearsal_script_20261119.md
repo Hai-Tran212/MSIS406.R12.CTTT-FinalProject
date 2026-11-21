@@ -15,7 +15,7 @@ remain team actions.
 | 5:00–7:00 | M2 | Four methods and fixed configurations | H03/four-method analysis |
 | 7:00–9:00 | M2 | Metrics and interpretation | Four-method results table |
 | 9:00–11:00 | M3 | Independent replay and persisted read-back | Replay report/read-back receipts |
-| 11:00–13:00 | M3 | H04 comparison, delivery gap and recovery boundary | Commands/comparison/recovery note |
+| 11:00–13:00 | M3 | H04 comparison and corrected delivery verification | Commands/comparison/read-back receipt |
 | 13:00–15:00 | M3 | Limitations, acceptance boundary and conclusion | Report limitations section |
 
 ## M3 speaking notes
@@ -29,9 +29,8 @@ remain team actions.
    ItemKNN `0.034633 / 0.111111 / 3.3518%`; ALS `0.112444 / 0.244658 / 1.5195%`.
 4. Explain that M3 independently replayed History and ItemKNN. Read-back passed,
    and ItemKNN's seven semantic tables matched within `1e-6`.
-5. State the boundary accurately: the ItemKNN handoff lacks 38 historical
-   overlay files; M3 created a separate recovery run, but did not relabel it as
-   the original M2 receipt.
+5. State the boundary accurately: M2 supplied the corrected History overlay and
+   M3 verified all 38 previously missing paths before the canonical replay.
 6. Close with the status: technical evidence is PASS; M2/M1/team acceptance,
    live rehearsal and official submission remain pending.
 
@@ -63,16 +62,16 @@ predictions.
 
 ### What is still pending?
 
-M2 must acknowledge ML/tolerance/ranking semantics, M1/M2 must resolve or
-account for the 38-file delivery gap, and the team must complete rehearsal and
-submission through the official channel.
+M2 must acknowledge ML/tolerance/ranking semantics, M1 must confirm the
+corrected handoff against the accepted data scope, and the team must complete
+rehearsal and submission through the official channel.
 
 ## Demo fallback
 
 If Docker is unavailable during rehearsal, open these persisted receipts in order:
 
 1. `docs/ml/m3_report_draft_20261119.md`
-2. `artifacts/m3-history-popularity-v5-replay-20261121-01/readback-01.json`
+2. `artifacts/m3-history-popularity-v5-rerun-20261121-07/readback-01.json`
 3. `artifacts/m3-itemknn-v5-replay-20261121-04/owner-readback.json`
 4. `artifacts/m3-itemknn-v5-replay-20261121-04/rerun-comparison.json`
 5. `artifacts/m3-history-popularity-v5-input-recovery-20261121-01/recovery-note.json`

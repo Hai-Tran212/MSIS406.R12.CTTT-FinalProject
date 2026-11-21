@@ -17,8 +17,8 @@ reply with either `accepted` or `changes_requested`.
 
 1. The H02 v5 Silver/data-cohort acceptance is already recorded as `accepted` in
    `artifacts/handoffs/M1_TO_M3_H04_20261119.md`; no new cohort rerun is requested.
-2. Confirm whether the 38 absent files from the referenced historical History
-   overlay are available, intentionally omitted, or require a corrected handoff.
+2. Confirm the corrected History overlay is readable and complete. M3 verified
+   all 38 paths that were absent from the first receiver attempt.
 3. Review the bounded data/environment profile for report wording.
 
 ## Evidence
@@ -27,7 +27,8 @@ reply with either `accepted` or `changes_requested`.
 - Slides outline: `docs/ml/m3_slides_outline_20261119.md`
 - Replay report: `docs/ml/m3_additional_methods_replay_20261121.md`
 - Evidence JSON: `docs/ml/evidence/m3_additional_methods_replay_20261121.json`
-- History replay read-back: `artifacts/m3-history-popularity-v5-replay-20261121-01/readback-01.json`
+- History replay read-back: `artifacts/m3-history-popularity-v5-rerun-20261121-07/readback-01.json`
+- History replay comparison: `artifacts/m3-history-popularity-v5-rerun-20261121-07/rerun-comparison.json`
 - ItemKNN replay comparison: `artifacts/m3-itemknn-v5-replay-20261121-04/rerun-comparison.json`
 - Recovery note: `artifacts/m3-history-popularity-v5-input-recovery-20261121-01/recovery-note.json`
 - Four-method analysis recovery: `artifacts/m3-four-method-analysis-recovery-20261121-01.json`
@@ -35,7 +36,7 @@ reply with either `accepted` or `changes_requested`.
 
 ## Current status
 
-Technical replay: **PASS**. Handoff completeness: **changes requested / pending
-consumer review**. `official_comparison=false` and
-`consumer_acceptance=pending_consumer_review` remain unchanged until owner/team
-review is recorded.
+Technical replay: **PASS**. Corrected handoff completeness: **PASS** (522/522
+declared ItemKNN inputs are now locally present). `official_comparison=false`
+and `consumer_acceptance=pending_consumer_review` remain unchanged until
+owner/team review is recorded.

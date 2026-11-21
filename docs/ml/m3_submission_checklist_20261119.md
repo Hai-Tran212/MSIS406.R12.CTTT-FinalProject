@@ -13,7 +13,8 @@ rehearsal and official submission remain pending.
 - [x] Recovery run created when the original History overlay was absent.
 - [x] Evidence index, decision log and roadmap updated.
 - [ ] M2 ML/tolerance/ranking acceptance recorded.
-- [ ] M1/M2 resolve or explicitly account for the 38 missing overlay files.
+- [x] M2 supplied the corrected overlay; M3 verified all 38 previously missing
+      paths and completed the canonical replay/read-back/comparison.
 - [ ] Team changes official acceptance flags after owner reviews.
 
 ## Report and presentation

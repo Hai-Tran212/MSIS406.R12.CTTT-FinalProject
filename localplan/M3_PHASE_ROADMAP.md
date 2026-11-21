@@ -422,3 +422,42 @@ Therefore no M3 computation is pending for the H03 data/environment review or
 four-method persisted analysis. The only unresolved handoff item is whether
 M1/M2 will resend or explicitly account for the original 38 History-overlay
 files; M3 recovery outputs cannot be relabelled as those original files.
+
+## 15. Snapshot update — corrected History overlay and canonical replay
+
+The M2 History overlay was added to `handoff-20261121` after the previous
+dependency audit. M3 verified the sidecar SHA-256 and matched all 38 URIs
+reported missing by the first ItemKNN receiver. The corrected package contains
+37 new payload files plus its handoff manifest, while the consolidated delivery
+declaration covers 254 source files and 484 H03 files.
+
+M3 then executed a fresh canonical History replay:
+
+- run: `m3-history-popularity-v5-rerun-20261121-07`, attempt `01`;
+- source: `959b812c8c51551c9d0dd4928d03e70bb8e7449c`;
+- H03 preparation manifest:
+  `a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd`;
+- overlay SHA-256:
+  `56c0397ac0fbe3659ebb7ab03112151d6d9cef1e020f2e873980a60b34b1ccb2`;
+- development population: 78 users, 100 labels, 11,188 candidates, `K=10`;
+- MAP@10 `0.1863425925925926`, Recall@10 `0.34134615384615385`,
+  coverage@10 `0.03316052913836253`, missing users `0`;
+- persisted read-back: PASS;
+- producer comparator: PASS, differences `[]`, tolerance `1e-6`,
+  `same_run_control=false`.
+
+### Updated gate status
+
+| Gate | Status | Remaining action |
+|---|---|---|
+| M1 H02 v5 data/cohort acceptance | Accepted | No data/cohort rerun requested |
+| M3 History + Popularity canonical replay | Passed | None locally |
+| M3 ItemKNN replay and seven-table comparison | Passed | None locally |
+| Corrected 522-input delivery | Passed locally | Preserve corrected ZIP/checksum |
+| M2 ML/tolerance/ranking acceptance | Pending owner review | M2 acknowledge metrics, denominator, tolerance and semantics |
+| Official comparison / final F05 closure | Pending team acceptance | Keep flags unchanged until review is recorded |
+| Report/slides/rehearsal/submission | Prepared, live gates pending | Complete team rehearsal and save submission confirmation |
+
+The prior recovery run remains historical evidence and is superseded by the
+canonical replay. No cloud, final-test or production-serving claim is supported
+by this work.
