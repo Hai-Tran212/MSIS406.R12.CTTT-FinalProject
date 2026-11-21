@@ -385,3 +385,18 @@ coordination/review: M2/M1 must resolve the 38-file delivery gap, M2 must
 acknowledge ML semantics/tolerance, and the team must complete rehearsal and
 submission confirmation. No additional local model computation is justified
 until that review changes the acceptance state or supplies a corrected handoff.
+
+## 13. Snapshot update — local M3 deliverables completed
+
+The work that did not require another owner's response is now prepared:
+
+- Updated the English report for all four methods and the exact replay limits.
+- Updated the 10-slide outline with four-method metrics and persisted-receipt demo fallback.
+- Refreshed the submission checklist for the 21 November state.
+- Created `docs/ml/m3_owner_review_handoff_20261121.md` with explicit M1/M2 actions.
+- Created `artifacts/handoffs/m3-final-package-20261121/` containing the report,
+  slides, checklist, rehearsal script, replay receipts, recovery note and hash manifest.
+
+The only remaining items are owner/team gates: M1/M2 review, resolution or
+accounting for the 38-file overlay gap, official acceptance flags, live
+rehearsals, submission-channel confirmation and saved submission evidence.
