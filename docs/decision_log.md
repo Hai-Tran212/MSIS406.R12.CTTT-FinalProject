@@ -164,3 +164,18 @@ top-50, integer similarity quantization at 1e-9 and duplicate-free weighted-popu
 fallback. Preserve H03/protocol/population and historical attempts. M2 implements,
 validates and publishes; M3 independent replay/ACK follows handoff. Roll back by
 excluding the additive method, without deleting evidence. No cloud/final test/tuning.
+
+## M3 corrected History delivery and canonical replay — 21 November 2026
+
+M2 supplied the previously absent `m2-history-popularity-v5-20261120.zip`
+overlay. Its sidecar SHA-256 matches
+`56c0397ac0fbe3659ebb7ab03112151d6d9cef1e020f2e873980a60b34b1ccb2`, and all
+38 URIs reported missing by the first ItemKNN receiver are present. M3 ran the
+canonical History replay from the accepted H03 preparation manifest at source
+`959b812c8c51551c9d0dd4928d03e70bb8e7449c`; persisted read-back and producer
+comparison passed with no differences at tolerance `1e-6`.
+
+This resolves the local delivery-integrity gap and supersedes the earlier
+recovery-only boundary. It does not change `official_comparison` or
+`consumer_acceptance`: M2 ML-semantics/tolerance review and team acceptance are
+still required. No cloud or final-test access was used.
