@@ -38,6 +38,13 @@ reply with either `accepted` or `changes_requested`.
 ## Current status
 
 Technical replay: **PASS**. Corrected handoff completeness: **PASS** (522/522
-declared ItemKNN inputs are now locally present). `official_comparison=false`
-and `consumer_acceptance=pending_consumer_review` remain unchanged until
-owner/team review is recorded.
+declared ItemKNN inputs locally present, per M3's technical record).
+
+**M2 update — 23 November 2026:** M2-06 is **accepted** for canonical History
+07/01 and ItemKNN 04/01 after direct source/input/hash, table, ranking and metric
+review. See the [published M2 owner ACK](evidence/m2_added_methods_acknowledgement_20261123.md)
+and [receipt identities](evidence/m2_added_methods_acknowledgement_20261123.json).
+This resolves the M2 technical-review request above. Remaining owner/team closure
+and final report review stay separate. Historical `official_comparison=false`
+and `consumer_acceptance=pending_consumer_review` snapshots are preserved; this
+owner update does not relabel old receipts or set team-wide flags.

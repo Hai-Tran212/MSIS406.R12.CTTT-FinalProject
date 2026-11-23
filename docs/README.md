@@ -43,3 +43,9 @@ Raw data và output local nằm ngoài tài liệu versioned.
 | Contribution | Documents |
 |---|---|
 | M2 fixed-workload local concurrency measurements | [M2 → M3 handoff](ml/e2_m2_to_m3_handoff_20261122.md), [English results and limitations](ml/e2_preparation_results_20261122.md), [frozen protocol](ml/e2_preparation_protocol_20261121.md), [per-run evidence](ml/evidence/e2_preparation_threads_20261122.json) |
+
+## M2-06 owner acceptance — 23 November 2026
+
+| Contribution | Documents |
+|---|---|
+| Accepted canonical M3 History 07 and ItemKNN 04 replays | [M2 owner ACK](ml/evidence/m2_added_methods_acknowledgement_20261123.md), [receipt identities and independent checks](ml/evidence/m2_added_methods_acknowledgement_20261123.json); team closure and final narrative review remain separate |

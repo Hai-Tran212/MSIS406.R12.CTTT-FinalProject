@@ -202,3 +202,27 @@ receipts unchanged. Raw outputs stay ignored. [Handoff](ml/e2_m2_to_m3_handoff_2
 and [evidence](ml/evidence/e2_preparation_threads_20261122.json) are ready for M3.
 M3 report integration and separate ML/owner acceptance remain distinct. Rollback
 is to omit the optional E2 subsection while retaining its source and evidence.
+
+## M2-06 — accepted canonical additional-method replays, 23 November 2026
+
+M2 accepts the ML correctness and supplied-receipt review for History
+`m3-history-popularity-v5-rerun-20261121-07` / attempt `01`, source `959b812`,
+and ItemKNN `m3-itemknn-v5-replay-20261121-04` / attempt `01`, source `c7a0158`.
+The canonical commands/read-back/comparator resolve the earlier History delivery
+review gap. M3 documentation commit `75585d9` was integrated before publication.
+
+Both runs retain H03 preparation SHA
+`a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd`, 78 frozen
+users, 100 labels, 11,188 candidates, K=10 and no missing users. Three History
+and seven ItemKNN persisted tables, ranked arrays and per-user metrics match the
+producer; direct independent reconstruction passes. Aggregate metrics agree at
+absolute tolerance `1e-6`; comparator differences are empty and neither is a
+same-run control.
+
+The [published ACK](ml/evidence/m2_added_methods_acknowledgement_20261123.md) and
+[machine-readable evidence](ml/evidence/m2_added_methods_acknowledgement_20261123.json)
+record exact identities and review limits. This decision does not rewrite frozen
+configs/receipts, change historical official/team flags, certify final report
+wording or close F06. M1/M3 retain remaining owner/team closure and H05 work;
+M3 report integration of E2 stays separate. Reopen this decision with a new
+versioned review if concrete contradictory evidence appears; retain prior bytes.

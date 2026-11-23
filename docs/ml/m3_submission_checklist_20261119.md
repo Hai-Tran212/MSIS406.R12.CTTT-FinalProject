@@ -4,6 +4,10 @@
 **Status:** Technical evidence and four-method report draft prepared; owner review,
 rehearsal and official submission remain pending.
 
+**Owner update — 23 November 2026:** M2-06 accepted the canonical History 07 and
+ItemKNN 04 ML replay review. Report-narrative review and remaining team closure
+are separate from this technical ACK.
+
 ## Technical evidence
 
 - [x] H03/H04 baseline identities and checksums recorded.
@@ -12,7 +16,8 @@ rehearsal and official submission remain pending.
 - [x] ItemKNN independent replay/read-back/seven-table comparison passed.
 - [x] Recovery run created when the original History overlay was absent.
 - [x] Evidence index, decision log and roadmap updated.
-- [ ] M2 ML/tolerance/ranking acceptance recorded.
+- [x] M2 ML/tolerance/ranking acceptance recorded for History 07/01 and ItemKNN
+      04/01: [published M2-06 ACK](evidence/m2_added_methods_acknowledgement_20261123.md).
 - [x] M2 supplied the corrected overlay; M3 verified all 38 previously missing
       paths and completed the canonical replay/read-back/comparison.
 - [ ] Team changes official acceptance flags after owner reviews.
@@ -39,8 +44,8 @@ rehearsal and official submission remain pending.
 
 ## Current blockers
 
-- M2 acknowledgement is an external review dependency; M3 must not mark it
-  accepted without M2 evidence-based response.
+- M2 technical acknowledgement is recorded by the linked M2-06 ACK. Final report
+  narrative review, remaining owner/team closure and submission work remain open.
 - The recovery run is technical evidence only and does not replace the original
   M2 handoff files or hashes.
 - Cloud/Firestore/BigQuery/final-test validation is outside the current scope.

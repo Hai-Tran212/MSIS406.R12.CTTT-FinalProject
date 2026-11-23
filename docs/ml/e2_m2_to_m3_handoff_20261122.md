@@ -91,6 +91,13 @@ It does not issue an ACK for History or ItemKNN, change `official_comparison` or
 History canonical run `m3-history-popularity-v5-rerun-20261121-07`, attempt `01`,
 still needs its exact receipts. Keep that request separate from E2 integration.
 
+**Update — 23 November 2026:** the canonical History receipts have now been
+received and M2 accepted History 07/01 and ItemKNN 04/01 in the separate
+[M2-06 owner ACK](evidence/m2_added_methods_acknowledgement_20261123.md).
+The paragraph above records the boundary at E2 publication on 22 November;
+its missing-receipt request is resolved by that new ACK. E2 report integration
+and remaining owner/team closure are still separate actions.
+
 ## Message for M3
 
 M2 đã push E2 và tích hợp main mới nhất trên nhánh `m2/m02-evaluation-contract`.
