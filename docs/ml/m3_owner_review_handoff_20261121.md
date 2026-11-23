@@ -29,6 +29,7 @@ reply with either `accepted` or `changes_requested`.
 - Evidence JSON: `docs/ml/evidence/m3_additional_methods_replay_20261121.json`
 - History replay read-back: `artifacts/m3-history-popularity-v5-rerun-20261121-07/readback-01.json`
 - History replay comparison: `artifacts/m3-history-popularity-v5-rerun-20261121-07/rerun-comparison.json`
+- History replay commands: `artifacts/m3-history-popularity-v5-rerun-20261121-07/commands.json`
 - ItemKNN replay comparison: `artifacts/m3-itemknn-v5-replay-20261121-04/rerun-comparison.json`
 - Recovery note: `artifacts/m3-history-popularity-v5-input-recovery-20261121-01/recovery-note.json`
 - Four-method analysis recovery: `artifacts/m3-four-method-analysis-recovery-20261121-01.json`
