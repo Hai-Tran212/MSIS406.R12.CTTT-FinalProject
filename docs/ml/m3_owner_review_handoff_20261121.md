@@ -48,3 +48,8 @@ This resolves the M2 technical-review request above. Remaining owner/team closur
 and final report review stay separate. Historical `official_comparison=false`
 and `consumer_acceptance=pending_consumer_review` snapshots are preserved; this
 owner update does not relabel old receipts or set team-wide flags.
+
+**ML narrative update — 24 November 2026:** M2 also reviewed/corrected the
+four-method/E2 Methods, Results and Limitations in the current report draft.
+See the [review record](report_review_20261124.md). M1 data/environment review,
+slides, final layout and team closure remain distinct.

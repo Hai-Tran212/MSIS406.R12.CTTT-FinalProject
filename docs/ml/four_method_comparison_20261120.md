@@ -1,9 +1,13 @@
 # Four-Method Recommendation Experiment: Methods, Results and Limitations
 
-M2 contribution, 20 November 2026. Producer results validated; independent M3
-replay/ACK for the added methods remains separate. The historical three-method
-manuscript and H03 receipts are retained unchanged. Exact numbers and per-user
-evidence accompany [the new evidence record](evidence/item_knn_v5_20261120.json).
+M2 contribution, originally 20 November 2026; narrative reviewed and updated
+24 November 2026. Four-method numbers, all six paired comparisons, examples and
+E2 timings were recalculated from saved outputs. M3's canonical added-method
+replays passed and [M2-06 accepted their ML review](evidence/m2_added_methods_acknowledgement_20261123.md).
+Final team/report acceptance remains separate. The historical two-/three-method
+manuscripts and H03 receipts are retained unchanged. The dated
+[producer evidence](evidence/item_knn_v5_20261120.json) remains immutable; the
+[current narrative review](report_review_20261124.md) records this revision.
 
 ## Methods
 
@@ -12,7 +16,11 @@ users. The H02 v5 history-preserving cohort contains 60,925 Silver events after
 58 duplicate removals, with no quarantined events. Training uses 38,140 events
 in [1 October, 1 November 2019); development holdout uses 22,785 events in
 [1 November, 15 November 2019), all UTC. Holdout purchases define labels;
-events dated 15 November onward are not read by this experiment.
+ML preparation selects no Silver partition dated 15 November onward. The v5
+policy retains 60 declared user-hash residues modulo 101 from the immutable v4
+cohort, keeping every retained user's event within the study window. This
+preserves within-window history, not an entire user lifetime. Source sampling
+is separate from ML access and may parse timestamps outside the selected window.
 
 Positive training user-item preferences sum event weights: view=1, cart=3,
 purchase=5 and remove-from-cart=0. The prepared input has 21,331 distinct
@@ -20,15 +28,21 @@ positive pairs, 2,697 users and 11,188 items. All methods use the same item
 mapping, candidate catalog, evaluation protocol and frozen 78-user population,
 with 100 eligible purchase-label pairs. Of 212 raw holdout purchase pairs,
 83 involve cold users and 41 cold items (12 in both), leaving 100 eligible
-pairs. This warm-user/train-catalog eligibility is part of the study scope.
+pairs. Thus 112/212 distinct purchase pairs (52.83%) are outside warm evaluation;
+this is not a fraction of all transaction events. This warm-user/train-catalog
+eligibility is part of the study scope.
 
 Weighted popularity ranks items by summed training preference for everyone.
 Weighted history ranks each user's training preferences, then fills distinct
 remaining slots with weighted popularity. It uses no recency signal or event
 transition sequence. Implicit ALS uses rank 8, ten iterations, regularization
 0.1, alpha 40, seed 42 and two user/item blocks. Its latent-factor dot products
-are ranking scores, not purchase probabilities. These existing results are
-reused from their original validated producer artifacts, without refitting.
+are ranking scores, not purchase probabilities. For positive strength r_ui,
+implicit ALS uses observed preference p_ui=1 and confidence c_ui=1+40*r_ui;
+unobserved pairs have preference zero and baseline confidence one. Blockwise
+exact scoring ranks the full train catalog for the frozen evaluation users;
+it does not export recommendations for every training user. This report reuses
+the original validated producer outputs; no model is refitted for narrative review.
 
 The fourth method is a disclosed **leave-scoring-user-out (LSO) binary ItemKNN**
 variant. Item-neighborhood recommendation is motivated by
@@ -41,8 +55,9 @@ also in that history. Exclude diagonal and zero-peer edges. The similarity is
 
 This denominator regularization follows a form used in
 [Dacrema's author implementation](https://github.com/MaurizioFD/RecSys2019_DeepLearning_Evaluation/blob/master/Base/Similarity/Compute_Similarity_Python.py),
-without its epsilon because the denominator here is at least 10. It is not
-Koren's support-multiplier shrinkage. Lambda 10 is an engineering assumption,
+without its epsilon because the denominator here is at least 10. It uses an
+additive denominator regularizer rather than a separate support multiplier.
+Lambda 10 is an engineering assumption,
 not an empirically optimal choice. LSO isolates peer evidence; including a
 user's valid training observations in a global graph would not itself be
 temporal leakage. This design is not an isolated ablation of LSO versus global
@@ -117,6 +132,14 @@ Its six unseen-label hits do not exceed the eight from ALS or History, or the
 twelve from popularity. These outcomes do not support claiming a discovery
 advantage for this configuration.
 
+History recovers 24/30 seen labels, while its eight unseen-label hits come from
+popularity fallback. This supports a within-cohort history-recovery description,
+not a causal explanation of purchase intent or proof that short-term/recency
+modelling won: the heuristic contains no recency feature. ALS's higher point MAP
+and broader catalog reach than popularity do not establish greater accuracy;
+the paired intervals below span zero for both ALS-minus-popularity metrics.
+That uncertainty also does not establish statistical equivalence.
+
 ### Pairwise overlap and conditional uncertainty
 
 We use 10,000 paired user bootstrap samples, seed 42, sharing resampled user
@@ -176,9 +199,49 @@ No peak-RAM, worker-scaling or cloud performance claim follows from row guards.
 
 Read-back verifies sufficient statistics against training data, reconstructs
 neighbors/diagnostics/predictions from persisted statistics, and recomputes
-per-user/aggregate metrics. Full regression: 398 passed; nine additional
-delivery-control tests passed separately. A clean M2 receiver also completed
-fresh producer/read-back/table comparison. It does not substitute for M3 ACK.
+per-user/aggregate metrics. The 20 November implementation record reports 398
+regression tests and nine additional delivery-control tests passed separately;
+these are historical checks, not a new full-suite run for this narrative review.
+A clean M2 receiver also completed
+fresh producer/read-back/table comparison. M3 subsequently replayed canonical
+History 07/01 and ItemKNN 04/01, and M2-06 accepted their exact run identities;
+the producer's old evidence snapshots retain their original pending status.
+
+### E2: fixed preparation workload, one versus two local task threads
+
+E2 is a separate local systems experiment, not a comparison of model training
+speeds. The unchanged preparation source is `9ed413c`, with measurement helpers
+`ca0d2a0`, using the same 60,925-event H02 v5 input in 180 selected Parquet files
+(6,945,293 bytes). Both arms fix default parallelism 4, SQL shuffle partitions 4,
+AQE disabled, UTC and a verified 1 GiB JVM maximum heap. The profile deliberately
+differs from original H03 defaults; it does not make every stage four-partitioned.
+
+Two preflights were excluded, followed by eight fresh-container/JVM measurements
+in order A B B A B A A B, where A=local[1] and B=local[2], with 45 seconds before
+each timed command. All five tables from all ten executions matched H03.
+
+| Setting | n | Complete stage call C, median (min–max), s | Full command W, median (min–max), s | Median per-run outside-stage share |
+|---|---:|---:|---:|---:|
+| `local[1]` | 4 | 64.85 (63.79–66.30) | 69.64 (68.75–70.98) | 6.88% |
+| `local[2]` | 4 | 44.85 (44.54–44.95) | 49.75 (49.47–50.00) | 9.97% |
+
+The ratio of medians is 1.446× for C (30.85% lower time) and 1.400× for W
+(28.56% lower). C surrounds the whole preparation call after Spark is ready;
+W surrounds the full Docker command. The historical receipt timer R ends before
+late validation/publication and is not C. `(W−C)/W` is the outside-call interval
+share, not fixed startup overhead or Amdahl's serial fraction. Only 7–10% of wall
+time lies outside the call in these observations; internal overhead is not
+separately profiled. An overhead-dominates explanation is not established.
+
+![E2 individual stage-call and command times; lines are medians](figures/e2_preparation_threads_20261122.png)
+
+The [E2 evidence and limitations](e2_preparation_results_20261122.md) document
+Balanced power mode, uncontrolled background load, permitted OS caches and
+unmeasured temperature/frequency. Four repetitions per setting are descriptive;
+min–max ranges are not confidence intervals. The user-bootstrap analysis above
+does not apply to runtime. Peak RAM is unavailable, and local task threads are
+not worker nodes. Neither these timings nor the row guards establish full-data,
+cloud or multi-node scalability.
 
 ## Limitations
 
@@ -196,16 +259,27 @@ from ALS/history can reflect binary versus weighted signals, neighborhood size,
 LSO and fallback as well as model family; they cannot be attributed solely to
 sparsity or to neighborhood versus latent-factor learning. Recommendation
 scores are method-specific and should not be compared numerically across
-methods. Serving all training users, cold-start deployment, paid cloud execution
-and full-source scaling are outside these outputs. Independent M3 replay and
-acceptance for added-method results remain post-delivery requirements.
+methods. Coverage measures distinct catalog reach, not semantic diversity,
+novelty, online discovery, revenue or recommendation causality. Unmatched purchase
+labels are not proof that an unobserved recommendation was disliked. Serving all
+training users, cold-start deployment, paid cloud execution and full-source
+scaling are outside these outputs. Independent M3 replay and M2 technical ACK
+are now recorded; final narrative/team acceptance is a separate workflow gate.
+
+E2 measures one small preparation workload on one laptop, with four runs per
+setting. Its fixed execution profile, fragment count, cache/scheduler conditions
+and background load limit transfer to other workloads. It does not identify a
+serial fraction, an isolated bottleneck or a general speedup law.
 
 ## Reproducibility and assistance disclosure
 
 ItemKNN execution source: `c7a0158b07e7181cf2f1ce2e2f01fc71e2886c4c`. The exact configuration, commands, seven
 Parquet tables, manifests, analysis and verification tools are referenced in
 [the technical handoff](item_knn_v5_20261120.md). Original baseline and History
-source identities remain in their historical receipts. AI assistance contributed
-implementation, fixture design and draft writing; automated checks validate
-specific properties, while human owners retain responsibility for interpretation
-and consumer acceptance. This note does not claim a human review already occurred.
+source identities remain in their historical receipts. The current
+[M2-06 ACK](evidence/m2_added_methods_acknowledgement_20261123.md) and
+[24 November report review](report_review_20261124.md) are separate records,
+not edits to old receipt flags. AI assistance contributed implementation, fixture
+design, evidence checking and draft revision. Programmatic verification checks
+specific properties; project owners retain responsibility for the final narrative,
+team acceptance and submission.

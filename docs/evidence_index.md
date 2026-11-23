@@ -30,7 +30,7 @@
 | M3 rehearsal script and submission checklist | M3 | ready for team rehearsal; live rehearsal/submission confirmation pending | `docs/ml/m3_rehearsal_script_20261119.md`, `docs/ml/m3_submission_checklist_20261119.md` |
 | M3 final evidence package | M3 | 21 November four-method technical package ready; owner review/rehearsal/submission pending; excludes raw/model/credential payloads | `artifacts/handoffs/m3-final-package-20261121/package-manifest.json` |
 | M3 owner review handoff | M3; M2 reviewed 23 November | M2-06 accepted canonical History 07 and ItemKNN 04; remaining owner/team closure tracked separately | [Owner handoff](ml/m3_owner_review_handoff_20261121.md), [M2 ACK](ml/evidence/m2_added_methods_acknowledgement_20261123.md) |
-| M3 four-method report draft | M3 | Updated with exact producer/replay results, limitations and acceptance boundary | `docs/ml/m3_report_draft_20261119.md` |
+| M3 four-method report draft | M3 draft; M2 ML narrative reviewed 24 November | Four methods and E2 integrated; independent numeric/claim review complete for this draft, M1/team/final review separate | [Revised report](ml/m3_report_draft_20261119.md), [review](ml/report_review_20261124.md), [numeric checks](ml/evidence/report_review_20261124.json) |
 | M3 four-method slides and rehearsal script | M3 | Updated with four-method metrics and persisted-receipt fallback; live rehearsal pending | `docs/ml/m3_slides_outline_20261119.md`, `docs/ml/m3_rehearsal_script_20261119.md` |
 | M3 recovered four-method persisted analysis | M3 | PASS technical analysis from existing manifests; original M2 delivery/owner acceptance remains separate | `docs/ml/evidence/m3_four_method_analysis_recovery_20261121.json`, `artifacts/m3-four-method-analysis-recovery-20261121-01.json` |
 | M3 bounded data/environment profile | M3 | PASS technical reconciliation; M1 H02 v5 data/cohort acceptance already recorded | `docs/ml/evidence/m3_data_environment_review_20261121.json`, `artifacts/m3-data-environment-review-20261121-01/profile.json` |
@@ -45,7 +45,7 @@ or cloud-scale evidence.
 
 | Evidence | Owner | Status | Location |
 |---|---|---|---|
-| Fixed H02 v5 preparation, local task concurrency 1 vs 2 | M2 producer; M3 report integration | Completed: two excluded preflights + eight measured runs; all 50 output tables equal H03; stage-call speedup 1.446×, command-wall speedup 1.400×; separate ML owner gates unchanged | [M2 → M3 handoff](ml/e2_m2_to_m3_handoff_20261122.md), [English results](ml/e2_preparation_results_20261122.md), [per-run evidence](ml/evidence/e2_preparation_threads_20261122.json), [delivery identities](ml/evidence/e2_handoff_20261122.json) |
+| Fixed H02 v5 preparation, local task concurrency 1 vs 2 | M2 producer/reviewer; M3 final report/slides | Completed: two excluded preflights + eight measured runs; all 50 output tables equal H03; stage-call speedup 1.446×, command-wall speedup 1.400×; integrated into ML report draft 24 November, slide/final-team review separate | [M2 → M3 handoff](ml/e2_m2_to_m3_handoff_20261122.md), [English results](ml/e2_preparation_results_20261122.md), [per-run evidence](ml/evidence/e2_preparation_threads_20261122.json), [narrative review](ml/report_review_20261124.md) |
 
 ## Additive ItemKNN evidence — 20 November 2026
 

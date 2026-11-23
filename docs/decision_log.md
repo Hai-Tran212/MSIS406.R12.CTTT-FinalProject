@@ -226,3 +226,26 @@ configs/receipts, change historical official/team flags, certify final report
 wording or close F06. M1/M3 retain remaining owner/team closure and H05 work;
 M3 report integration of E2 stays separate. Reopen this decision with a new
 versioned review if concrete contradictory evidence appears; retain prior bytes.
+
+## M2 narrative review — 24 November 2026: four methods and E2
+
+M2 reviewed/corrected the current four-method manuscript and M3 report draft
+against frozen outputs. All quality metrics, seen/unseen counts, six paired
+bootstrap/Jaccard comparisons, examples and E2 summaries were independently
+recomputed and matched. Original two-/three-method documents, model configs,
+producer/M3 receipts and the E2 data/protocol/figures remain unchanged.
+
+The report now contains exact half-open windows, complete method/metric
+semantics and a separate E2 subsection. Interpretations are descriptive: no
+recency/causality claim from weighted History, no diversity/discovery claim from
+coverage, no family-level attribution from one ItemKNN variant, no significance
+or equivalence inference from interval overlap, and no scaling/serial-fraction
+claim from local timings. Historical validation counts and acceptance snapshots
+are identified as such; M2-06 technical acceptance is already recorded.
+
+[Review and handoff](ml/report_review_20261124.md) and
+[numeric evidence](ml/evidence/report_review_20261124.json) record the checked
+draft and its review scope. M2's ML narrative review is complete for this
+revision; M1 data/environment review, slide synchronization, final team approval
+and submission remain separate. Re-review affected claims after substantive
+changes; retain prior evidence rather than relabelling old outputs.

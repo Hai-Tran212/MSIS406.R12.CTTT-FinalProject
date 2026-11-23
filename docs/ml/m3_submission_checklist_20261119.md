@@ -8,6 +8,11 @@ rehearsal and official submission remain pending.
 ItemKNN 04 ML replay review. Report-narrative review and remaining team closure
 are separate from this technical ACK.
 
+**Narrative update — 24 November 2026:** M2 reviewed/corrected the ML
+Methods/Results/Limitations in the current report and M2 manuscript, including
+E2. [Review record](report_review_20261124.md) pins this scope; later substantive
+changes require rechecking the affected claims.
+
 ## Technical evidence
 
 - [x] H03/H04 baseline identities and checksums recorded.
@@ -28,7 +33,11 @@ are separate from this technical ACK.
 - [x] Slide outline updated with four-method metrics and demo fallback.
 - [x] Limitations explicitly exclude cloud, full-source, final-test and production claims.
 - [ ] M1 reviews data/environment narrative.
-- [ ] M2 reviews protocol/metrics/ranking narrative.
+- [x] M2 reviews protocol/metrics/ranking narrative in the 24 November ML draft:
+      [completed review](report_review_20261124.md).
+- [x] E2 measured results, scoped timers, figure and limitations integrated into
+      the current ML report draft.
+- [ ] Synchronize E2/updated limitations into the final slides and confirm timing.
 - [ ] Team freezes report/slides numbers after review.
 
 ## Rehearsal and submission
@@ -44,8 +53,9 @@ are separate from this technical ACK.
 
 ## Current blockers
 
-- M2 technical acknowledgement is recorded by the linked M2-06 ACK. Final report
-  narrative review, remaining owner/team closure and submission work remain open.
+- M2 technical ACK and the scoped 24 November ML narrative review are recorded.
+  M1 data/environment review, slide synchronization, final owner/team closure and
+  submission work remain open.
 - The recovery run is technical evidence only and does not replace the original
   M2 handoff files or hashes.
 - Cloud/Firestore/BigQuery/final-test validation is outside the current scope.

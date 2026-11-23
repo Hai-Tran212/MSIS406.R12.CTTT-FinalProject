@@ -4,8 +4,9 @@ Chọn nhóm tài liệu theo việc đang làm:
 
 | Nhóm | Tài liệu |
 |---|---|
-| M2 comparison mở rộng — 3 phương pháp | [English Methods/Results/Limitations](ml/three_method_comparison_20261120.md) · [H03/H04 History + Popularity](ml/history_popularity_v5_20261120.md) — 20/11/2026 |
-| M2 baseline report section | [Methods, Results and Limitations in English, with verified examples and M3 integration notes — 19/11/2026](ml/baseline_methods_results_limitations_20261119.md) |
+| M2/M3 — bản ML hiện hành: 4 phương pháp + E2 | [M2 manuscript](ml/four_method_comparison_20261120.md), [report M3 đã rà ML](ml/m3_report_draft_20261119.md), [review và evidence — 24/11](ml/report_review_20261124.md) |
+| Lịch sử M2 — 3 phương pháp | [English Methods/Results/Limitations](ml/three_method_comparison_20261120.md) · [H03/H04 History + Popularity](ml/history_popularity_v5_20261120.md) — 20/11/2026 |
+| Lịch sử M2 — baseline report section | [Methods, Results and Limitations in English, with verified examples and M3 integration notes — 19/11/2026](ml/baseline_methods_results_limitations_20261119.md) |
 | M2 H03 v5 baseline | [ALS/popularity results, verified outputs, H03/H04 delivery and M1/M3 next gates — 19/11/2026](ml/h03_v5_baseline_20261119.md) |
 | M1 H04 extension / owner status | [Replay riêng phương pháp thêm](person1/preparation/reproduction/h04_history_popularity_20261120.md), [receive/ACK follow-up](person1/evidence/h03-h04-history-review-20261120.json) |
 | M1 → M2 phương pháp bổ sung | [Weighted User History + Popularity: semantics, guards, tests và direct CLIs](ml/history_popularity.md) |

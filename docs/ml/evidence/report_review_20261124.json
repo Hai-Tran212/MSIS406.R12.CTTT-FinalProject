@@ -1,0 +1,590 @@
+{
+  "M3_receipt_of_this_revision_confirmed": false,
+  "additional_train_and_attribution_checks": {
+    "history_attribution": {
+      "history": {
+        "entries": 460,
+        "hits": 24,
+        "unseen_hits": 0
+      },
+      "popularity": {
+        "entries": 320,
+        "hits": 8,
+        "unseen_hits": 8
+      }
+    },
+    "itemknn_counts": {
+      "candidate_items": 11188,
+      "candidate_pairs": 872664,
+      "cooccurrence_rows": 708970,
+      "evaluation_users": 78,
+      "expansion_rows": 208661,
+      "fallback_pairs": 780,
+      "generated_users": 78,
+      "graph_edges": 682474,
+      "missing_prediction_users": 0,
+      "recommendation_entries": 780,
+      "retained_neighbors": 32312,
+      "train_interactions": 21331,
+      "train_users": 2697
+    },
+    "train_pair_contribution_rows": 708970
+  },
+  "base_commit": "57010792cea719a34d7f34da6af06859082c83b5",
+  "date": "2026-11-24",
+  "final_test_partitions_read_by_review": false,
+  "findings": [
+    {
+      "correction": "Linked the 23 November canonical M2-06 ACK; separated current technical/narrative review from team/final acceptance",
+      "finding": "Manuscripts still described M2/additional-method review as pending",
+      "id": "R01"
+    },
+    {
+      "correction": "Stated exact UTC half-open train/holdout windows and distinguished ML partition access from upstream raw timestamp filtering",
+      "finding": "M3 date window wording could imply inclusion of 15 November",
+      "id": "R02"
+    },
+    {
+      "correction": "Added positive-pair preparation, warm frozen population, repeat/missing policy, confidence semantics, binary LSO, denominator regularization, HALF_UP quantization, late per-user/source top-50 and ordinal fallback",
+      "finding": "M3 Methods omitted weights, metric denominators and important ItemKNN details",
+      "id": "R03"
+    },
+    {
+      "correction": "Integrated the measured C/W table, figure, fixed profile, ordering, warmups and timer definitions into both current manuscripts",
+      "finding": "M3 lacked E2",
+      "id": "R04"
+    },
+    {
+      "correction": "Added seen/unseen recovery, source attribution, all six paired bootstrap/Jaccard rows and verified examples with selection disclosure",
+      "finding": "M3 omitted most supplied diagnostic/uncertainty evidence",
+      "id": "R05"
+    },
+    {
+      "correction": "Distinguished pooled hits from macro recall, catalog reach from diversity/discovery, repeat recovery from recency/causality, and uncertainty from superiority or equivalence",
+      "finding": "Interpretation needed tighter boundaries",
+      "id": "R06"
+    },
+    {
+      "correction": "Kept model-stage observations separate from E2; outside-call time is not fixed overhead/serial fraction, min\u2013max is not a CI, and user bootstrap is not a runtime analysis",
+      "finding": "Runtime interpretation needed a measured scope",
+      "id": "R07"
+    },
+    {
+      "correction": "Clarified exact table/ranked-array equality versus `1e-6` aggregate-metric tolerance",
+      "finding": "M3 said semantic tables matched within metric tolerance",
+      "id": "R08"
+    },
+    {
+      "correction": "Labelled 398 tests / nine delivery controls as the dated ItemKNN implementation record, not a new full-suite run",
+      "finding": "Old validation counts could look like a new regression run",
+      "id": "R09"
+    },
+    {
+      "correction": "Made the consolidated four-method/E2 manuscript and M3 draft the current entry points while preserving historical files",
+      "finding": "The document index emphasized older two-/three-method sections",
+      "id": "R10"
+    }
+  ],
+  "historical_configs_receipts_original_E2_assets_modified": false,
+  "historical_two_and_three_method_manuscripts_modified": false,
+  "input_hash_domain": "Exact Git blob content at the stated base commit; independent of Windows checkout line endings",
+  "kind": "M2_methods_results_limitations_review",
+  "manuscript_hash_domain": "UTF-8 text with CRLF normalized to LF and no BOM; no self-hash",
+  "manuscripts": [
+    {
+      "bytes": 17642,
+      "path": "docs/ml/four_method_comparison_20261120.md",
+      "sha256": "fed313a6d9f645d4e3af5b8af868e8b35a200a7297f1a356bf2d0acb87ae4bbc"
+    },
+    {
+      "bytes": 19735,
+      "path": "docs/ml/m3_report_draft_20261119.md",
+      "sha256": "ae33d3a4f7c34b516bb7372bf41b98be1a167f5523faddff68661e29789ae0a1"
+    }
+  ],
+  "new_fit_tuning_or_timed_run": false,
+  "official_team_acceptance_flags_modified": false,
+  "owner": "M2",
+  "primary_sources_checked": [
+    {
+      "scope": "Implicit preference/confidence semantics and fixed ALS settings",
+      "url": "https://github.com/apache/spark/blob/v3.5.3/docs/ml-collaborative-filtering.md"
+    },
+    {
+      "scope": "HALF_UP rounding",
+      "url": "https://github.com/apache/spark/blob/v3.5.3/python/pyspark/sql/functions.py"
+    },
+    {
+      "scope": "Additive denominator regularization; not the same LSO variant",
+      "url": "https://github.com/MaurizioFD/RecSys2019_DeepLearning_Evaluation/blob/master/Base/Similarity/Compute_Similarity_Python.py"
+    },
+    {
+      "scope": "Item-neighborhood motivation; no general performance conclusion",
+      "url": "https://grouplens.org/site-content/uploads/Item-Based-WWW-2001.pdf"
+    }
+  ],
+  "publication_branch": "m2/m02-evaluation-contract",
+  "published_evidence_inputs": [
+    {
+      "bytes": 7343,
+      "commit": "57010792cea719a34d7f34da6af06859082c83b5",
+      "path": "docs/ml/evidence/h03_v5_20261119.json",
+      "sha256": "c765f414d8e461b79679ceff4f4599e50dc470be5c8c28edc7736c260837e283"
+    },
+    {
+      "bytes": 14017,
+      "commit": "57010792cea719a34d7f34da6af06859082c83b5",
+      "path": "docs/ml/evidence/item_knn_v5_20261120.json",
+      "sha256": "9a49f19d9642fe8fa33c505e5129659a080e58be57ebbe7c9d54c23031696d4e"
+    },
+    {
+      "bytes": 28496,
+      "commit": "57010792cea719a34d7f34da6af06859082c83b5",
+      "path": "docs/ml/evidence/history_popularity_v5_20261120.json",
+      "sha256": "759e3cb9f515025ab6717eec61f5e9559efaa513f5dd8e0cd6c804775a627263"
+    },
+    {
+      "bytes": 38915,
+      "commit": "57010792cea719a34d7f34da6af06859082c83b5",
+      "path": "docs/ml/evidence/e2_preparation_threads_20261122.json",
+      "sha256": "2ffd113f5f79f55f36011c1c18314547dd1148ea9a54402491c438c2421fed1d"
+    },
+    {
+      "bytes": 3213,
+      "commit": "57010792cea719a34d7f34da6af06859082c83b5",
+      "path": "docs/ml/evidence/e2_handoff_20261122.json",
+      "sha256": "b8122a877bdff4342434ad2211f52a89d5a8b73bb182de221f54fb6623be5e18"
+    },
+    {
+      "bytes": 12280,
+      "commit": "57010792cea719a34d7f34da6af06859082c83b5",
+      "path": "docs/ml/evidence/m2_added_methods_acknowledgement_20261123.json",
+      "sha256": "cc41001b85ac05e42fbc9f3dcec17c0eb6b567e2679522a5bc87eb38098099df"
+    },
+    {
+      "bytes": 3275,
+      "commit": "57010792cea719a34d7f34da6af06859082c83b5",
+      "path": "docs/ml/evidence/m3_additional_methods_replay_20261121.json",
+      "sha256": "247f5888b482a4906813ed73e1e1674bdc902ae73d1223895a23d0c2dc1284fd"
+    }
+  ],
+  "recalculation": {
+    "E2_equivalence_basis": "Existing ten-run multiset verification record; this narrative review does not rerun the experiment",
+    "absolute_tolerance": 1e-12,
+    "bootstrap_generator": "Python random.Random(42), sorted frozen users, shared 10000 x 78 index resamples",
+    "bootstrap_percentile": "Linear interpolation at (B-1)*p; p=0.025 and 0.975",
+    "canonical_replay_metric_tolerance": 1e-06,
+    "checks": [
+      "Producer/preparation manifest identities and persisted payload checksums",
+      "Frozen population, complete distinct K=10 lists and score/raw-ID ordering",
+      "Every user's AP@10 and recall; four aggregate metrics and hit counts",
+      "Seen/unseen recovery and History/ItemKNN origin attribution",
+      "All six paired deltas, bootstrap percentile bounds and top-10 Jaccards",
+      "Saved recommendation examples including the eight manuscript rows",
+      "E2 per-run arithmetic, medians/ranges, speedups, fixed runtime configuration and recorded output-equivalence results"
+    ],
+    "local_audit_scripts_not_required_for_stage_execution": [
+      {
+        "bytes": 9484,
+        "path": "artifacts/report-review-20261124/attempt-01/audit_numbers.py",
+        "sha256": "6f14029c06dbcc55eb5c3f0785e616a4066def1825c4c8571d8008e6e85c0119"
+      }
+    ],
+    "reader": "PyArrow 21.0.0; persisted array order retained",
+    "status": "PASS"
+  },
+  "remaining_review": [
+    "M1 data/environment narrative",
+    "M3 slide/figure-caption synchronization and presentation timing",
+    "Final combined report layout, team acceptance, freeze and submission",
+    "Affected claims after any subsequent substantive revision"
+  ],
+  "review_scope": "ML narrative in the two named manuscripts, four fixed methods, and the existing E2 observations",
+  "status": "completed",
+  "timezone": "Asia/Bangkok",
+  "verified_numbers": {
+    "E2": {
+      "equivalent_output_tables": 50,
+      "input": {
+        "bytes": 6945293,
+        "selected_files": 180,
+        "silver_manifest_sha256": "db824408546b3c4b8d9cf2bc45b7ef17c0eaa524292c0876e32e4e39f91ad4a1"
+      },
+      "measured_order": "ABBABAAB",
+      "speedups": {
+        "command_wall": 1.3998377850765056,
+        "stage_call": 1.4461360635412814
+      },
+      "stage_reduction_percent": 30.85021353030838,
+      "timing": {
+        "A": {
+          "command_wall_s": {
+            "max": 70.98074200001429,
+            "median": 69.64397980000649,
+            "min": 68.74888329999521
+          },
+          "n": 4,
+          "outside_stage_share": {
+            "max": 0.07219421290579169,
+            "median": 0.06877408530681803,
+            "min": 0.06597395978212506
+          },
+          "receipt_duration_s": {
+            "max": 56.21713373700004,
+            "median": 54.327201197500074,
+            "min": 53.721213546999934
+          },
+          "stage_call_s": {
+            "max": 66.29786138199995,
+            "median": 64.85449475849992,
+            "min": 63.78561178199993
+          }
+        },
+        "B": {
+          "command_wall_s": {
+            "max": 50.00439119999646,
+            "median": 49.75146445000428,
+            "min": 49.46881869999925
+          },
+          "n": 4,
+          "outside_stage_share": {
+            "max": 0.10164586243371411,
+            "median": 0.09974169351189617,
+            "min": 0.09689721946482205
+          },
+          "receipt_duration_s": {
+            "max": 35.07872583800008,
+            "median": 34.814431938500036,
+            "min": 34.40134848299999
+          },
+          "stage_call_s": {
+            "max": 44.94665348700005,
+            "median": 44.84674464150004,
+            "min": 44.53557066799999
+          }
+        }
+      },
+      "valid_measured_runs": 8,
+      "valid_preflights": 2,
+      "wall_reduction_percent": 28.563151340757187
+    },
+    "bootstrap": {
+      "common_resamples": true,
+      "conditional_on_selected_cohort_and_fitted_models": true,
+      "multiplicity_correction": null,
+      "resampling_unit": "user",
+      "samples": 10000,
+      "seed": 42
+    },
+    "data": {
+      "cold_excluded_pair_percent": 52.83018867924528,
+      "cold_excluded_pairs": 112,
+      "counts": {
+        "both_cold_pairs": 12,
+        "cold_item_pairs": 41,
+        "cold_items": 40,
+        "cold_user_pairs": 83,
+        "cold_users": 65,
+        "development_holdout_events": 22785,
+        "distinct_purchase_pairs": 212,
+        "eligible_pairs": 100,
+        "evaluation_users": 78,
+        "excluded_label_users": 81,
+        "input_silver_events": 60925,
+        "purchase_events": 267,
+        "raw_label_items": 174,
+        "raw_label_users": 159,
+        "train_events": 38140,
+        "train_interactions": 21331,
+        "train_items": 11188,
+        "train_users": 2697,
+        "weighted_train_events": 38140
+      },
+      "single_user_items": 8048,
+      "train_density_percent": 0.07069322778033406,
+      "train_matrix_cells": 30174036,
+      "train_unobserved_percent": 99.92930677221966
+    },
+    "examples": {
+      "66": {
+        "als": {
+          "first_three_raw_product_ids": [
+            1004767,
+            14701435,
+            13200019
+          ],
+          "top10_label_matches": []
+        },
+        "history_popularity": {
+          "first_three_raw_product_ids": [
+            14701435,
+            14700028,
+            14700405
+          ],
+          "top10_label_matches": [
+            1004870
+          ]
+        },
+        "item_knn": {
+          "first_three_raw_product_ids": [
+            14700096,
+            14701260,
+            14701163
+          ],
+          "top10_label_matches": []
+        },
+        "popularity": {
+          "first_three_raw_product_ids": [
+            1004856,
+            1004767,
+            1005115
+          ],
+          "top10_label_matches": [
+            1004870
+          ]
+        }
+      },
+      "78": {
+        "als": {
+          "first_three_raw_product_ids": [
+            1004767,
+            1004836,
+            1005100
+          ],
+          "top10_label_matches": [
+            1004767
+          ]
+        },
+        "history_popularity": {
+          "first_three_raw_product_ids": [
+            1004858,
+            1303355,
+            1306686
+          ],
+          "top10_label_matches": [
+            1004767
+          ]
+        },
+        "item_knn": {
+          "first_three_raw_product_ids": [
+            1004209,
+            1004833,
+            1005100
+          ],
+          "top10_label_matches": [
+            1004767
+          ]
+        },
+        "popularity": {
+          "first_three_raw_product_ids": [
+            1004856,
+            1004767,
+            1005115
+          ],
+          "top10_label_matches": [
+            1004767
+          ]
+        }
+      }
+    },
+    "item_knn_attribution": {
+      "knn": {
+        "entries": 740,
+        "hits": 11
+      },
+      "popularity": {
+        "entries": 40,
+        "hits": 0
+      }
+    },
+    "metrics": {
+      "als": {
+        "catalog_coverage_at_k": 0.01519485162674294,
+        "map_at_k": 0.11244403744403744,
+        "recall_at_k": 0.24465811965811965
+      },
+      "history_popularity": {
+        "catalog_coverage_at_k": 0.03316052913836253,
+        "map_at_k": 0.1863425925925926,
+        "recall_at_k": 0.34134615384615385
+      },
+      "item_knn": {
+        "catalog_coverage_at_k": 0.033518055058991775,
+        "map_at_k": 0.03463319088319088,
+        "recall_at_k": 0.1111111111111111
+      },
+      "popularity": {
+        "catalog_coverage_at_k": 0.000893814801573114,
+        "map_at_k": 0.10063085063085063,
+        "recall_at_k": 0.24786324786324784
+      }
+    },
+    "outcomes": {
+      "als": {
+        "distinct_recommended_items": 170,
+        "recovered_label_pairs": 22,
+        "seen_label_hits": 14,
+        "unseen_label_hits": 8,
+        "users_with_hits": 21
+      },
+      "history_popularity": {
+        "distinct_recommended_items": 371,
+        "recovered_label_pairs": 32,
+        "seen_label_hits": 24,
+        "unseen_label_hits": 8,
+        "users_with_hits": 31
+      },
+      "item_knn": {
+        "distinct_recommended_items": 375,
+        "recovered_label_pairs": 11,
+        "seen_label_hits": 5,
+        "unseen_label_hits": 6,
+        "users_with_hits": 10
+      },
+      "popularity": {
+        "distinct_recommended_items": 10,
+        "recovered_label_pairs": 21,
+        "seen_label_hits": 9,
+        "unseen_label_hits": 12,
+        "users_with_hits": 21
+      }
+    },
+    "paired_comparisons": [
+      {
+        "a": "als",
+        "b": "popularity",
+        "differences": {
+          "ap_at_k": {
+            "a_minus_b": 0.011813186813186815,
+            "percentile_95_ci": [
+              -0.036706476393976395,
+              0.05999720187220188
+            ]
+          },
+          "recall_at_k": {
+            "a_minus_b": -0.003205128205128205,
+            "percentile_95_ci": [
+              -0.10042735042735042,
+              0.09401709401709402
+            ]
+          }
+        },
+        "mean_top_k_jaccard": 0.18014918518014492
+      },
+      {
+        "a": "als",
+        "b": "history_popularity",
+        "differences": {
+          "ap_at_k": {
+            "a_minus_b": -0.07389855514855515,
+            "percentile_95_ci": [
+              -0.1262316213878714,
+              -0.02516025641025641
+            ]
+          },
+          "recall_at_k": {
+            "a_minus_b": -0.09668803418803419,
+            "percentile_95_ci": [
+              -0.18803418803418803,
+              -0.003205128205128205
+            ]
+          }
+        },
+        "mean_top_k_jaccard": 0.1470214335777565
+      },
+      {
+        "a": "als",
+        "b": "item_knn",
+        "differences": {
+          "ap_at_k": {
+            "a_minus_b": 0.07781084656084657,
+            "percentile_95_ci": [
+              0.015007694851444849,
+              0.14585133038258039
+            ]
+          },
+          "recall_at_k": {
+            "a_minus_b": 0.13354700854700854,
+            "percentile_95_ci": [
+              0.034188034188034185,
+              0.23611111111111113
+            ]
+          }
+        },
+        "mean_top_k_jaccard": 0.14706563271697826
+      },
+      {
+        "a": "popularity",
+        "b": "history_popularity",
+        "differences": {
+          "ap_at_k": {
+            "a_minus_b": -0.08571174196174197,
+            "percentile_95_ci": [
+              -0.15323113807488806,
+              -0.024078652828652833
+            ]
+          },
+          "recall_at_k": {
+            "a_minus_b": -0.09348290598290598,
+            "percentile_95_ci": [
+              -0.1794871794871795,
+              -0.008012820512820512
+            ]
+          }
+        },
+        "mean_top_k_jaccard": 0.37867460087036175
+      },
+      {
+        "a": "popularity",
+        "b": "item_knn",
+        "differences": {
+          "ap_at_k": {
+            "a_minus_b": 0.06599765974765975,
+            "percentile_95_ci": [
+              0.008036668192918196,
+              0.12846141127391125
+            ]
+          },
+          "recall_at_k": {
+            "a_minus_b": 0.13675213675213674,
+            "percentile_95_ci": [
+              0.02564102564102564,
+              0.25213675213675213
+            ]
+          }
+        },
+        "mean_top_k_jaccard": 0.14205259251698882
+      },
+      {
+        "a": "history_popularity",
+        "b": "item_knn",
+        "differences": {
+          "ap_at_k": {
+            "a_minus_b": 0.15170940170940173,
+            "percentile_95_ci": [
+              0.08129985754985755,
+              0.22877759971509967
+            ]
+          },
+          "recall_at_k": {
+            "a_minus_b": 0.23023504273504272,
+            "percentile_95_ci": [
+              0.1266025641025641,
+              0.33920940170940167
+            ]
+          }
+        },
+        "mean_top_k_jaccard": 0.09446108454801
+      }
+    ],
+    "scope": "Independent recalculation from persisted predictions and observations; no model fit or new timed experiment",
+    "seen_labels": 30,
+    "source_analysis": {
+      "bytes": 66289,
+      "sha256": "f1567f311848abb8818120b3da57eb4d5995f775127ccbd80a0b8e60fb0a31aa"
+    },
+    "source_analysis_reference": "artifacts/m2-itemknn-v5-20261120/attempt-01/workspace/artifacts/m2-itemknn-v5-20261120/four-method-analysis.json",
+    "status": "PASS",
+    "unseen_labels": 70
+  }
+}

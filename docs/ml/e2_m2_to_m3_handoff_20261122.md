@@ -98,6 +98,13 @@ The paragraph above records the boundary at E2 publication on 22 November;
 its missing-receipt request is resolved by that new ACK. E2 report integration
 and remaining owner/team closure are still separate actions.
 
+**Report update — 24 November 2026:** E2 is now integrated into the
+[M3 report draft](m3_report_draft_20261119.md) and current
+[M2 manuscript](four_method_comparison_20261120.md), with a completed
+[ML narrative review](report_review_20261124.md). M3 should synchronize the final
+slides/captions and confirm the combined report; the original E2 evidence and
+figure bytes are unchanged.
+
 ## Message for M3
 
 M2 đã push E2 và tích hợp main mới nhất trên nhánh `m2/m02-evaluation-contract`.
