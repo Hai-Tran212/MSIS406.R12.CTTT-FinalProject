@@ -19,6 +19,7 @@
     "manifest_uri": "artifacts/m3-history-popularity-v5-rerun-20261121-07/run_id=m3-history-popularity-v5-rerun-20261121-07/stage=history_popularity_development/attempt_id=01/manifest.json",
     "readback_uri": "artifacts/m3-history-popularity-v5-rerun-20261121-07/readback-01.json",
     "comparison_uri": "artifacts/m3-history-popularity-v5-rerun-20261121-07/rerun-comparison.json",
+    "commands_uri": "artifacts/m3-history-popularity-v5-rerun-20261121-07/commands.json",
     "readback_status": "passed",
     "map_at_10": 0.1863425925925926,
     "recall_at_10": 0.34134615384615385,

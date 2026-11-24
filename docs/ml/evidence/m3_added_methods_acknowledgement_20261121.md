@@ -41,6 +41,8 @@ semantic comparison. The corrected History overlay also makes its declared
   `artifacts/m3-history-popularity-v5-rerun-20261121-07/readback-01.json`
 - Producer comparison:
   `artifacts/m3-history-popularity-v5-rerun-20261121-07/rerun-comparison.json`
+- Full command receipt:
+  `artifacts/m3-history-popularity-v5-rerun-20261121-07/commands.json`
 - Corrected M2 overlay:
   `artifacts/handoffs/handoff-20261121/m2-history-popularity-v5-20261120.zip`
 - Consolidated evidence:

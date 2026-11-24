@@ -179,3 +179,73 @@ This resolves the local delivery-integrity gap and supersedes the earlier
 recovery-only boundary. It does not change `official_comparison` or
 `consumer_acceptance`: M2 ML-semantics/tolerance review and team acceptance are
 still required. No cloud or final-test access was used.
+
+## E2-001 — completed preparation concurrency experiment and publication, 22 November 2026
+
+The user authorized M2 to execute the optional E2 experiment with a frozen
+profile and to publish the results for M3's report integration. M2 used unchanged
+pipeline source `9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e` and committed
+measurement helpers at `ca0d2a02c569d4746b6e272c070dd866a4064538`. Both arms fixed
+default parallelism 4, SQL shuffle partitions 4, AQE disabled, UTC and a 1 GiB
+driver heap; only local task concurrency changed. The existing Balanced power
+scheme was retained and disclosed, with background load/temperature limitations.
+
+Two preflights and eight measured executions completed; every persisted output
+table matched H03. Observed ratio-of-median speedups are 1.446× for the complete
+stage call and 1.400× for the full Docker command. This is descriptive single-
+laptop preparation evidence, not model tuning, final-test access, a new data
+cohort or a scalability result. Keep receipt/stage-call/command timer scopes
+separate; outside-stage share is not a serial fraction.
+
+M2 integrated main before publication, preserved local work and kept historical
+receipts unchanged. Raw outputs stay ignored. [Handoff](ml/e2_m2_to_m3_handoff_20261122.md)
+and [evidence](ml/evidence/e2_preparation_threads_20261122.json) are ready for M3.
+M3 report integration and separate ML/owner acceptance remain distinct. Rollback
+is to omit the optional E2 subsection while retaining its source and evidence.
+
+## M2-06 — accepted canonical additional-method replays, 23 November 2026
+
+M2 accepts the ML correctness and supplied-receipt review for History
+`m3-history-popularity-v5-rerun-20261121-07` / attempt `01`, source `959b812`,
+and ItemKNN `m3-itemknn-v5-replay-20261121-04` / attempt `01`, source `c7a0158`.
+The canonical commands/read-back/comparator resolve the earlier History delivery
+review gap. M3 documentation commit `75585d9` was integrated before publication.
+
+Both runs retain H03 preparation SHA
+`a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd`, 78 frozen
+users, 100 labels, 11,188 candidates, K=10 and no missing users. Three History
+and seven ItemKNN persisted tables, ranked arrays and per-user metrics match the
+producer; direct independent reconstruction passes. Aggregate metrics agree at
+absolute tolerance `1e-6`; comparator differences are empty and neither is a
+same-run control.
+
+The [published ACK](ml/evidence/m2_added_methods_acknowledgement_20261123.md) and
+[machine-readable evidence](ml/evidence/m2_added_methods_acknowledgement_20261123.json)
+record exact identities and review limits. This decision does not rewrite frozen
+configs/receipts, change historical official/team flags, certify final report
+wording or close F06. M1/M3 retain remaining owner/team closure and H05 work;
+M3 report integration of E2 stays separate. Reopen this decision with a new
+versioned review if concrete contradictory evidence appears; retain prior bytes.
+
+## M2 narrative review — 24 November 2026: four methods and E2
+
+M2 reviewed/corrected the current four-method manuscript and M3 report draft
+against frozen outputs. All quality metrics, seen/unseen counts, six paired
+bootstrap/Jaccard comparisons, examples and E2 summaries were independently
+recomputed and matched. Original two-/three-method documents, model configs,
+producer/M3 receipts and the E2 data/protocol/figures remain unchanged.
+
+The report now contains exact half-open windows, complete method/metric
+semantics and a separate E2 subsection. Interpretations are descriptive: no
+recency/causality claim from weighted History, no diversity/discovery claim from
+coverage, no family-level attribution from one ItemKNN variant, no significance
+or equivalence inference from interval overlap, and no scaling/serial-fraction
+claim from local timings. Historical validation counts and acceptance snapshots
+are identified as such; M2-06 technical acceptance is already recorded.
+
+[Review and handoff](ml/report_review_20261124.md) and
+[numeric evidence](ml/evidence/report_review_20261124.json) record the checked
+draft and its review scope. M2's ML narrative review is complete for this
+revision; M1 data/environment review, slide synchronization, final team approval
+and submission remain separate. Re-review affected claims after substantive
+changes; retain prior evidence rather than relabelling old outputs.

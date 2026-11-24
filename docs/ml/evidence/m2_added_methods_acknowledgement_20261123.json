@@ -1,0 +1,326 @@
+{
+  "M3_receipt_of_this_new_ACK_confirmed": false,
+  "date": "2026-11-23",
+  "decision": "accepted",
+  "final_test_data_read_by_review": false,
+  "frozen_population": {
+    "candidate_items": 11188,
+    "eligible_labels": 100,
+    "evaluation_users": 78,
+    "generation_scope": "evaluation_users",
+    "k_effective": 10,
+    "k_requested": 10,
+    "missing_prediction_users": 0,
+    "recommendation_entries_per_method": 780,
+    "train_interactions": 21331,
+    "train_users": 2697
+  },
+  "historical_configs_manifests_and_receipts_modified": false,
+  "input_preparation": {
+    "bytes": 70481,
+    "sha256": "a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd"
+  },
+  "integrated_M3_commit": "75585d93c82fc4b45ff742dde670e163946fbd19",
+  "integration_commit": "b2547e3c0781be16f6c292e0cd8b1a8261cb8472",
+  "kind": "M2_ML_owner_acknowledgement",
+  "metric_absolute_tolerance": 1e-06,
+  "new_producer_or_tuning_run": false,
+  "owner": "M2",
+  "publication_branch": "m2/m02-evaluation-contract",
+  "recorded_at_utc": "2026-11-23T16:59:55.300739+00:00",
+  "remaining_scope": [
+    "Remaining owner/team closure and H05 record",
+    "Final report/slides narrative review and E2 integration",
+    "F06 rehearsal and submission"
+  ],
+  "runs": {
+    "history_popularity": {
+      "actor_boundary": "Comparator equality does not authenticate actor identity; M3 execution attribution is separately recorded by its commands and technical acknowledgement",
+      "all_frozen_users_and_per_user_metrics_checked": true,
+      "attempt_id": "01",
+      "comparator_differences": [],
+      "config": {
+        "bytes": 492,
+        "sha256": "28b5cfc59c051a804aae0998e295d09ca3798a5d7a75587da68dde60927f217a",
+        "uri": "/workspace/configs/history_popularity.yaml"
+      },
+      "counts": {
+        "candidate_items": 11188,
+        "candidate_pairs": 872664,
+        "evaluation_users": 78,
+        "fallback_pairs": 780,
+        "generated_users": 78,
+        "missing_prediction_users": 0,
+        "train_interactions": 21331,
+        "train_users": 2697
+      },
+      "decision": "accepted",
+      "full_producer_readback_comparator_arguments_checked": true,
+      "implementation_files": [
+        {
+          "bytes": 4849,
+          "sha256": "771d6d7d6673cc42da87559560a695f51756f9453d916585194394500033e745",
+          "uri": "/workspace/src/models/history_popularity.py"
+        },
+        {
+          "bytes": 15464,
+          "sha256": "dc5e646fb28c74c9d9e7632b4234029e56289ebac00a8e7ad70498c3518984be",
+          "uri": "/workspace/src/models/run_history_popularity.py"
+        }
+      ],
+      "independent_train_based_reconstruction": "PASS",
+      "independently_recomputed_metrics": {
+        "catalog_coverage_at_k": 0.03316052913836253,
+        "map_at_k": 0.1863425925925926,
+        "recall_at_k": 0.34134615384615385
+      },
+      "input_manifests": [
+        {
+          "bytes": 70481,
+          "sha256": "a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd",
+          "uri": "/workspace/artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01/manifest.json"
+        }
+      ],
+      "maximum_absolute_metric_difference": 0.0,
+      "output_parquet_hashes_verified": 10,
+      "popularity_config": {
+        "bytes": 330,
+        "sha256": "805a1b5c3d45a2e2d025d8fd951629b610b8315c4267d14ff212b8e32c7843a5",
+        "uri": "/workspace/configs/popularity.yaml"
+      },
+      "protocol": {
+        "bytes": 2190,
+        "sha256": "411b42bd4ad695f7ac47049eafefae63ceb62b95f9fb7930f7833fae896ec5a0",
+        "uri": "/workspace/configs/evaluation_protocol.yaml"
+      },
+      "ranked_arrays_preserved_and_raw_ID_ties_checked": true,
+      "receipt_identities": {
+        "commands": {
+          "bytes": 3449,
+          "received_path": "m3-history-popularity-v5-rerun-20261121-07/commands.json",
+          "sha256": "f738aaa0c89bb8eebe0056c2f008d1c646052e70c3408c4e9abb4c8373025e51"
+        },
+        "comparator": {
+          "bytes": 1079,
+          "received_path": "m3-history-popularity-v5-rerun-20261121-07/rerun-comparison.json",
+          "sha256": "328e73e4eedf2d1264dd10cf9f0ef59d0dc016f043fa78bcef67072304b92eb7"
+        },
+        "manifest": {
+          "bytes": 7818,
+          "received_path": "m3-history-popularity-v5-rerun-20261121-07/run_id=m3-history-popularity-v5-rerun-20261121-07/stage=history_popularity_development/attempt_id=01/manifest.json",
+          "sha256": "f3880ecad41ff700e91a98a732d5d3c3c39bd60e0ab2e9fec07cd70c4dad510a"
+        },
+        "metrics": {
+          "bytes": 277,
+          "received_path": "m3-history-popularity-v5-rerun-20261121-07/run_id=m3-history-popularity-v5-rerun-20261121-07/stage=history_popularity_development/attempt_id=01/metrics.json",
+          "sha256": "3dd2272c23459b4c55883bd0f4ed84fc6d3bc9b85efe8ccedb271586b2e940cd"
+        },
+        "readback": {
+          "bytes": 742,
+          "received_path": "m3-history-popularity-v5-rerun-20261121-07/readback-01.json",
+          "sha256": "4e84740a15f0eb39ddcd58d641691eeca04756935e31dae29bbd6384e49d3fb0"
+        }
+      },
+      "recorded_command_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "reported_metrics": {
+        "candidate_items": 11188,
+        "catalog_coverage_at_k": 0.03316052913836253,
+        "evaluation_users": 78,
+        "generated_users": 78,
+        "k_effective": 10,
+        "k_requested": 10,
+        "map_at_k": 0.1863425925925926,
+        "missing_prediction_users": 0,
+        "recall_at_k": 0.34134615384615385
+      },
+      "run_id": "m3-history-popularity-v5-rerun-20261121-07",
+      "same_run_control": false,
+      "source_sha": "959b812c8c51551c9d0dd4928d03e70bb8e7449c",
+      "table_checks": {
+        "item_scores": {
+          "exact_multiset_equal": true,
+          "rows": 11188,
+          "schema_equal": true
+        },
+        "per_user_metrics": {
+          "exact_multiset_equal": true,
+          "rows": 78,
+          "schema_equal": true
+        },
+        "predictions": {
+          "exact_multiset_equal": true,
+          "rows": 78,
+          "schema_equal": true
+        }
+      }
+    },
+    "item_knn": {
+      "actor_boundary": "Comparator equality does not authenticate actor identity; M3 execution attribution is separately recorded by its commands and technical acknowledgement",
+      "all_frozen_users_and_per_user_metrics_checked": true,
+      "attempt_id": "01",
+      "comparator_differences": [],
+      "config": {
+        "bytes": 797,
+        "sha256": "fa2093c3ccace78331e8cb6a5ebb9a113b21cdf3391820d6af9160799ef58308",
+        "uri": "/workspace/configs/item_knn.yaml"
+      },
+      "counts": {
+        "candidate_items": 11188,
+        "candidate_pairs": 872664,
+        "cooccurrence_rows": 708970,
+        "evaluation_users": 78,
+        "expansion_rows": 208661,
+        "fallback_pairs": 780,
+        "generated_users": 78,
+        "graph_edges": 682474,
+        "missing_prediction_users": 0,
+        "recommendation_entries": 780,
+        "retained_neighbors": 32312,
+        "train_interactions": 21331,
+        "train_users": 2697
+      },
+      "decision": "accepted",
+      "full_producer_readback_comparator_arguments_checked": true,
+      "implementation_files": [
+        {
+          "bytes": 10036,
+          "sha256": "7c033aa4174a621f7893ff8bd4914c07db585ff69225ed58feafe2312652d581",
+          "uri": "/workspace/src/models/item_knn.py"
+        },
+        {
+          "bytes": 17002,
+          "sha256": "1dac62c48904c25c108a038be1b106a44bd5058a2ac3bd551c089f6516f5f8a1",
+          "uri": "/workspace/src/models/run_item_knn.py"
+        },
+        {
+          "bytes": 1642,
+          "sha256": "a6387cf0e0babbf51832121ffc17d7cdbe65a8056d8f335999d0173993440b6c",
+          "uri": "/workspace/src/models/read_item_knn.py"
+        }
+      ],
+      "independent_train_based_reconstruction": "PASS",
+      "independently_recomputed_metrics": {
+        "catalog_coverage_at_k": 0.033518055058991775,
+        "map_at_k": 0.03463319088319088,
+        "recall_at_k": 0.1111111111111111
+      },
+      "input_manifests": [
+        {
+          "bytes": 70481,
+          "sha256": "a49cf4560fa80e207584fbca9ba88f3e6e395253395e3a1b6df48d1a97c76fdd",
+          "uri": "/workspace/artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01/manifest.json"
+        }
+      ],
+      "maximum_absolute_metric_difference": 6.938893903907228e-18,
+      "output_parquet_hashes_verified": 26,
+      "popularity_config": {
+        "bytes": 330,
+        "sha256": "805a1b5c3d45a2e2d025d8fd951629b610b8315c4267d14ff212b8e32c7843a5",
+        "uri": "/workspace/configs/popularity.yaml"
+      },
+      "protocol": {
+        "bytes": 2190,
+        "sha256": "411b42bd4ad695f7ac47049eafefae63ceb62b95f9fb7930f7833fae896ec5a0",
+        "uri": "/workspace/configs/evaluation_protocol.yaml"
+      },
+      "ranked_arrays_preserved_and_raw_ID_ties_checked": true,
+      "receipt_identities": {
+        "commands": {
+          "bytes": 3583,
+          "received_path": "m3-itemknn-v5-replay-20261121-04/commands.json",
+          "sha256": "c86fb1017f7dc119665ab8c086cd2cbabfe5d9869b1d0ec352f08998a3e4fef5"
+        },
+        "comparator": {
+          "bytes": 686,
+          "received_path": "m3-itemknn-v5-replay-20261121-04/rerun-comparison.json",
+          "sha256": "d75c2f05563649df40c7b942589b5cde30ecd4b3c07a3da2c6a5e599239a4059"
+        },
+        "manifest": {
+          "bytes": 14929,
+          "received_path": "m3-itemknn-v5-replay-20261121-04/run_id=m3-itemknn-v5-replay-20261121-04/stage=item_knn_development/attempt_id=01/manifest.json",
+          "sha256": "f4f6c7bdf0f972798c1d79be3c0181731bab459dc7a45c1a417929df6c806eb9"
+        },
+        "metrics": {
+          "bytes": 278,
+          "received_path": "m3-itemknn-v5-replay-20261121-04/run_id=m3-itemknn-v5-replay-20261121-04/stage=item_knn_development/attempt_id=01/metrics.json",
+          "sha256": "f702a0912f53ed9a303bf3efd93c78e7e8039d498aa145e7146d73ba09c40fd2"
+        },
+        "readback": {
+          "bytes": 832,
+          "received_path": "m3-itemknn-v5-replay-20261121-04/owner-readback.json",
+          "sha256": "7cb3db5cd6304d2a5965caeecc4586fb466114553b7aa0ff436953e1e2e05b84"
+        }
+      },
+      "recorded_command_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "reported_metrics": {
+        "candidate_items": 11188,
+        "catalog_coverage_at_k": 0.033518055058991775,
+        "evaluation_users": 78,
+        "generated_users": 78,
+        "k_effective": 10,
+        "k_requested": 10,
+        "map_at_k": 0.03463319088319089,
+        "missing_prediction_users": 0,
+        "recall_at_k": 0.1111111111111111
+      },
+      "run_id": "m3-itemknn-v5-replay-20261121-04",
+      "same_run_control": false,
+      "source_sha": "c7a0158b07e7181cf2f1ce2e2f01fc71e2886c4c",
+      "table_checks": {
+        "item_cooccurrences": {
+          "exact_multiset_equal": true,
+          "rows": 682474,
+          "schema_equal": true
+        },
+        "item_scores": {
+          "exact_multiset_equal": true,
+          "rows": 11188,
+          "schema_equal": true
+        },
+        "item_support": {
+          "exact_multiset_equal": true,
+          "rows": 11188,
+          "schema_equal": true
+        },
+        "neighbors": {
+          "exact_multiset_equal": true,
+          "rows": 32312,
+          "schema_equal": true
+        },
+        "per_user_metrics": {
+          "exact_multiset_equal": true,
+          "rows": 78,
+          "schema_equal": true
+        },
+        "predictions": {
+          "exact_multiset_equal": true,
+          "rows": 78,
+          "schema_equal": true
+        },
+        "recommendation_diagnostics": {
+          "exact_multiset_equal": true,
+          "rows": 780,
+          "schema_equal": true
+        }
+      }
+    }
+  },
+  "schema_version": "1.0.0",
+  "scope": "ML correctness and supplied canonical M3 replay receipts/persisted outputs for the two named run/attempt identities",
+  "task": "M2-06",
+  "team_official_acceptance_flags_modified": false,
+  "timezone": "Asia/Bangkok",
+  "verification_completed_at_utc": "2026-11-23T16:56:38.567222+00:00",
+  "verification_runtime": {
+    "pyarrow": "21.0.0",
+    "python": "3.13.7"
+  }
+}

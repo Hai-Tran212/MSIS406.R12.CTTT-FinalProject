@@ -29,6 +29,7 @@ reply with either `accepted` or `changes_requested`.
 - Evidence JSON: `docs/ml/evidence/m3_additional_methods_replay_20261121.json`
 - History replay read-back: `artifacts/m3-history-popularity-v5-rerun-20261121-07/readback-01.json`
 - History replay comparison: `artifacts/m3-history-popularity-v5-rerun-20261121-07/rerun-comparison.json`
+- History replay commands: `artifacts/m3-history-popularity-v5-rerun-20261121-07/commands.json`
 - ItemKNN replay comparison: `artifacts/m3-itemknn-v5-replay-20261121-04/rerun-comparison.json`
 - Recovery note: `artifacts/m3-history-popularity-v5-input-recovery-20261121-01/recovery-note.json`
 - Four-method analysis recovery: `artifacts/m3-four-method-analysis-recovery-20261121-01.json`
@@ -37,6 +38,18 @@ reply with either `accepted` or `changes_requested`.
 ## Current status
 
 Technical replay: **PASS**. Corrected handoff completeness: **PASS** (522/522
-declared ItemKNN inputs are now locally present). `official_comparison=false`
-and `consumer_acceptance=pending_consumer_review` remain unchanged until
-owner/team review is recorded.
+declared ItemKNN inputs locally present, per M3's technical record).
+
+**M2 update — 23 November 2026:** M2-06 is **accepted** for canonical History
+07/01 and ItemKNN 04/01 after direct source/input/hash, table, ranking and metric
+review. See the [published M2 owner ACK](evidence/m2_added_methods_acknowledgement_20261123.md)
+and [receipt identities](evidence/m2_added_methods_acknowledgement_20261123.json).
+This resolves the M2 technical-review request above. Remaining owner/team closure
+and final report review stay separate. Historical `official_comparison=false`
+and `consumer_acceptance=pending_consumer_review` snapshots are preserved; this
+owner update does not relabel old receipts or set team-wide flags.
+
+**ML narrative update — 24 November 2026:** M2 also reviewed/corrected the
+four-method/E2 Methods, Results and Limitations in the current report draft.
+See the [review record](report_review_20261124.md). M1 data/environment review,
+slides, final layout and team closure remain distinct.

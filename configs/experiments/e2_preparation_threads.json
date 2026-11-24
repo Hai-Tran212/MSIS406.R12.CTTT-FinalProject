@@ -1,0 +1,48 @@
+{
+  "experiment": "E2 local preparation task concurrency",
+  "protocol_version": "1.0.0",
+  "source_sha": "9ed413c5f6fa2120b9a5f8fa0b9d6d2b790a746e",
+  "image": "sha256:d23cb6b5cb0634991f2c076690e7dca0f264062180c1e75f0d1848d2e30cece4",
+  "reference_manifest": "/workspace/artifacts/m2-h03-v5-20261119/run_id=m2-h03-v5-20261119/stage=ml_preparation/attempt_id=01/manifest.json",
+  "reference_workspace": "artifacts/m2-h03-v5-20261119/attempt-01/workspace",
+  "output_root": "/workspace/artifacts/e2-prep-threads-20261121",
+  "preparation_config": "/workspace/configs/evaluation_protocol.yaml",
+  "spark_conf": {
+    "spark.default.parallelism": "4",
+    "spark.sql.shuffle.partitions": "4",
+    "spark.sql.adaptive.enabled": "false",
+    "spark.sql.session.timeZone": "UTC"
+  },
+  "driver_memory": "1g",
+  "driver_heap_bytes": 1073741824,
+  "arms": {"A": "local[1]", "B": "local[2]"},
+  "warmup_order": ["A", "B"],
+  "measured_order": ["A", "B", "B", "A", "B", "A", "A", "B"],
+  "cooldown_seconds": 45,
+  "timers": {
+    "receipt_duration_s": "Existing receipt interval; excludes late validation and manifest publication",
+    "stage_call_s": "perf_counter immediately around unchanged run_stage, after Spark is ready",
+    "command_wall_s": "Host perf_counter around subprocess.run of the full Compose command",
+    "outside_stage_share": "(command_wall_s - stage_call_s) / command_wall_s; not a serial fraction"
+  },
+  "host_policy": {
+    "power": "AC connected; retain and record existing Balanced power scheme",
+    "background_apps": "Do not close user applications or disable services; record this control limitation",
+    "docker_cpu_quota": "none; record fixed Docker VM CPU and memory capacity",
+    "cache": "Fresh container/JVM each run, unchanged stage persist policy; OS cache permitted; no cache flush"
+  },
+  "failure_policy": {
+    "semantic_mismatch": "Stop; retain every measurement and log; investigate before a new campaign",
+    "command_failure": "Stop; no automatic retries or replacement observations",
+    "slow_valid_run": "Always retain",
+    "source_or_profile_change": "New campaign required",
+    "budget_staff_hours": 4
+  },
+  "analysis": {
+    "primary": "Stage-call median, minimum, maximum and ratio of medians A/B",
+    "secondary": "Command-wall median, minimum, maximum; median of per-run outside-stage shares",
+    "inference": "Descriptive only; range overlap is not a significance or equivalence test",
+    "scope": "One laptop, one fixed development preparation workload; no model, cluster or scalability claim",
+    "peak_ram": "unavailable"
+  }
+}
